@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Noto Sans", "Noto Sans Gujarati", "Noto Sans Devanagari", system-ui, sans-serif;
+  --color-paper: #fffbf5;
+  --color-ink: #1c1917;
+  --color-muted: #57534e;
+  --color-brand: #0f766e;
+  --color-brand-dark: #115e59;
+  --color-good: #15803d;
+  --color-watch: #b45309;
+  --color-high: #c2410c;
+  --color-urgent: #b91c1c;
+}
+
+html, body { background: var(--color-paper); color: var(--color-ink); }
+body { font-size: 18px; -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+
+@keyframes ring { 0% { transform: scale(1); opacity: .55 } 100% { transform: scale(1.6); opacity: 0 } }
+.pulse-ring::before, .pulse-ring::after { content: ""; position: absolute; inset: 0; border-radius: 9999px; background: currentColor; animation: ring 1.6s ease-out infinite; }
+.pulse-ring::after { animation-delay: .8s; }
+@keyframes flash { 0%, 100% { background-color: #b91c1c } 50% { background-color: #7f1d1d } }
+.flash { animation: flash 1.2s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .pulse-ring::before, .pulse-ring::after, .flash { animation: none; } }

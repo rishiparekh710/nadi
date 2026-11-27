@@ -1,0 +1,26 @@
+name: ci
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: docker compose up, with no keys
+        run: docker compose up -d --build
+      - name: the main screen and the API answer
+        run: |
+          for i in $(seq 1 30); do curl -fs http://localhost:8080/api/health && break; sleep 2; done
+          curl -fs http://localhost:8080/ | grep -q '<div id="root">'
+          curl -fs http://localhost:8080/api/config | grep -q '"sarvam":false'
+      - if: always()
+        run: docker compose logs && docker compose down -v

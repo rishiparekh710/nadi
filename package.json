@@ -1,0 +1,35 @@
+{
+  "name": "tabiyat",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tabiyat: a sugar and BP diary you speak to in Gujarati, Hindi or English, that learns which meals raise your sugar and alerts your family",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "vite",
+    "server": "node --no-warnings server/index.mjs",
+    "build": "vite build",
+    "start": "vite build && node --no-warnings server/index.mjs",
+    "test": "vitest run && node --test --no-warnings tests/server.test.mjs",
+    "eval": "vitest run tests/eval.test.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.7",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2"
+  }
+}

@@ -1,0 +1,23 @@
+# Sentences and what the app should make of them: lang <TAB> sentence <TAB> expected <TAB> source
+# expected: entries joined by " | ": sugar:140:fasting  bp:130/80[/pulse]  meal:thepla*2,tea  med  symptom:chest
+#           or intent:summary / intent:insight / intent:undo / intent:help / ask:sugar_value / ask:bp_value
+# source: "written" (typed by us) or "spoken:<who>" (what the phone's recogniser wrote when a real person spoke).
+# Only "spoken" lines count towards the accuracy we report.
+gu	સવારે નરણા કોઠે સુગર 120 આવી	sugar:120:fasting	written
+gu	જમ્યા પછી સુગર 210	sugar:210:after_meal	written
+gu	બીપી 130 બાય 80	bp:130/80	written
+gu	બે થેપલા અને ચા	meal:thepla*2,tea	written
+gu	ખાંડ વગરની ચા અને બે ખાખરા	meal:tea_plain,khakhra*2	written
+gu	દવા લીધી	med	written
+gu	છાતીમાં દુખે છે	symptom:chest	written
+gu	સુગર 62 છે અને ચક્કર આવે છે	sugar:62:random | symptom:dizzy	written
+gu	શું ખાવાથી સુગર વધે છે	intent:insight	written
+hi	खाली पेट शुगर 110 आई	sugar:110:fasting	written
+hi	बीपी 160 100 है	bp:160/100	written
+hi	दो रोटी और दाल खाई	meal:roti*2,dal	written
+hi	सुबह की दवाई ले ली	med	written
+hi	सीने में दर्द हो रहा है	symptom:chest	written
+hi	मेरी शुगर कैसी है	intent:summary	written
+en	fasting sugar is 126	sugar:126:fasting	written
+en	bp 140 by 90 pulse 78	bp:140/90/78	written
+en	two rotis, dal and a bowl of curd	meal:roti*2,dal,curd	written

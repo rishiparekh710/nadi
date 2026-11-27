@@ -1,0 +1,10 @@
+{
+  "name": "Tabiyat",
+  "short_name": "Tabiyat",
+  "description": "A sugar and BP diary you speak to in Gujarati, Hindi or English",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fffbf5",
+  "theme_color": "#0f766e",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}
