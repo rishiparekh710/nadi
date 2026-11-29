@@ -159,7 +159,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
               {step === 'family' && !existing && <button className="btn quiet" onClick={next}>{W.skip[lang]}</button>}
             </>
           )}
-          <p className="foot-note">{UI.disclaimer[lang]}</p>
+          <p className="foot-note">{UI.disclaimer[lang]} · {W.voiceCredit[lang]}</p>
         </div>
       </main>
     </>

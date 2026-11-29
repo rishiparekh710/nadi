@@ -77,6 +77,7 @@ export const W = {
   doctorBody: t3('A one-message summary of your week: averages, readings out of range, medicine.', 'તમારા અઠવાડિયાનો એક સંદેશામાં સારાંશ: સરેરાશ, હદ બહારનાં રીડિંગ, દવા.', 'आपके हफ़्ते का एक संदेश में सारांश: औसत, सीमा से बाहर रीडिंग, दवाई.'),
   sendDoctor: t3('Send the week to my doctor', 'અઠવાડિયું ડૉક્ટરને મોકલો', 'हफ़्ता डॉक्टर को भेजिए'),
   settings: t3('Settings', 'સેટિંગ', 'सेटिंग'),
+  voiceCredit: t3('Gujarati and Hindi voice by ElevenLabs (elevenlabs.io)', 'ગુજરાતી અને હિન્દી અવાજ: ElevenLabs (elevenlabs.io)', 'गुजराती और हिंदी आवाज़: ElevenLabs (elevenlabs.io)'),
   // onboarding
   obWelcome: t3('Your sugar and BP, in your own voice.', 'તમારી સુગર અને બીપી, તમારા અવાજમાં.', 'आपकी शुगर और बीपी, आपकी आवाज़ में.'),
   obWelcomeBody: t3('Nadi walks you through every check by voice, learns which meals raise your sugar, and tells your family if something is wrong.',

@@ -67,7 +67,7 @@ export function Today({ home, onCheck, onSettings, onAction }: {
           {today.length ? <div className="entries">{[...today].reverse().map((e) => <EntryRow key={e.id} e={e} lang={lang} onRemove={() => diary.remove(e.id)} />)}</div>
             : <p className="empty">{W.nothingToday[lang]}</p>}
         </section>
-        <p className="foot-note">{UI.disclaimer[lang]}</p>
+        <p className="foot-note">{UI.disclaimer[lang]}<br />{W.voiceCredit[lang]}</p>
       </main>
     </>
   );

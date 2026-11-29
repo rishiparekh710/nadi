@@ -7,9 +7,9 @@
 //   npm run voices -- --list clips.json  the full list of clips, for checking the wording
 //   npm run voices -- --env-file D:/Arena/.env.local --key-name ELEVENLABS_API_KEY3   use a key kept elsewhere
 //
-// Needs ELEVENLABS_API_KEY (in the environment or in .env.local, which git ignores). Optional: NADI_VOICE_ID (a voice
-// in your ElevenLabs library; default "Kahani G – Motherly Gujarati Companion") and NADI_VOICE_MODEL (default
-// eleven_v4, which speaks Gujarati, Hindi and English).
+// Needs ELEVENLABS_API_KEY (in the environment or in .env.local, which git ignores). Optional: NADI_VOICE_ID (default
+// "Sarah"), NADI_VOICE_MODEL (default eleven_v4, which speaks Gujarati) and NADI_VOICE_MODELS (default
+// hi=eleven_flash_v2_5: half the credits).
 
 import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
@@ -34,37 +34,46 @@ function env(name: string): string | undefined {
   return undefined;
 }
 
-const VOICE = env('NADI_VOICE_ID') ?? 'PNZSttkOynSptmC8H3ZM';
+// "Sarah", an ElevenLabs built-in voice (free plans can't use Voice Library voices through the API)
+const VOICE = env('NADI_VOICE_ID') ?? 'EXAVITQu4vr4xnSDxMaL';
 const MODEL = env('NADI_VOICE_MODEL') ?? 'eleven_v4';
+// a model per language, e.g. --models hi=eleven_flash_v2_5 (half the credits; Flash speaks Hindi and English, not Gujarati)
+const MODELS: Record<string, string> = Object.fromEntries((opt('models') ?? env('NADI_VOICE_MODELS') ?? 'hi=eleven_flash_v2_5').split(',').filter(Boolean).map((x) => x.split('=')));
+const modelFor = (lang: string) => MODELS[lang] ?? MODEL;
+const COST: Record<string, number> = { eleven_flash_v2_5: 0.5, eleven_turbo_v2_5: 0.5 };
+const credits = (xs: { text: string; lang: string }[]) => Math.round(xs.reduce((s, j) => s + j.text.length * (COST[modelFor(j.lang)] ?? 1), 0));
 const KEY = env(opt('key-name') ?? 'ELEVENLABS_API_KEY');
 
-interface Manifest { voice: string; model: string; clips: Record<string, string> }
+interface Manifest { voice: string; model: string; models?: Record<string, string>; clips: Record<string, string> }
 const manifestPath = join(OUT, 'manifest.json');
 const manifest: Manifest = existsSync(manifestPath)
   ? JSON.parse(readFileSync(manifestPath, 'utf8'))
   : { voice: VOICE, model: MODEL, clips: {} };
-if (manifest.voice !== VOICE || manifest.model !== MODEL) {
-  console.log(`Voice or model changed (${manifest.voice}/${manifest.model} -> ${VOICE}/${MODEL}): recording again.`);
-  manifest.voice = VOICE; manifest.model = MODEL; manifest.clips = {};
+if (manifest.voice !== VOICE) {
+  console.log(`Voice changed (${manifest.voice} -> ${VOICE}): recording again.`);
+  manifest.voice = VOICE; manifest.clips = {};
 }
+manifest.model = MODEL;
+manifest.models = { ...(manifest.models ?? {}), ...Object.fromEntries(['gu', 'hi', 'en'].map((l) => [l, modelFor(l)])) };
 const save = () => { mkdirSync(OUT, { recursive: true }); writeFileSync(manifestPath, JSON.stringify(manifest, null, 1)); };
 
-const only = opt('lang');
+// Gujarati and Hindi by default; English is read well by phones' own voices (add it with --lang en)
+const only = (opt('lang') ?? env('NADI_VOICE_LANGS') ?? 'gu,hi').split(',');
 const jobs = allVoiceLines()
-  .filter(({ lang }) => !only || lang === only)
+  .filter(({ lang }) => only.includes(lang))
   .flatMap(({ lang, lines }) => lines.map((text) => {
-    const file = `${lang}/${createHash('sha1').update(`${VOICE}|${MODEL}|${lang}|${text}`).digest('hex').slice(0, 12)}.mp3`;
+    const file = `${lang}/${createHash('sha1').update(`${VOICE}|${modelFor(lang)}|${lang}|${text}`).digest('hex').slice(0, 12)}.mp3`;
     return { lang, text, key: `${lang}|${text}`, file };
   }));
 const todo = jobs.filter((j) => !(manifest.clips[j.key] === j.file && existsSync(join(OUT, j.file))));
 const chars = (xs: { text: string }[]) => xs.reduce((s, j) => s + j.text.length, 0);
 
-console.log(`Nadi voice: ${jobs.length} clips (${chars(jobs)} characters) in ${only ?? 'gu, hi, en'}; ${jobs.length - todo.length} already recorded.`);
+console.log(`Nadi voice: ${jobs.length} clips (${chars(jobs)} characters) in ${only.join(', ')}; ${jobs.length - todo.length} already recorded.`);
 for (const lang of ['gu', 'hi', 'en']) {
   const mine = todo.filter((j) => j.lang === lang);
-  if (mine.length) console.log(`  ${lang}: ${mine.length} to record, ${chars(mine)} characters`);
+  if (mine.length) console.log(`  ${lang}: ${mine.length} to record, ${chars(mine)} characters, about ${credits(mine)} credits with ${modelFor(lang)}`);
 }
-console.log(`  to spend now: about ${chars(todo)} ElevenLabs credits (${MODEL}, voice ${VOICE})`);
+console.log(`  to spend now: about ${credits(todo)} ElevenLabs credits (voice ${VOICE})`);
 if (opt('list')) { writeFileSync(opt('list')!, JSON.stringify(jobs, null, 1)); console.log(`clip list written to ${opt('list')}`); process.exit(0); }
 if (flag('dry-run')) process.exit(0);
 if (!KEY) {
@@ -79,7 +88,7 @@ let done = 0, failed = 0;
 
 async function record(j: (typeof queue)[number]): Promise<void> {
   for (let attempt = 0; attempt < 4; attempt++) {
-    const body: Record<string, unknown> = { text: j.text, model_id: MODEL };
+    const body: Record<string, unknown> = { text: j.text, model_id: modelFor(j.lang) };
     if (useLanguageCode) body.language_code = j.lang;
     const r = await fetch(`https://api.elevenlabs.io/v1/text-to-speech/${VOICE}?output_format=mp3_44100_64`, {
       method: 'POST', headers: { 'xi-api-key': KEY!, 'content-type': 'application/json', accept: 'audio/mpeg' }, body: JSON.stringify(body),
@@ -113,7 +122,7 @@ async function record(j: (typeof queue)[number]): Promise<void> {
 let next = 0;
 const worker = async () => { while (next < queue.length) await record(queue[next++]); };
 try {
-  await Promise.all([worker(), worker(), worker()]);
+  await Promise.all([worker(), worker()]);  // free plans allow 2 requests at a time
 } catch (e) {
   save();
   console.error(`\nStopped: ${(e as Error).message}\nRecorded ${done} clips; run again to continue (nothing is recorded twice).`);

@@ -81,8 +81,8 @@ needs `https` or `localhost`. Every voice step also has buttons and a text box.
   food names ([speech.ts](src/lib/speech.ts)). "સુગર 140, થોડી વધારે છે" plays as "સુગર" + "એકસો" + "ચાલીસ" + "થોડી
   વધારે છે", with the silence between clips trimmed. So about 1,100 clips cover everything Nadi says in three
   languages ([voicelines.ts](src/lib/voicelines.ts); `tests/voice.test.ts` proves it).
-  - `npm run voices` records them once with ElevenLabs (`eleven_v4`, voice "Kahani G – Motherly Gujarati
-    Companion", about 16,600 characters) into `public/voice/`.
+  - `npm run voices` records them once with ElevenLabs into `public/voice/`: voice "Sarah", Gujarati on `eleven_v4`
+    and Hindi on `eleven_flash_v2_5`, about 7,700 credits.
   - The app then plays the files, with no key at run time.
   - Any line without a recording is read by the phone's own voice.
 - **It talks first.** The mic asks "શું કરવું છે?" ("what would you like to do?") and keeps listening after each answer.
@@ -142,5 +142,8 @@ CI runs all of these and boots `docker compose up` with no keys ([.github/workfl
 - **Next:** medicine reminders, reading the meter's screen with the camera, more languages.
 
 Nadi is a diary, not a doctor. In an emergency, call 108.
+
+Gujarati and Hindi voice by [ElevenLabs](https://elevenlabs.io) (built-in voice "Sarah", recorded once with `npm run voices`;
+the free plan's credit line is shown in the app). English uses the phone's own voice.
 
 MIT licence.
