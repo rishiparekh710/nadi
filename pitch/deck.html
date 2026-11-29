@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tabiyat: pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  @page { size: 13.333in 7.5in; margin: 0; }
+  :root { --brand: #123A5A; --gold: #F2A93B; --ink: #1E2430; --muted: #5B6170; --paper: #FFFBF3; --line: #EADFCB; --bad: #B83A2E; --good: #2F8F5B; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 20px/1.45 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; color: var(--ink); background: #ddd; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .slide:last-child { page-break-after: auto; }
+  .tag { font: 700 14px/1 'Noto Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  h1 { font: 700 54px/1.1 'Noto Serif', serif; color: var(--brand); margin: 0 0 18px; }
+  h2 { font: 700 38px/1.15 'Noto Serif', serif; color: var(--brand); margin: 0 0 20px; }
+  h3 { font: 700 22px/1.25 'Noto Sans', sans-serif; color: var(--brand); margin: 0 0 6px; }
+  p { margin: 0 0 12px; }
+  ul, ol { margin: 0; padding-left: 26px; }
+  li { margin: 0 0 9px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 15px; color: var(--muted); }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; flex: 1; }
+  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
+  .box { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; }
+  .big { font: 800 52px/1 'Noto Sans', sans-serif; color: var(--brand); }
+  .big.red { color: var(--bad); }
+  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.32in; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 17px; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
+  th { color: var(--brand); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
+  .title { background: linear-gradient(180deg, #8EC5E8 0%, #BFE0F2 40%, #F3EBDC 78%, #F7E3C4 100%); justify-content: center; }
+  .title .card { background: rgba(255, 251, 243, .95); border-radius: 28px; padding: 40px 46px; max-width: 9.6in; }
+  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
+  .flow .box { padding: 14px 14px; font-size: 17px; }
+  .flow .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; margin-bottom: 8px; }
+  .say { font-weight: 700; color: var(--brand); }
+  .tight { font-size: 18px; } .tight li { margin-bottom: 6px; } .tight h3 { font-size: 20px; }
+  table.t2 { font-size: 15.5px; } table.t2 td, table.t2 th { padding: 7px 9px; }
+  .quote { border-left: 5px solid var(--gold); padding: 6px 0 6px 18px; font-size: 22px; }
+</style>
+</head>
+<body>
+
+<!-- 1 -->
+<section class="slide title">
+  <div class="card">
+    <div class="tag">India Runs on Voice · Round 2 · Healthcare access</div>
+    <h1>Tabiyat <span style="font-weight:600">· તબિયત · तबीयत</span></h1>
+    <p style="font-size:26px">Check your sugar and BP at home, guided step by step <b>by voice</b>, in Gujarati, Hindi or English.
+      Then just say the number. Tabiyat tells you what it means, learns which of your meals raise your sugar,
+      and alerts your family the moment a reading is dangerous.</p>
+    <p class="muted" style="margin-top:18px">Works with no keys and no internet AI: speech recognition, understanding and speech all run in the phone's browser.</p>
+    <p class="small">Live: tabiyat-mu.vercel.app · Code: github.com/rishiparekh710/tabiyat · Solo entry</p>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="slide">
+  <div class="tag">The problem</div>
+  <h2>Crores of Indians are told to check at home. Most can't keep it up.</h2>
+  <div class="cols">
+    <div>
+      <div class="cols" style="grid-template-columns:1fr 1fr; gap:18px; flex:0">
+        <div class="box"><div class="big">10.1 cr</div><p class="small">adults with diabetes, plus 13.6 crore with prediabetes (ICMR-INDIAB, 2023)</p></div>
+        <div class="box"><div class="big">31.5 cr</div><p class="small">adults with high blood pressure (ICMR-INDIAB, 2023)</p></div>
+        <div class="box"><div class="big red">7.8%</div><p class="small">of people with high BP have it under control (NFHS-5 analysis, Lancet Regional Health SE Asia)</p></div>
+        <div class="box"><div class="big red">~1 in 2</div><p class="small">rural elderly with both conditions don't take treatment as advised (Udupi study, 55.6%)</p></div>
+      </div>
+    </div>
+    <div>
+      <h3>Why home checks fail today</h3>
+      <ul>
+        <li><b>The steps are fiddly.</b> Wash, strip, lancet, drop, wait; or sit 5 minutes, cuff, arm at heart level. Get one wrong and the number is wrong.</li>
+        <li><b>The numbers are written on scraps of paper</b>, or not at all. Apps are typed, in English and made for the young.</li>
+        <li><b>A number means nothing on its own.</b> Is 210 after thepla bad? Nobody tells you, in your language, what to do now.</li>
+        <li><b>Children live in another city.</b> They hear about a 300 or a 60 days later, if ever.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Tabiyat · Problem</span><span>2</span></div>
+</section>
+
+<!-- 3 -->
+<section class="slide">
+  <div class="tag">The solution: one flow, end to end, by voice</div>
+  <h2>Papa never types. He listens, says "next", and says the number.</h2>
+  <div class="flow">
+    <div class="box"><span class="n">1</span><h3>Guided check</h3>Tap <span class="say">"સુગર તપાસો"</span>. A 3D guide shows and reads each step aloud: wash hands, strip in, lancet, drop, touch the strip.</div>
+    <div class="box"><span class="n">2</span><h3>Moves by voice</h3>His hands are busy with a lancet or a cuff, so he says <span class="say">"આગળ"</span> (next), <span class="say">"ફરી"</span> (again) or <span class="say">"पीछे"</span> (back).</div>
+    <div class="box"><span class="n">3</span><h3>Says the number</h3><span class="say">"એકસો ચાલીસ"</span> or <span class="say">"130 बाय 80"</span>. Tabiyat judges it against medical targets, says it back and saves it.</div>
+    <div class="box"><span class="n">4</span><h3>Danger gets a plan</h3>Sugar 62 → a red screen reads aloud: "eat 3 teaspoons of sugar now, sit down, check again in 15 minutes", with one tap to 108. The family page flashes and beeps.</div>
+    <div class="box"><span class="n">5</span><h3>Learns his meals</h3>He says meals too (<span class="say">"બે થેપલા અને ચા"</span>). After a few days: "after thepla and tea your sugar averages 216; after rotla and chaas, 144."</div>
+  </div>
+  <p class="quote" style="margin-top:26px">Voice isn't a feature here. It's the only interface that works when your hands hold a lancet, your eyes are weak, and you think in Gujarati.</p>
+  <div class="foot"><span>Tabiyat · Solution</span><span>3</span></div>
+</section>
+
+<!-- 4 -->
+<section class="slide">
+  <div class="tag">Who it's for</div>
+  <h2>People over 50 managing sugar or BP at home, and the children who worry about them.</h2>
+  <div class="cols tight">
+    <div>
+      <h3>Users</h3>
+      <ul>
+        <li><b>The patient:</b> 50+, Gujarati or Hindi first, with a glucometer or BP machine at home, uncomfortable typing.</li>
+        <li><b>The family:</b> a son or daughter in another city who opens a WhatsApp link once and gets alerts. No app, no login.</li>
+        <li><b>Later, the doctor:</b> a week of readings and meals instead of "sugar was fine, I think".</li>
+      </ul>
+      <h3 style="margin-top:18px">How many</h3>
+      <ul>
+        <li>About 41 crore adults have diabetes or high BP (ICMR-INDIAB; the two groups overlap).</li>
+        <li>We start with Gujarati and Hindi speakers who already own a home meter. We don't have a reliable national count of home meters, and we'll measure it in our first pilots instead of guessing.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Why now</h3>
+      <ul>
+        <li>Phones already listen and speak in Indian languages for free (gu-IN, hi-IN in Chrome on Android).</li>
+        <li>Home glucometers and BP machines are cheap and common in pharmacies, but the software around them isn't built for this user.</li>
+      </ul>
+      <h3 style="margin-top:18px">Languages</h3>
+      <p>Gujarati, Hindi and English today. A new language is new phrase lists and voice lines, not new engineering. Marathi, Tamil and Bengali are next.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Tabiyat · Users</span><span>4</span></div>
+</section>
+
+<!-- 5 -->
+<section class="slide">
+  <div class="tag">What it depends on, and what if that changes</div>
+  <h2>No paid AI in the core flow. Every outside service has a fallback.</h2>
+  <table class="t2">
+    <tr><th>Piece</th><th>Today</th><th>If it gets costly or stops working</th></tr>
+    <tr><td>Speech to text</td><td>The browser's own recogniser (Web Speech API: gu-IN, hi-IN, en-IN), free</td><td>Sarvam speech-to-text is already wired in as an optional server key; every voice step also has buttons and a text box</td></tr>
+    <tr><td>Understanding what was said</td><td>Our own rule-based parser on the phone: three scripts, every number 1–100 in Gujarati and Hindi, ~90 dishes, symptoms, next/again/back. No AI model, no internet needed</td><td>Nothing to pay. An LLM could later answer free-form questions, but readings never depend on one</td></tr>
+    <tr><td>Speaking back</td><td>The phone's built-in voices</td><td>All text is also on screen; Sarvam or ElevenLabs voices could be added for warmth</td></tr>
+    <tr><td>3D guide</td><td>three.js (open source, MIT) on the phone</td><td>Falls back to flat drawings on phones without 3D</td></tr>
+    <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel + Neon free tier for the live link</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
+    <tr><td>Family alerts</td><td>A live family page plus a one-tap WhatsApp message</td><td>WhatsApp Business API or SMS for push alerts when a family plan pays for them</td></tr>
+  </table>
+  <div class="foot"><span>Tabiyat · Dependencies</span><span>5</span></div>
+</section>
+
+<!-- 6 -->
+<section class="slide">
+  <div class="tag">Safety and trust</div>
+  <h2>A diary, not a doctor, and honest about it.</h2>
+  <div class="cols">
+    <div>
+      <ul>
+        <li><b>Published targets, not guesses.</b> Sugar: ADA targets (80–130 fasting, under 180 after meals, under 70 is low). BP: ACC/AHA and Indian guidelines (180/120 and above is a crisis).</li>
+        <li><b>It never changes medicine.</b> High readings say "take your medicine as your doctor said" and "call your doctor today".</li>
+        <li><b>Every emergency screen shows 108 first.</b> Chest pain and stroke signs go straight to "call 108 now".</li>
+        <li><b>Every number it says comes from the person's own readings.</b> The meal insight is an average of real readings, with how many times it was seen.</li>
+      </ul>
+    </div>
+    <div>
+      <ul>
+        <li><b>Private by design.</b> The diary lives on the phone first. The family link is read-only, and the phone's write key never leaves the phone.</li>
+        <li><b>Undo everywhere.</b> "ખોટું" (wrong) or one tap removes a wrong entry.</li>
+        <li><b>Tested:</b> 89 parser and logic tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
+        <li><b>Known gaps:</b> accuracy on real elderly speech isn't measured yet (that's our first pilot), and the Gujarati and Hindi lines need a review by a clinician who speaks them.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Tabiyat · Safety</span><span>6</span></div>
+</section>
+
+<!-- 7 -->
+<section class="slide">
+  <div class="tag">Launch plan</div>
+  <h2>Start where the meter is bought. Grow through the family.</h2>
+  <div class="cols3" style="flex:1">
+    <div class="box">
+      <h3>First 100 users (weeks 1–6)</h3>
+      <ul>
+        <li>Anand and Ahmedabad, Gujarat, our home ground.</li>
+        <li>Pharmacies and diagnostic labs: staff set Tabiyat up when a glucometer or BP machine is sold, in 2 minutes.</li>
+        <li>Two diabetologists' clinics hand a QR card to patients.</li>
+        <li>Senior citizens' groups and temple and society WhatsApp groups.</li>
+        <li>Measure: checks per week, accuracy on real speech, alerts that reached family.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>The growth loop</h3>
+      <ul>
+        <li>Every user brings a family member: the alert link is sent on WhatsApp, and the son or daughter sees the value on day one.</li>
+        <li>Children in cities install it for parents back home. That's our second channel: "set up Mummy's Tabiyat".</li>
+        <li>Each new language opens a new state with the same playbook.</li>
+      </ul>
+    </div>
+    <div class="box">
+      <h3>Business</h3>
+      <ul>
+        <li>Free for the patient, forever: checks, voice and the diary.</li>
+        <li>Family plan (around ₹99/month): WhatsApp/SMS push alerts, a weekly summary, a doctor report.</li>
+        <li>Partners: glucometer and BP-machine brands (a QR in the box), pharmacy chains, diagnostic labs, insurers who want controlled sugar.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Tabiyat · Launch</span><span>7</span></div>
+</section>
+
+<!-- 8 -->
+<section class="slide">
+  <div class="tag">Built for Round 2</div>
+  <h2>What works today, and what's next.</h2>
+  <div class="cols">
+    <div>
+      <h3>Working now (try the live link)</h3>
+      <ul>
+        <li>Guided sugar and BP checks, read aloud in Gujarati, Hindi or English, moved by voice.</li>
+        <li>Say the number → judged, spoken back, saved, with the family alerted if dangerous.</li>
+        <li>Say anything: meals, medicine, readings, "how was my week?", "what raises my sugar?"</li>
+        <li>Emergency guides for low and high sugar, BP crisis, chest pain, stroke signs and dizziness.</li>
+        <li>A live family page, the meal insight, a weekly chart, offline saving, and starting with no keys.</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Next</h3>
+      <ul>
+        <li>A pilot with 20 families in Anand to measure accuracy on real elderly speech.</li>
+        <li>Medicine reminders by voice, and a one-page report for the doctor.</li>
+        <li>Reading the meter's screen with the camera, as a second check on the spoken number.</li>
+        <li>Marathi, Tamil and Bengali.</li>
+      </ul>
+      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 3,100 lines of app code plus tests, was written during the hackathon. See the README and git history.</p>
+    </div>
+  </div>
+  <div class="foot"><span>Tabiyat · Status</span><span>8</span></div>
+</section>
+
+</body>
+</html>
