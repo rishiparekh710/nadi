@@ -15,6 +15,7 @@ import { createHash } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { allVoiceLines } from '../src/lib/voicelines';
+import { allNumberWords } from '../src/lib/speech';
 
 const ROOT = process.cwd();
 const OUT = join(ROOT, 'public', 'voice');
@@ -38,7 +39,7 @@ function env(name: string): string | undefined {
 const VOICE = env('NADI_VOICE_ID') ?? 'EXAVITQu4vr4xnSDxMaL';
 const MODEL = env('NADI_VOICE_MODEL') ?? 'eleven_v4';
 // a model per language, e.g. --models hi=eleven_flash_v2_5 (half the credits; Flash speaks Hindi and English, not Gujarati)
-const MODELS: Record<string, string> = Object.fromEntries((opt('models') ?? env('NADI_VOICE_MODELS') ?? 'hi=eleven_flash_v2_5').split(',').filter(Boolean).map((x) => x.split('=')));
+const MODELS: Record<string, string> = Object.fromEntries((opt('models') ?? env('NADI_VOICE_MODELS') ?? 'hi=eleven_flash_v2_5,en=eleven_flash_v2_5').split(',').filter(Boolean).map((x) => x.split('=')));
 const modelFor = (lang: string) => MODELS[lang] ?? MODEL;
 const COST: Record<string, number> = { eleven_flash_v2_5: 0.5, eleven_turbo_v2_5: 0.5 };
 const credits = (xs: { text: string; lang: string }[]) => Math.round(xs.reduce((s, j) => s + j.text.length * (COST[modelFor(j.lang)] ?? 1), 0));
@@ -57,15 +58,18 @@ manifest.model = MODEL;
 manifest.models = { ...(manifest.models ?? {}), ...Object.fromEntries(['gu', 'hi', 'en'].map((l) => [l, modelFor(l)])) };
 const save = () => { mkdirSync(OUT, { recursive: true }); writeFileSync(manifestPath, JSON.stringify(manifest, null, 1)); };
 
-// Gujarati and Hindi by default; English is read well by phones' own voices (add it with --lang en)
-const only = (opt('lang') ?? env('NADI_VOICE_LANGS') ?? 'gu,hi').split(',');
+// all three languages by default (--lang gu,hi to limit)
+const only = (opt('lang') ?? env('NADI_VOICE_LANGS') ?? 'gu,hi,en').split(',');
 const jobs = allVoiceLines()
   .filter(({ lang }) => only.includes(lang))
   .flatMap(({ lang, lines }) => lines.map((text) => {
     const file = `${lang}/${createHash('sha1').update(`${VOICE}|${modelFor(lang)}|${lang}|${text}`).digest('hex').slice(0, 12)}.mp3`;
     return { lang, text, key: `${lang}|${text}`, file };
   }));
-const todo = jobs.filter((j) => !(manifest.clips[j.key] === j.file && existsSync(join(OUT, j.file))));
+// number words first: if credits run out part-way, readings still get the recorded voice
+const isNumber = (j: { lang: string; text: string }) => allNumberWords(j.lang as 'gu' | 'hi' | 'en').includes(j.text);
+const todo = jobs.filter((j) => !(manifest.clips[j.key] === j.file && existsSync(join(OUT, j.file))))
+  .sort((a, b) => Number(isNumber(b)) - Number(isNumber(a)));
 const chars = (xs: { text: string }[]) => xs.reduce((s, j) => s + j.text.length, 0);
 
 console.log(`Nadi voice: ${jobs.length} clips (${chars(jobs)} characters) in ${only.join(', ')}; ${jobs.length - todo.length} already recorded.`);
@@ -104,8 +108,8 @@ async function record(j: (typeof queue)[number]): Promise<void> {
     }
     const msg = await r.text();
     if ((r.status === 400 || r.status === 422) && useLanguageCode && /language/i.test(msg)) { useLanguageCode = false; continue; }
+    if (/quota|credits|insufficient/i.test(msg)) throw new Error(`This key is out of ElevenLabs credits: ${msg.slice(0, 160)}`);
     if (r.status === 401) throw new Error('ElevenLabs refused the key (401). Check ELEVENLABS_API_KEY.');
-    if (/quota|credits|insufficient/i.test(msg)) throw new Error(`Out of ElevenLabs credits: ${msg.slice(0, 200)}`);
     if (r.status === 402 || /paid_plan_required|library voices/i.test(msg)) {
       throw new Error('This account is on the free plan, and free plans cannot use Voice Library voices through the API. Upgrade it (Starter is enough), or set NADI_VOICE_ID to a voice you designed in this account.');
     }
