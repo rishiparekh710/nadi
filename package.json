@@ -1,8 +1,8 @@
 {
-  "name": "tabiyat",
+  "name": "nadi",
   "version": "0.1.0",
   "private": true,
-  "description": "Tabiyat: a sugar and BP diary you speak to in Gujarati, Hindi or English, that learns which meals raise your sugar and alerts your family",
+  "description": "Nadi: a sugar and BP diary you speak to in Gujarati, Hindi or English, that learns which meals raise your sugar and alerts your family",
   "type": "module",
   "license": "MIT",
   "engines": {
@@ -18,6 +18,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "lucide-react": "^1.84.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

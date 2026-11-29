@@ -1,4 +1,4 @@
-// Tabiyat's own server, for `docker compose up` and `npm start`: the diary API on a SQLite file, plus the built app.
+// Nadi's own server, for `docker compose up` and `npm start`: the diary API on a SQLite file, plus the built app.
 // Node's own modules only, and no keys needed.
 //
 //   PORT=8080 DATA_DIR=./data node server/index.mjs
@@ -20,13 +20,13 @@ const TYPES = {
 
 export function makeServer({ dataDir = join(ROOT, 'data'), distDir = join(ROOT, 'dist'), sarvamKey = process.env.SARVAM_API_KEY ?? '' } = {}) {
   if (dataDir !== ':memory:') mkdirSync(dataDir, { recursive: true });
-  const store = openDb(dataDir === ':memory:' ? ':memory:' : join(dataDir, 'tabiyat.db'));
+  const store = openDb(dataDir === ':memory:' ? ':memory:' : join(dataDir, 'nadi.db'));
   const api = makeApi({ store, sarvamKey });
 
   function file(req, res, path) {
     if (!existsSync(distDir)) {
       res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8' });
-      return res.end('Tabiyat server is running. Build the app first: npm run build');
+      return res.end('Nadi server is running. Build the app first: npm run build');
     }
     let p = normalize(join(distDir, decodeURIComponent(path)));
     if (!p.startsWith(distDir)) { res.writeHead(403); return res.end(); }
@@ -49,6 +49,6 @@ export function makeServer({ dataDir = join(ROOT, 'data'), distDir = join(ROOT, 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.PORT ?? 8080);
   makeServer({ dataDir: process.env.DATA_DIR ?? join(ROOT, 'data') }).listen(port, () => {
-    console.log(`Tabiyat on http://localhost:${port}  (server-side listening: ${process.env.SARVAM_API_KEY ? 'Sarvam' : 'key not set, browsers listen by themselves'})`);
+    console.log(`Nadi on http://localhost:${port}  (server-side listening: ${process.env.SARVAM_API_KEY ? 'Sarvam' : 'key not set, browsers listen by themselves'})`);
   });
 }

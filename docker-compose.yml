@@ -1,14 +1,14 @@
 # docker compose up  ->  open http://localhost:8080
 # No keys needed. SARVAM_API_KEY is optional (better listening for browsers that can't listen by themselves).
 services:
-  tabiyat:
+  nadi:
     build: .
     ports:
       - "8080:8080"
     environment:
       - SARVAM_API_KEY=${SARVAM_API_KEY:-}
     volumes:
-      - tabiyat-data:/data
+      - nadi-data:/data
     restart: unless-stopped
 volumes:
-  tabiyat-data:
+  nadi-data:

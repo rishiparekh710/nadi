@@ -122,3 +122,33 @@ export const FOOD: Record<string, Food> = Object.fromEntries(FOODS.map((f) => [f
 export const PLAIN_TWIN: Record<string, string> = { tea: 'tea_plain', coffee: 'coffee_plain' };
 
 export const foodName = (id: string, lang: 'gu' | 'hi' | 'en') => FOOD[id]?.[lang] ?? id;
+
+/**
+ * Carbohydrate in one usual helping, in grams, approximate (from standard Indian food composition values, e.g.
+ * IFCT 2017, for a typical home portion: 1 roti, 1 bowl of rice or dal, 1 cup of tea with 2 teaspoons of sugar).
+ * Used to show how heavy a day's plate was, never as a prescription.
+ */
+export const CARBS: Record<string, number> = {
+  roti: 15, thepla: 18, bhakhri: 25, rotlo: 35, paratha: 25, aloo_paratha: 40, puri: 10, naan: 45, bread: 13, pav: 25,
+  khakhra: 10, rice: 42, khichdi: 40, biryani: 65, curd_rice: 40, dal: 18, kadhi: 10, sabzi: 10, potato: 25,
+  undhiyu: 25, rajma: 25, chole: 30, sambar: 15, paneer: 4, sprouts: 20, salad: 5, egg: 1, chicken: 0, fish: 0,
+  mutton: 0, poha: 45, upma: 40, dhokla: 30, handvo: 30, khandvi: 15, chilla: 20, idli: 15, dosa: 35, oats: 30,
+  sandwich: 30, fafda: 25, jalebi: 35, gathiya: 25, namkeen: 15, samosa: 25, kachori: 25, bhajiya: 20, vada_pav: 45,
+  pav_bhaji: 70, pani_puri: 30, dabeli: 40, sabudana: 60, noodles: 55, pizza: 60, biscuit: 7, makhana: 20, nuts: 6,
+  tea: 12, tea_plain: 2, coffee: 12, coffee_plain: 2, milk: 12, chaas: 5, lassi: 35, curd: 6, juice: 28,
+  cold_drink: 33, sharbat: 30, coconut: 9, banana: 25, mango: 30, aamras: 40, apple: 20, papaya: 15, chikoo: 20,
+  grapes: 25, orange: 15, guava: 12, watermelon: 12, dates: 18, mithai: 20, laddoo: 25, gulab_jamun: 25,
+  shrikhand: 45, halwa: 40, kheer: 35, ice_cream: 20, chocolate: 15, sugar: 5,
+};
+
+/** Approximate carbs in a list of foods, in grams. */
+export const carbsOf = (items: { id: string; qty: number }[]) =>
+  Math.round(items.reduce((s, f) => s + (CARBS[f.id] ?? 15) * f.qty, 0));
+
+/** Lighter choices for each part of the day, for suggestions when the diary has no history yet. */
+export const LIGHT: Record<'breakfast' | 'lunch' | 'snack' | 'dinner', string[][]> = {
+  breakfast: [['chilla', 'curd'], ['sprouts', 'tea_plain'], ['upma', 'tea_plain']],
+  lunch: [['roti', 'dal', 'sabzi', 'salad'], ['rotlo', 'sabzi', 'chaas']],
+  snack: [['makhana', 'tea_plain'], ['guava'], ['nuts', 'coffee_plain']],
+  dinner: [['rotlo', 'sabzi', 'chaas'], ['khichdi', 'kadhi', 'salad'], ['chilla', 'curd']],
+};

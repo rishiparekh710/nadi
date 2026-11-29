@@ -1,5 +1,5 @@
-// Tabiyat: adapted from my own earlier health prototype (built 8-10 Nov 2026, before this hackathon). Changes for
-// Tabiyat: our colours, Indian skin tones and a kurta sleeve, the card is a test strip with no kit code, and every
+// Nadi: adapted from my own earlier health prototype (built 8-10 Nov 2026, before this hackathon). Changes for
+// Nadi: our colours, Indian skin tones and a kurta sleeve, the card is a test strip with no kit code, and every
 // on-screen label is translated (window.HX3D_TR) into Gujarati, Hindi or English.
 // The guide's 3D scenes: soft clay-toy hands, a glossy drop with a face, studio light, gentle camera drift that follows
 // the phone's tilt. One small WebGL renderer, reused for every step. Falls back to the flat scenes in art.js when

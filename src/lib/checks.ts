@@ -14,9 +14,9 @@ const t3 = (en: string, gu: string, hi: string): Three => ({ en, gu, hi });
 export type CheckKind = 'sugar' | 'bp';
 
 export interface Step {
-  /** a 3D scene (public/vendor/guide3d.js) or a big emoji */
+  /** a 3D scene (public/vendor/guide3d.js) or a line icon */
   scene?: 'hello' | 'warm' | 'wipe' | 'lancet' | 'squeeze' | 'fill';
-  emoji?: string;
+  icon?: 'rest' | 'cuff' | 'arm' | 'start';
   title: Three;
   body: Three;
   /** seconds, with a ring that counts down */
@@ -55,19 +55,19 @@ export const STEPS: Record<CheckKind, Step[]> = {
       body: t3('Say the number on your meter, like "one forty".', 'મીટર પર જે નંબર દેખાય તે બોલો, જેમ કે "એકસો ચાલીસ".', 'मीटर पर जो नंबर दिखे, बोलिए, जैसे "एक सौ चालीस".') },
   ],
   bp: [
-    { emoji: '🪑', timer: 300, title: t3('Sit and rest', 'આરામથી બેસો', 'आराम से बैठिए'),
+    { icon: 'rest', timer: 300, title: t3('Sit and rest', 'આરામથી બેસો', 'आराम से बैठिए'),
       body: t3('Sit with your back supported and feet flat on the floor. Rest quietly for 5 minutes.',
         'ખુરશી પર પીઠ ટેકવીને બેસો, પગ જમીન પર. 5 મિનિટ શાંતિથી બેસો.',
         'कुर्सी पर पीठ टिकाकर बैठिए, पैर ज़मीन पर. 5 मिनट शांति से बैठिए.') },
-    { emoji: '💪', title: t3('Put the cuff on', 'પટ્ટો બાંધો', 'पट्टा बाँधिए'),
+    { icon: 'cuff', title: t3('Put the cuff on', 'પટ્ટો બાંધો', 'पट्टा बाँधिए'),
       body: t3('Wrap the cuff on your bare left arm, two fingers above the elbow.',
         'ખુલ્લા ડાબા હાથ પર, કોણીથી બે આંગળી ઉપર પટ્ટો બાંધો.',
         'खुली बाईं बाँह पर, कोहनी से दो उंगली ऊपर पट्टा बाँधिए.') },
-    { emoji: '🫀', title: t3('Arm on the table', 'હાથ ટેબલ પર', 'हाथ मेज़ पर'),
+    { icon: 'arm', title: t3('Arm on the table', 'હાથ ટેબલ પર', 'हाथ मेज़ पर'),
       body: t3('Rest your arm on a table at heart level. Don\'t talk while it measures.',
         'હાથ ટેબલ પર, હૃદયની ઊંચાઈએ રાખો. માપતી વખતે બોલશો નહીં.',
         'हाथ मेज़ पर, दिल की ऊँचाई पर रखिए. नापते समय बोलिए मत.') },
-    { emoji: '▶️', title: t3('Press start', 'બટન દબાવો', 'बटन दबाइए'),
+    { icon: 'start', title: t3('Press start', 'બટન દબાવો', 'बटन दबाइए'),
       body: t3('Press the start button and wait until it finishes.', 'મશીનનું બટન દબાવો અને પૂરું થાય ત્યાં સુધી રાહ જુઓ.', 'मशीन का बटन दबाइए और पूरा होने तक रुकिए.') },
     { scene: 'hello', listen: true, title: t3('Now say the numbers', 'હવે નંબર બોલો', 'अब नंबर बोलिए'),
       body: t3('Say both numbers on the screen, like "130 by 80".', 'સ્ક્રીન પરના બંને નંબર બોલો, જેમ કે "130 બાય 80".', 'स्क्रीन के दोनों नंबर बोलिए, जैसे "130 बाय 80".') },

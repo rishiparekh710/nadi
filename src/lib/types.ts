@@ -38,4 +38,5 @@ export interface Home {
   phone?: string;       // their own number, so the family can call back
   familyName?: string;  // who gets the alerts ("Rohan")
   familyPhone?: string; // their WhatsApp number, digits with country code ("919812345678")
+  tracks?: ('sugar' | 'bp')[]; // what they keep an eye on (kept on the phone)
 }

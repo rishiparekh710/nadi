@@ -1,0 +1,113 @@
+// Words for Nadi's screens (tabs, onboarding, food, trends, family), in Gujarati, Hindi and English. The diary's
+// spoken replies and emergency guides live in i18n.ts.
+
+import type { Lang } from './types';
+
+type Three = Record<Lang, string>;
+const t3 = (en: string, gu: string, hi: string): Three => ({ en, gu, hi });
+
+export const W = {
+  // tabs
+  today: t3('Today', 'આજે', 'आज'),
+  food: t3('Food', 'ભોજન', 'भोजन'),
+  trends: t3('Trends', 'વલણ', 'रुझान'),
+  family: t3('Family', 'પરિવાર', 'परिवार'),
+  speak: t3('Speak', 'બોલો', 'बोलिए'),
+  // greetings
+  morning: t3('Good morning', 'સુપ્રભાત', 'सुप्रभात'),
+  afternoon: t3('Good afternoon', 'નમસ્તે', 'नमस्ते'),
+  evening: t3('Good evening', 'શુભ સાંજ', 'शुभ संध्या'),
+  // today
+  lastSugar: t3('Last sugar', 'છેલ્લી સુગર', 'पिछली शुगर'),
+  noReading: t3('No reading yet today', 'આજે હજી રીડિંગ નથી', 'आज अभी कोई रीडिंग नहीं'),
+  mgdl: t3('mg/dL', 'mg/dL', 'mg/dL'),
+  inRange: t3('Target 80–180', 'લક્ષ્ય 80–180', 'लक्ष्य 80–180'),
+  bpShort: t3('BP', 'બીપી', 'बीपी'),
+  carbsShort: t3('Carbs', 'કાર્બ્સ', 'कार्ब्स'),
+  medsShort: t3('Medicine', 'દવા', 'दवाई'),
+  checkSugar: t3('Check sugar', 'સુગર તપાસો', 'शुगर जाँचिए'),
+  checkBp: t3('Check BP', 'બીપી તપાસો', 'बीपी जाँचिए'),
+  guided: t3('Guided, by voice', 'અવાજથી, પગલે પગલે', 'आवाज़ से, कदम-कदम'),
+  forYou: t3('For you', 'તમારા માટે', 'आपके लिए'),
+  yourDay: t3('Your day', 'તમારો દિવસ', 'आपका दिन'),
+  nothingToday: t3('Nothing yet today. Tap the mic and say a reading or a meal.', 'આજે હજી કંઈ નથી. માઇક દબાવીને રીડિંગ કે જમવાનું બોલો.', 'आज अभी कुछ नहीं. माइक दबाकर रीडिंग या खाना बोलिए.'),
+  open: t3('Open', 'ખોલો', 'खोलिए'),
+  startCheck: t3('Start the check', 'તપાસ શરૂ કરો', 'जाँच शुरू कीजिए'),
+  sayIt: t3('Say it', 'બોલો', 'बोलिए'),
+  share: t3('Send', 'મોકલો', 'भेजिए'),
+  // voice sheet
+  listening: t3('Listening…', 'સાંભળું છું…', 'सुन रहे हैं…'),
+  tapToTalk: t3('Tap the circle and speak', 'વર્તુળ દબાવીને બોલો', 'घेरा दबाकर बोलिए'),
+  trySaying: t3('Try saying', 'આમ બોલી જુઓ', 'ऐसे बोलकर देखिए'),
+  typeInstead: t3('Or type it', 'અથવા લખો', 'या लिखिए'),
+  done: t3('Done', 'બરાબર', 'ठीक है'),
+  undo: t3('Undo', 'પાછું લો', 'वापस लीजिए'),
+  next: t3('What to do next', 'હવે શું કરવું', 'अब क्या करें'),
+  // food
+  foodTitle: t3('Your plate', 'તમારી થાળી', 'आपकी थाली'),
+  carbsToday: t3('g carbs today, approx.', 'ગ્રામ કાર્બ્સ આજે, આશરે', 'ग्राम कार्ब्स आज, लगभग'),
+  sayMeal: t3('Say what you ate', 'શું ખાધું તે બોલો', 'क्या खाया, बोलिए'),
+  sayMealHint: t3('"Two theplas and tea"', '"બે થેપલા અને ચા"', '"दो रोटी और दाल"'),
+  sugarAfter: t3('Sugar after', 'પછી સુગર', 'बाद में शुगर'),
+  notMeasured: t3('Check 2 hours later to see what this meal does', 'આ જમવાની અસર જોવા 2 કલાક પછી તપાસો', 'इस खाने का असर देखने के लिए 2 घंटे बाद जाँचिए'),
+  low: t3('Light', 'હળવું', 'हल्का'),
+  medium: t3('Medium', 'મધ્યમ', 'मध्यम'),
+  high: t3('Heavy', 'ભારે', 'भारी'),
+  ranked: t3('Your meals, by sugar after', 'તમારું જમવાનું, પછીની સુગર પ્રમાણે', 'आपका खाना, बाद की शुगर के हिसाब से'),
+  rankedEmpty: t3('Say your meals and check 2 hours later. Your own ranking appears here.', 'જમવાનું બોલો અને 2 કલાક પછી તપાસો. તમારી પોતાની યાદી અહીં આવશે.', 'खाना बोलिए और 2 घंटे बाद जाँचिए. आपकी अपनी सूची यहाँ आएगी.'),
+  times: t3('{n}×', '{n} વાર', '{n} बार'),
+  // trends
+  trendsTitle: t3('Last 7 days', 'છેલ્લા 7 દિવસ', 'पिछले 7 दिन'),
+  fasting: t3('Fasting', 'ખાલી પેટે', 'खाली पेट'),
+  afterMeals: t3('After meals', 'જમ્યા પછી', 'खाने के बाद'),
+  outOfRange: t3('Out of range', 'હદ બહાર', 'सीमा से बाहर'),
+  average: t3('Average', 'સરેરાશ', 'औसत'),
+  history: t3('History', 'ઇતિહાસ', 'इतिहास'),
+  noTrends: t3('A few days of readings will draw your trend here.', 'થોડા દિવસનાં રીડિંગથી અહીં તમારો ગ્રાફ બનશે.', 'कुछ दिनों की रीडिंग से यहाँ आपका ग्राफ़ बनेगा.'),
+  // family
+  familyTitle: t3('Looking out for you', 'તમારું ધ્યાન રાખનાર', 'आपका ध्यान रखने वाले'),
+  familyBody: t3('They see your readings as you say them, and get an alert with a sound the moment one is dangerous. No app, no login: just this link.',
+    'તમે બોલો એ જ ક્ષણે એમને રીડિંગ દેખાય છે, અને જોખમી રીડિંગ પર અવાજ સાથે અલર્ટ આવે છે. કોઈ એપ કે લૉગિન નહીં: ફક્ત આ લિંક.',
+    'आप बोलते ही उन्हें रीडिंग दिखती है, और ख़तरनाक रीडिंग पर आवाज़ के साथ अलर्ट आता है. कोई ऐप या लॉगिन नहीं: बस यह लिंक.'),
+  sendLink: t3('Send the link on WhatsApp', 'WhatsApp પર લિંક મોકલો', 'WhatsApp पर लिंक भेजिए'),
+  copy: t3('Copy', 'કૉપી', 'कॉपी'),
+  copied: t3('Copied', 'કૉપી થયું', 'कॉपी हुआ'),
+  preview: t3('See what they see', 'એમને શું દેખાય છે તે જુઓ', 'उन्हें क्या दिखता है, देखिए'),
+  doctorTitle: t3('For your doctor', 'ડૉક્ટર માટે', 'डॉक्टर के लिए'),
+  doctorBody: t3('A one-message summary of your week: averages, readings out of range, medicine.', 'તમારા અઠવાડિયાનો એક સંદેશામાં સારાંશ: સરેરાશ, હદ બહારનાં રીડિંગ, દવા.', 'आपके हफ़्ते का एक संदेश में सारांश: औसत, सीमा से बाहर रीडिंग, दवाई.'),
+  sendDoctor: t3('Send the week to my doctor', 'અઠવાડિયું ડૉક્ટરને મોકલો', 'हफ़्ता डॉक्टर को भेजिए'),
+  settings: t3('Settings', 'સેટિંગ', 'सेटिंग'),
+  // onboarding
+  obWelcome: t3('Your sugar and BP, in your own voice.', 'તમારી સુગર અને બીપી, તમારા અવાજમાં.', 'आपकी शुगर और बीपी, आपकी आवाज़ में.'),
+  obWelcomeBody: t3('Nadi walks you through every check by voice, learns which meals raise your sugar, and tells your family if something is wrong.',
+    'નાડી દરેક તપાસમાં અવાજથી સાથ આપે છે, કયું જમવાનું સુગર વધારે છે તે શીખે છે, અને કંઈ ખોટું હોય તો પરિવારને જણાવે છે.',
+    'नाड़ी हर जाँच में आवाज़ से साथ देती है, कौन सा खाना शुगर बढ़ाता है यह सीखती है, और कुछ गड़बड़ हो तो परिवार को बताती है.'),
+  begin: t3('Begin', 'શરૂ કરીએ', 'शुरू करें'),
+  continue: t3('Continue', 'આગળ', 'आगे'),
+  back: t3('Back', 'પાછળ', 'पीछे'),
+  obLang: t3('Which language do you speak at home?', 'ઘરે કઈ ભાષા બોલો છો?', 'घर पर कौन सी भाषा बोलते हैं?'),
+  obName: t3('What should I call you?', 'તમને શું કહીને બોલાવું?', 'आपको किस नाम से बुलाऊँ?'),
+  obNameHint: t3('Say it, or type it', 'બોલો, અથવા લખો', 'बोलिए, या लिखिए'),
+  obTrack: t3('What would you like to keep an eye on?', 'શેનું ધ્યાન રાખવું છે?', 'किसका ध्यान रखना है?'),
+  sugarLong: t3('Sugar', 'સુગર', 'शुगर'),
+  sugarSub: t3('Diabetes or prediabetes', 'ડાયાબિટીસ કે પ્રી-ડાયાબિટીસ', 'डायबिटीज़ या प्री-डायबिटीज़'),
+  bpLong: t3('Blood pressure', 'બ્લડ પ્રેશર', 'ब्लड प्रेशर'),
+  bpSub: t3('High BP', 'હાઈ બીપી', 'हाई बीपी'),
+  obFamily: t3('Who should know if a reading is dangerous?', 'રીડિંગ જોખમી હોય તો કોને ખબર પડવી જોઈએ?', 'रीडिंग ख़तरनाक हो तो किसे पता चलना चाहिए?'),
+  obFamilyName: t3('Their name', 'એમનું નામ', 'उनका नाम'),
+  obFamilyPhone: t3('Their WhatsApp number', 'એમનો WhatsApp નંબર', 'उनका WhatsApp नंबर'),
+  obMyPhone: t3('Your number, so they can call you', 'તમારો નંબર, જેથી તેઓ ફોન કરી શકે', 'आपका नंबर, ताकि वे फ़ोन कर सकें'),
+  skip: t3('Skip for now', 'હમણાં નહીં', 'अभी नहीं'),
+  obReady: t3('All set, {name}.', 'બધું તૈયાર છે, {name}.', 'सब तैयार है, {name}.'),
+  obReadyBody: t3('Start with your first check, or look around with a sample week of readings and meals.',
+    'પહેલી તપાસથી શરૂ કરો, અથવા નમૂનાના અઠવાડિયા સાથે બધું જોઈ લો.',
+    'पहली जाँच से शुरू कीजिए, या नमूने के हफ़्ते के साथ सब देख लीजिए.'),
+  firstCheck: t3('Do my first check', 'પહેલી તપાસ કરું', 'पहली जाँच करूँ'),
+  sampleWeek: t3('Explore with a sample week', 'નમૂનાના અઠવાડિયા સાથે જુઓ', 'नमूने के हफ़्ते के साथ देखिए'),
+};
+
+export const GREET_SAY: Record<Lang, string> = {
+  gu: 'નમસ્તે! હું નાડી. તમને શું કહીને બોલાવું?',
+  hi: 'नमस्ते! मैं नाड़ी. आपको किस नाम से बुलाऊँ?',
+  en: 'Namaste! I am Nadi. What should I call you?',
+};

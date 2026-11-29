@@ -3,7 +3,10 @@
 // (read only).
 
 import { useEffect, useRef, useState } from 'react';
-import { describe, EntryList, Insight, Sky, Today, Week, timeOf } from '../components/bits';
+import { BellRing, Check, Phone } from 'lucide-react';
+import { Aura, dayOf, describe, Gauge, History, Ranked, timeOf, WeekChart } from '../components/ui';
+import { week } from '../lib/insight';
+import { W } from '../lib/words';
 import { beep, speak } from '../app/speech';
 import { fill, GUIDES, LANG_NAME, UI } from '../lib/i18n';
 import type { Entry, Lang } from '../lib/types';
@@ -28,11 +31,11 @@ export function Family({ code }: { code: string }) {
 
   // alerts the family has tapped "OK" on, remembered on this phone
   const [seen, setSeenState] = useState<Set<string>>(() => {
-    try { return new Set(JSON.parse(localStorage.getItem(`tabiyat.seen.${code}`) ?? '[]')); } catch { return new Set(); }
+    try { return new Set(JSON.parse(localStorage.getItem(`nadi.seen.${code}`) ?? '[]')); } catch { return new Set(); }
   });
   const dismiss = (id: string) => setSeenState((s) => {
     const next = new Set(s).add(id);
-    try { localStorage.setItem(`tabiyat.seen.${code}`, JSON.stringify([...next].slice(-200))); } catch { /* fine */ }
+    try { localStorage.setItem(`nadi.seen.${code}`, JSON.stringify([...next].slice(-200))); } catch { /* fine */ }
     return next;
   });
 
@@ -67,51 +70,65 @@ export function Family({ code }: { code: string }) {
     if (soundRef.current) { beep(4); setTimeout(() => speak(what, l), 2200); }
     navigator.vibrate?.([400, 200, 400, 200, 400]);
     if ('Notification' in window && Notification.permission === 'granted') {
-      try { new Notification(`⚠️ ${UI.app[l]}`, { body: what, tag: e.id, requireInteraction: true }); } catch { /* some phones need a service worker */ }
+      try { new Notification(UI.app[l], { body: what, tag: e.id, requireInteraction: true }); } catch { /* some phones need a service worker */ }
     }
   }
 
-  if (missing) return <><Sky /><main className="app bottom"><div className="sheet">{UI.notFound[lang]}</div></main></>;
-  if (!home) return <><Sky /><main className="app bottom"><div className="sheet muted">…</div></main></>;
+  if (missing) return <><Aura /><main className="page full"><div className="glass card" style={{ marginTop: 'auto' }}>{UI.notFound[lang]}</div></main></>;
+  if (!home) return <><Aura /><main className="page full"><div className="glass card faint" style={{ marginTop: 'auto' }}>…</div></main></>;
 
   const alerts = entries.filter((e) => isAlert(e) && e.at > Date.now() - ALERT_FOR && !seen.has(e.id)).reverse();
+  const sugar = [...entries].reverse().find((e) => e.data.kind === 'sugar');
+  const bp = [...entries].reverse().find((e) => e.data.kind === 'bp');
 
   return (
     <>
-      <Sky alarm={alerts.length > 0} />
-      <main className="app">
-        <header className="top">
-          <div className="brand"><img src="/icon.svg" alt="" /><div><b>{fill(UI.liveDiary[lang], { name: home.name })}</b><span className={`live ${live ? '' : 'off'}`}>{live ? `● ${UI.connected[lang]}` : UI.reconnecting[lang]}</span></div></div>
+      <Aura alert={alerts.length > 0} />
+      <main className="page full">
+        <header className="top enter">
+          <div>
+            <span className={`live ${live ? '' : 'off'}`}><i className="dot" />{live ? UI.connected[lang] : UI.reconnecting[lang]}</span>
+            <h1 style={{ marginTop: 10 }}>{fill(UI.liveDiary[lang], { name: home.name })}</h1>
+          </div>
           <select value={lang} onChange={(e) => setLang(e.target.value as Lang)} aria-label={UI.language[lang]}>
             {(['gu', 'hi', 'en'] as Lang[]).map((l) => <option key={l} value={l}>{LANG_NAME[l]}</option>)}
           </select>
         </header>
 
-        {alerts.map((e) => {
-          const d = describe(e, lang);
-          return (
-            <section key={e.id} role="alert" className="alert flash">
-              <div className="when">⚠️ {timeOf(e.at, lang)}{e.guide ? ` · ${GUIDES[e.guide][lang].title}` : ''}</div>
-              <div className="what">{d.icon} {d.main}</div>
-              {e.heard && <div>“{e.heard}”</div>}
-              <div className="two">
-                {home.phone ? <a href={`tel:+${home.phone}`}>📞 {fill(UI.callPatient[lang], { name: home.name })}</a> : <span />}
-                <button onClick={() => dismiss(e.id)}>✓ OK</button>
-              </div>
-            </section>
-          );
-        })}
+        {alerts.map((e) => (
+          <section key={e.id} role="alert" className="alertcard enter">
+            <div className="when">{timeOf(e.at, lang)}{e.guide ? ` · ${GUIDES[e.guide][lang].title}` : ''}</div>
+            <div className="what">{describe(e, lang).main}</div>
+            {e.heard && <div style={{ opacity: .9 }}>“{e.heard}”</div>}
+            <div className="two">
+              {home.phone ? <a href={`tel:+${home.phone}`}><Phone size={17} /> {fill(UI.callPatient[lang], { name: home.name })}</a> : <span />}
+              <button onClick={() => dismiss(e.id)}><Check size={17} /> OK</button>
+            </div>
+          </section>
+        ))}
 
         {!sound
-          ? <button className="btn primary" onClick={() => { setSound(true); beep(1); if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); }}>🔔 {UI.allowAlerts[lang]}</button>
-          : <div className="notice" style={{ background: '#E2F2E8', color: '#1D5B39' }}>🔔 {UI.alertsOn[lang]}</div>}
+          ? <button className="btn primary" onClick={() => { setSound(true); beep(1); if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); }}><BellRing size={19} /> {UI.allowAlerts[lang]}</button>
+          : <div className="notice"><span className="row" style={{ gap: 8 }}><BellRing size={16} /> {UI.alertsOn[lang]}</span></div>}
 
-        {entries.length === 0 && <div className="card muted">{UI.noEntries[lang]}</div>}
-        <Today entries={entries} lang={lang} />
-        <Insight entries={entries} lang={lang} />
-        <Week entries={entries} lang={lang} />
-        <EntryList entries={entries} lang={lang} />
-        <footer className="foot">{UI.disclaimer[lang]}</footer>
+        <section className="glass card enter enter-2">
+          <div className="eyebrow" style={{ textAlign: 'center' }}>{W.lastSugar[lang]}</div>
+          <Gauge lang={lang} value={sugar?.data.kind === 'sugar' ? sugar.data.value : undefined} level={sugar?.level}
+            label={sugar ? `${dayOf(sugar.at, lang)} · ${timeOf(sugar.at, lang)}` : W.noReading[lang]} />
+          <div className="stats">
+            <div><b className={bp ? `c-${bp.level}` : 'faint'}>{bp?.data.kind === 'bp' ? `${bp.data.sys}/${bp.data.dia}` : '—'}</b><small>{W.bpShort[lang]}</small></div>
+            <div><b>{week(entries).fasting ?? '—'}</b><small>{W.fasting[lang]}</small></div>
+            <div><b>{week(entries).afterMeal ?? '—'}</b><small>{W.afterMeals[lang]}</small></div>
+          </div>
+        </section>
+
+        <div className="section-h"><h3>{W.trendsTitle[lang]}</h3></div>
+        <section className="glass card"><WeekChart entries={entries} kind="sugar" lang={lang} /></section>
+        <div className="section-h"><h3>{W.ranked[lang]}</h3></div>
+        <section className="glass card"><Ranked entries={entries} lang={lang} /></section>
+        <div className="section-h"><h3>{W.history[lang]}</h3></div>
+        <section className="glass card tight">{entries.length ? <History entries={entries} lang={lang} /> : <p className="empty">{UI.noEntries[lang]}</p>}</section>
+        <p className="foot-note">{UI.disclaimer[lang]}</p>
       </main>
     </>
   );

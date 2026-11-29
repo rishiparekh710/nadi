@@ -1,18 +1,24 @@
-// A guided check, by voice: each step is shown in 3D and read aloud; "next", "repeat" or "back" in Gujarati, Hindi
-// or English moves through it (or tap). The last step listens for the number on the meter, judges it, says it back,
-// saves it, and alerts the family if it's dangerous.
+// A guided check, by voice: each step is shown (in 3D for the finger-prick) and read aloud; "next", "repeat" or
+// "back" in Gujarati, Hindi or English moves through it, or a tap. The last step listens for the number on the
+// meter; then the result, what it means, and what to do next.
 
 import { useEffect, useRef, useState } from 'react';
-import { Badge, EntryLine, Scene, Sky } from '../components/bits';
+import { ArrowLeft, ArrowRight, ArrowUp, Armchair, BicepsFlexed, CirclePlay, HeartPulse, Mic, RotateCcw, Volume2, X } from 'lucide-react';
+import { AdviceCard, Aura, Gauge, LevelPill, Scene } from '../components/ui';
+import { diary } from '../app/store';
 import { canListen, listen, speak, stopSpeaking, type Listening } from '../app/speech';
 import { takeTurn } from '../app/talk';
+import { advise, type AdviceAction } from '../lib/advice';
 import { command, GUIDE_UI, STEPS, type CheckKind } from '../lib/checks';
 import { fill, UI } from '../lib/i18n';
 import { tokens } from '../lib/parse';
 import type { Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
+import { W } from '../lib/words';
 
-export function Check({ kind, home, onDone }: { kind: CheckKind; home: Home; onDone: () => void }) {
+const STEP_ICON = { rest: Armchair, cuff: BicepsFlexed, arm: HeartPulse, start: CirclePlay };
+
+export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home: Home; onDone: () => void; onAction: (a: AdviceAction) => void }) {
   const lang = home.lang;
   const steps = STEPS[kind];
   const [si, setSi] = useState(0);
@@ -32,7 +38,6 @@ export function Check({ kind, home, onDone }: { kind: CheckKind; home: Home; onD
 
   const go = (d: number) => { setHeard(''); setSi((i) => Math.max(0, Math.min(steps.length - 1, i + d))); };
 
-  /** The reading: understand it, save it, say it back. Returns true once something was saved. */
   async function reading(guesses: string[]): Promise<boolean> {
     const t = await takeTurn(guesses, home, { ask: kind === 'sugar' ? 'sugar_value' : 'bp_value' });
     if (t.entries.some((e) => e.data.kind === kind)) { setTurn(t); return true; }
@@ -80,7 +85,6 @@ export function Check({ kind, home, onDone }: { kind: CheckKind; home: Home; onD
     return () => { gen.current++; rec.current?.stop(); stopSpeaking(); setTalking(false); setHearing(false); };
   }, [si, started, voice, again, turn]);  // eslint-disable-line react-hooks/exhaustive-deps
 
-  // the countdown ring
   useEffect(() => {
     if (!started || !step.timer) { setLeft(null); return; }
     setLeft(step.timer);
@@ -99,76 +103,81 @@ export function Check({ kind, home, onDone }: { kind: CheckKind; home: Home; onD
   const mm = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : String(s));
   const result = turn?.entries.find((e) => e.data.kind === kind);
 
+  // ---------- the result, and what to do next ----------
   if (turn && result) {
     const d = result.data;
+    const next = advise(diary.get().entries, lang).filter((a) => a.kind !== 'check_fasting' && !(a.kind === 'check_after' && kind === 'sugar')).slice(0, 3);
+    const bad = result.level === 'urgent' || result.level === 'low';
     return (
       <>
-        <Sky alarm={result.level === 'urgent' || result.level === 'low'} />
-        <main className="app bottom">
-          <section className="sheet guide">
-            <p className="eyebrow">{kind === 'sugar' ? UI.sugar[lang] : UI.bp[lang]}</p>
-            <div className="row" style={{ justifyContent: 'space-between' }}>
-              <div className={`big tx-${result.level}`}>{d.kind === 'sugar' ? d.value : d.kind === 'bp' ? `${d.sys}/${d.dia}` : ''}</div>
-              <Badge level={result.level} lang={lang} />
+        <Aura alert={bad} />
+        <main className="page full">
+          <div className="guide-top enter">
+            <span className="eyebrow" style={{ margin: 0 }}>{kind === 'sugar' ? UI.sugar[lang] : UI.bp[lang]}</span>
+            <button className="iconbtn" onClick={onDone} aria-label={GUIDE_UI.home[lang]}><X size={20} /></button>
+          </div>
+          <section className="glass card enter enter-2" style={{ textAlign: 'center' }}>
+            {d.kind === 'sugar'
+              ? <Gauge lang={lang} value={d.value} level={result.level} />
+              : <div className={`bignum c-${result.level}`} style={{ margin: '18px 0 8px' }}>{d.kind === 'bp' ? `${d.sys}/${d.dia}` : ''}</div>}
+            <div style={{ marginTop: 6 }}><LevelPill level={result.level} lang={lang} /></div>
+            <p className={`verdict ${result.level}`} style={{ textAlign: 'left' }}>{turn.reply.text}</p>
+            <div className="row" style={{ marginTop: 12 }}>
+              <button className="iconbtn" onClick={() => speak(turn.reply.text, lang)} aria-label="Speak"><Volume2 size={19} /></button>
+              <button className="btn ghost grow" style={{ minHeight: 48 }} onClick={() => { setTurn(null); setSi(0); setStarted(false); }}><RotateCcw size={17} /> {GUIDE_UI.again[lang]}</button>
             </div>
-            {turn.entries.filter((e) => e !== result).map((e) => <EntryLine key={e.id} e={e} lang={lang} />)}
-            <p className={`verdict ${result.level}`}>{turn.reply.text}</p>
-            <div className="row" style={{ marginTop: 6 }}>
-              <button className="icon" onClick={() => speak(turn.reply.text, lang)} aria-label="Speak">🔊</button>
-              <button className="btn primary grow" style={{ marginTop: 0 }} onClick={onDone}>{GUIDE_UI.home[lang]}</button>
-            </div>
-            <button className="btn" onClick={() => { setTurn(null); setSi(0); setStarted(false); }}>{GUIDE_UI.again[lang]}</button>
           </section>
+          {next.length > 0 && <div className="section-h enter enter-3"><h3>{W.next[lang]}</h3></div>}
+          <div className="stack">{next.map((a, k) => <AdviceCard key={a.kind} a={a} lang={lang} i={k + 3} onAction={onAction} />)}</div>
+          <button className="btn primary enter enter-5" style={{ marginTop: 'auto' }} onClick={onDone}>{W.done[lang]}</button>
         </main>
       </>
     );
   }
 
+  const Icon = step.icon ? STEP_ICON[step.icon] : null;
   return (
     <>
-      <Sky />
-      <main className="app">
+      <Aura />
+      <main className="page full">
         <div className="guide-top">
-          <button className="icon" onClick={onDone} aria-label={GUIDE_UI.home[lang]}>✕</button>
-          <div className="dots">{steps.map((_, i) => <i key={i} className={i < si ? 'done' : i === si ? 'cur' : ''} />)}</div>
+          <button className="iconbtn" onClick={onDone} aria-label={GUIDE_UI.home[lang]}><X size={20} /></button>
+          <div className="steps">{steps.map((_, i) => <i key={i} className={i < si ? 'done' : i === si ? 'cur' : ''} />)}</div>
           {canListen()
-            ? <button className="chip" aria-pressed={voice && hearing} onClick={() => setVoice((v) => !v)}><span className="dot" />{voice ? GUIDE_UI.voiceOn[lang] : GUIDE_UI.voiceOff[lang]}</button>
+            ? <button className={`listen-chip ${voice && hearing ? 'on' : ''}`} onClick={() => setVoice((v) => !v)}><span className="dot" />{voice ? GUIDE_UI.voiceOn[lang] : GUIDE_UI.voiceOff[lang]}</button>
             : <span />}
         </div>
-        <section className="sheet guide">
-          {step.scene ? <Scene name={step.scene} lang={lang} /> : <div className="bigemoji" aria-hidden>{step.emoji}</div>}
+        <section className="glass guide" key={si}>
+          {step.scene ? <Scene name={step.scene} lang={lang} /> : Icon && <div className="stepicon"><span className="disc"><Icon size={64} strokeWidth={1.1} /></span></div>}
           <p className="eyebrow">{fill(GUIDE_UI.step[lang], { n: si + 1, of: steps.length })}<span className={`talk ${talking ? 'on' : ''}`} aria-hidden><i /><i /><i /><i /></span></p>
-          <h2>{step.title[lang]}</h2>
-          <p className="body">{step.body[lang]}</p>
+          <h2 className="enter">{step.title[lang]}</h2>
+          <p className="body enter enter-2">{step.body[lang]}</p>
 
           {left !== null && (
             <div className="timer">
               <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" className="track" /><circle cx="60" cy="60" r="52" className="arc" style={{ strokeDashoffset: 326.7 * (1 - left / (step.timer ?? 1)) }} /></svg>
               <b>{left > 0 ? mm(left) : GUIDE_UI.done[lang]}</b>
-              {left > 0 && <button className="link" onClick={() => setLeft(0)}>{GUIDE_UI.skip[lang]}</button>}
+              {left > 0 && <button className="chip" onClick={() => setLeft(0)}>{GUIDE_UI.skip[lang]}</button>}
             </div>
           )}
 
           {started && (heard || hearing) && <div className="heardnow" aria-live="polite">{heard || (last ? GUIDE_UI.speakNow[lang] : '…')}</div>}
-          {started && !last && voice && <p className="voicehint">🎙️ {GUIDE_UI.sayNext[lang]}</p>}
+          {started && !last && voice && <p className="voicehint"><Mic size={14} /> {GUIDE_UI.sayNext[lang]}</p>}
 
           {last && started ? (
             <>
-              <button className={`say ${hearing ? 'on' : ''}`} onClick={tapToSpeak}>
-                <span className="mic" aria-hidden>🎙️</span>
-                <span><b>{hearing ? GUIDE_UI.speakNow[lang] : GUIDE_UI.tapToSpeak[lang]}</b><small>{GUIDE_UI.orType[lang]} ↓</small></span>
-              </button>
-              <form className="typer" onSubmit={async (e) => { e.preventDefault(); if (typed.trim()) { const ok = await reading([typed.trim()]); if (ok) setTyped(''); } }}>
+              <button className="btn accent" style={{ marginTop: 12 }} onClick={tapToSpeak}><Mic size={19} /> {hearing ? GUIDE_UI.speakNow[lang] : GUIDE_UI.tapToSpeak[lang]}</button>
+              <form className="typer" style={{ marginTop: 10 }} onSubmit={async (e) => { e.preventDefault(); if (typed.trim()) { const ok = await reading([typed.trim()]); if (ok) setTyped(''); } }}>
                 <input value={typed} onChange={(e) => setTyped(e.target.value)} inputMode="numeric" placeholder={kind === 'sugar' ? '140' : '130 / 80'} aria-label={GUIDE_UI.orType[lang]} />
-                <button>{UI.send[lang]}</button>
+                <button aria-label={UI.send[lang]}><ArrowUp size={20} /></button>
               </form>
             </>
           ) : (
-            <div className="row" style={{ marginTop: 14 }}>
-              {started && <button className="icon" onClick={() => go(-1)} aria-label="Back">‹</button>}
-              {started && <button className="icon" onClick={() => setAgain((x) => x + 1)} aria-label="Repeat">↻</button>}
-              <button className="btn primary grow" style={{ marginTop: 0 }} onClick={() => (started ? go(1) : setStarted(true))}>
-                {started ? GUIDE_UI.next[lang] : GUIDE_UI.start[lang]}
+            <div className="row" style={{ marginTop: 16 }}>
+              {started && <button className="iconbtn lg" onClick={() => go(-1)} aria-label="Back"><ArrowLeft size={20} /></button>}
+              {started && <button className="iconbtn lg" onClick={() => setAgain((x) => x + 1)} aria-label="Repeat"><RotateCcw size={19} /></button>}
+              <button className="btn primary grow" onClick={() => (started ? go(1) : setStarted(true))}>
+                {started ? GUIDE_UI.next[lang] : GUIDE_UI.start[lang]} <ArrowRight size={18} />
               </button>
             </div>
           )}

@@ -2,19 +2,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Tabiyat: pitch deck</title>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif:wght@600;700&display=swap" rel="stylesheet">
+<title>Nadi: pitch deck</title>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&family=Anek+Gujarati:wght@400;600;700&family=Anek+Devanagari:wght@400;600&family=Noto+Serif+Gujarati&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   @page { size: 13.333in 7.5in; margin: 0; }
-  :root { --brand: #123A5A; --gold: #F2A93B; --ink: #1E2430; --muted: #5B6170; --paper: #FFFBF3; --line: #EADFCB; --bad: #B83A2E; --good: #2F8F5B; }
+  :root { --brand: #1B2847; --gold: #E0843A; --ink: #15171D; --muted: #4B505C; --paper: #F3EFE9; --line: rgba(21,23,29,.1); --bad: #C0402E; --good: #3D8C68; }
   * { box-sizing: border-box; }
-  body { margin: 0; font: 20px/1.45 'Noto Sans', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; color: var(--ink); background: #ddd; }
-  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  body { margin: 0; font: 19px/1.45 'Inter', 'Anek Gujarati', 'Anek Devanagari', sans-serif; color: var(--ink); background: #ddd; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: radial-gradient(60% 70% at 0% 0%, #F7D3B4 0%, transparent 60%), radial-gradient(55% 60% at 100% 10%, #CCD6F0 0%, transparent 60%), var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   .slide:last-child { page-break-after: auto; }
-  .tag { font: 700 14px/1 'Noto Sans', sans-serif; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-  h1 { font: 700 54px/1.1 'Noto Serif', serif; color: var(--brand); margin: 0 0 18px; }
-  h2 { font: 700 38px/1.15 'Noto Serif', serif; color: var(--brand); margin: 0 0 20px; }
-  h3 { font: 700 22px/1.25 'Noto Sans', sans-serif; color: var(--brand); margin: 0 0 6px; }
+  .tag { font: 500 13px/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
+  h1 { font: 400 66px/1.04 'Instrument Serif', 'Noto Serif Gujarati', serif; color: var(--brand); margin: 0 0 18px; }
+  h2 { font: 400 46px/1.08 'Instrument Serif', 'Noto Serif Gujarati', serif; color: var(--brand); margin: 0 0 20px; }
+  h3 { font: 600 20px/1.25 'Inter', 'Anek Gujarati', sans-serif; color: var(--brand); margin: 0 0 6px; }
   p { margin: 0 0 12px; }
   ul, ol { margin: 0; padding-left: 26px; }
   li { margin: 0 0 9px; }
@@ -22,15 +22,15 @@
   .small { font-size: 15px; color: var(--muted); }
   .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; flex: 1; }
   .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
-  .box { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px 20px; }
-  .big { font: 800 52px/1 'Noto Sans', sans-serif; color: var(--brand); }
+  .box { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 14px 40px -18px rgba(27,40,71,.3); border-radius: 22px; padding: 18px 20px; }
+  .big { font: 400 60px/1 'Instrument Serif', serif; color: var(--brand); }
   .big.red { color: var(--bad); }
   .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.32in; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
   table { width: 100%; border-collapse: collapse; font-size: 17px; }
   th, td { text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
   th { color: var(--brand); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
-  .title { background: linear-gradient(180deg, #8EC5E8 0%, #BFE0F2 40%, #F3EBDC 78%, #F7E3C4 100%); justify-content: center; }
-  .title .card { background: rgba(255, 251, 243, .95); border-radius: 28px; padding: 40px 46px; max-width: 9.6in; }
+  .title { justify-content: center; }
+  .title .card { background: rgba(255, 255, 255, .7); box-shadow: 0 20px 60px -24px rgba(27,40,71,.35); border-radius: 28px; padding: 40px 46px; max-width: 9.6in; }
   .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
   .flow .box { padding: 14px 14px; font-size: 17px; }
   .flow .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; margin-bottom: 8px; }
@@ -46,12 +46,13 @@
 <section class="slide title">
   <div class="card">
     <div class="tag">India Runs on Voice · Round 2 · Healthcare access</div>
-    <h1>Tabiyat <span style="font-weight:600">· તબિયત · तबीयत</span></h1>
-    <p style="font-size:26px">Check your sugar and BP at home, guided step by step <b>by voice</b>, in Gujarati, Hindi or English.
-      Then just say the number. Tabiyat tells you what it means, learns which of your meals raise your sugar,
-      and alerts your family the moment a reading is dangerous.</p>
+    <h1>Nadi <span style="font-weight:600">· નાડી · नाड़ी</span></h1>
+    <p style="font-size:25px">Your sugar and BP, in your own voice. Nadi guides older Indians through every home check <b>by voice</b>
+      in Gujarati, Hindi or English, tracks what they eat, learns which meals raise <i>their</i> sugar, ends every check
+      with what to do next, and alerts the family the moment a reading is dangerous.</p>
+    <p class="muted"><i>Nadi</i> (નાડી, नाड़ी) is the pulse: the first thing an Indian vaidya checks.</p>
     <p class="muted" style="margin-top:18px">Works with no keys and no internet AI: speech recognition, understanding and speech all run in the phone's browser.</p>
-    <p class="small">Live: tabiyat-mu.vercel.app · Code: github.com/rishiparekh710/tabiyat · Solo entry</p>
+    <p class="small">Live: nadi-voice.vercel.app · Code: github.com/rishiparekh710/nadi · Solo entry</p>
   </div>
 </section>
 
@@ -78,7 +79,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Tabiyat · Problem</span><span>2</span></div>
+  <div class="foot"><span>Nadi · Problem</span><span>2</span></div>
 </section>
 
 <!-- 3 -->
@@ -88,12 +89,39 @@
   <div class="flow">
     <div class="box"><span class="n">1</span><h3>Guided check</h3>Tap <span class="say">"સુગર તપાસો"</span>. A 3D guide shows and reads each step aloud: wash hands, strip in, lancet, drop, touch the strip.</div>
     <div class="box"><span class="n">2</span><h3>Moves by voice</h3>His hands are busy with a lancet or a cuff, so he says <span class="say">"આગળ"</span> (next), <span class="say">"ફરી"</span> (again) or <span class="say">"पीछे"</span> (back).</div>
-    <div class="box"><span class="n">3</span><h3>Says the number</h3><span class="say">"એકસો ચાલીસ"</span> or <span class="say">"130 बाय 80"</span>. Tabiyat judges it against medical targets, says it back and saves it.</div>
+    <div class="box"><span class="n">3</span><h3>Says the number</h3><span class="say">"એકસો ચાલીસ"</span> or <span class="say">"130 बाय 80"</span>. Nadi judges it against medical targets, says it back and saves it.</div>
     <div class="box"><span class="n">4</span><h3>Danger gets a plan</h3>Sugar 62 → a red screen reads aloud: "eat 3 teaspoons of sugar now, sit down, check again in 15 minutes", with one tap to 108. The family page flashes and beeps.</div>
     <div class="box"><span class="n">5</span><h3>Learns his meals</h3>He says meals too (<span class="say">"બે થેપલા અને ચા"</span>). After a few days: "after thepla and tea your sugar averages 216; after rotla and chaas, 144."</div>
   </div>
   <p class="quote" style="margin-top:26px">Voice isn't a feature here. It's the only interface that works when your hands hold a lancet, your eyes are weak, and you think in Gujarati.</p>
-  <div class="foot"><span>Tabiyat · Solution</span><span>3</span></div>
+  <div class="foot"><span>Nadi · Solution</span><span>3</span></div>
+</section>
+
+<!-- 3b -->
+<section class="slide">
+  <div class="tag">Food, and what to do next</div>
+  <h2>Every check ends with a recommendation from your own data.</h2>
+  <div class="cols">
+    <div>
+      <h3>Food, tracked by voice</h3>
+      <ul>
+        <li>Meals are spoken, not typed: <span class="say">"બે થેપલા અને ચા"</span>, <span class="say">"दो रोटी और दाल"</span>. About 90 Indian dishes understood in three scripts.</li>
+        <li>Each meal shows how heavy it is on sugar (light, medium, heavy) and approximate carbs per usual helping.</li>
+        <li>Each meal is paired with the sugar reading 45 minutes to 4 hours later, so Nadi ranks <b>this person's</b> meals by what they actually did: "thepla + sweet tea → 216; bajra rotla + chaas → 144".</li>
+      </ul>
+    </div>
+    <div>
+      <h3>What to do next (rule-based, honest)</h3>
+      <ul>
+        <li><b>Right after a high reading:</b> "take a 15-minute walk".</li>
+        <li><b>After a meal:</b> "check sugar at 3:00, two hours after lunch". That's what teaches Nadi the meal.</li>
+        <li><b>From their own history:</b> "try tea without sugar: after thepla and tea your sugar averaged 216"; "dinner: bajra rotla, sabzi and chaas, your best so far".</li>
+        <li><b>From the week:</b> "show this week to your doctor", with a one-message WhatsApp summary.</li>
+        <li>Every number comes from the person's own readings. Nadi never changes medicine.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nadi · Food and recommendations</span><span>4</span></div>
 </section>
 
 <!-- 4 -->
@@ -124,7 +152,7 @@
       <p>Gujarati, Hindi and English today. A new language is new phrase lists and voice lines, not new engineering. Marathi, Tamil and Bengali are next.</p>
     </div>
   </div>
-  <div class="foot"><span>Tabiyat · Users</span><span>4</span></div>
+  <div class="foot"><span>Nadi · Users</span><span>5</span></div>
 </section>
 
 <!-- 5 -->
@@ -140,7 +168,7 @@
     <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel + Neon free tier for the live link</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
     <tr><td>Family alerts</td><td>A live family page plus a one-tap WhatsApp message</td><td>WhatsApp Business API or SMS for push alerts when a family plan pays for them</td></tr>
   </table>
-  <div class="foot"><span>Tabiyat · Dependencies</span><span>5</span></div>
+  <div class="foot"><span>Nadi · Dependencies</span><span>6</span></div>
 </section>
 
 <!-- 6 -->
@@ -160,12 +188,12 @@
       <ul>
         <li><b>Private by design.</b> The diary lives on the phone first. The family link is read-only, and the phone's write key never leaves the phone.</li>
         <li><b>Undo everywhere.</b> "ખોટું" (wrong) or one tap removes a wrong entry.</li>
-        <li><b>Tested:</b> 89 parser and logic tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
+        <li><b>Tested:</b> 95 parser, logic and recommendation tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
         <li><b>Known gaps:</b> accuracy on real elderly speech isn't measured yet (that's our first pilot), and the Gujarati and Hindi lines need a review by a clinician who speaks them.</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Tabiyat · Safety</span><span>6</span></div>
+  <div class="foot"><span>Nadi · Safety</span><span>7</span></div>
 </section>
 
 <!-- 7 -->
@@ -177,7 +205,7 @@
       <h3>First 100 users (weeks 1–6)</h3>
       <ul>
         <li>Anand and Ahmedabad, Gujarat, our home ground.</li>
-        <li>Pharmacies and diagnostic labs: staff set Tabiyat up when a glucometer or BP machine is sold, in 2 minutes.</li>
+        <li>Pharmacies and diagnostic labs: staff set Nadi up when a glucometer or BP machine is sold, in 2 minutes.</li>
         <li>Two diabetologists' clinics hand a QR card to patients.</li>
         <li>Senior citizens' groups and temple and society WhatsApp groups.</li>
         <li>Measure: checks per week, accuracy on real speech, alerts that reached family.</li>
@@ -187,7 +215,7 @@
       <h3>The growth loop</h3>
       <ul>
         <li>Every user brings a family member: the alert link is sent on WhatsApp, and the son or daughter sees the value on day one.</li>
-        <li>Children in cities install it for parents back home. That's our second channel: "set up Mummy's Tabiyat".</li>
+        <li>Children in cities install it for parents back home. That's our second channel: "set up Mummy's Nadi".</li>
         <li>Each new language opens a new state with the same playbook.</li>
       </ul>
     </div>
@@ -200,7 +228,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Tabiyat · Launch</span><span>7</span></div>
+  <div class="foot"><span>Nadi · Launch</span><span>8</span></div>
 </section>
 
 <!-- 8 -->
@@ -215,7 +243,8 @@
         <li>Say the number → judged, spoken back, saved, with the family alerted if dangerous.</li>
         <li>Say anything: meals, medicine, readings, "how was my week?", "what raises my sugar?"</li>
         <li>Emergency guides for low and high sugar, BP crisis, chest pain, stroke signs and dizziness.</li>
-        <li>A live family page, the meal insight, a weekly chart, offline saving, and starting with no keys.</li>
+        <li>Food tracking by voice with approximate carbs, meals ranked by the sugar that followed, and recommendations after every check.</li>
+        <li>A live family page, a weekly doctor summary, offline saving, and starting with no keys.</li>
       </ul>
     </div>
     <div>
@@ -226,10 +255,10 @@
         <li>Reading the meter's screen with the camera, as a second check on the spoken number.</li>
         <li>Marathi, Tamil and Bengali.</li>
       </ul>
-      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 3,100 lines of app code plus tests, was written during the hackathon. See the README and git history.</p>
+      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 3,800 lines of app code plus tests, was written during the hackathon. See the README and git history.</p>
     </div>
   </div>
-  <div class="foot"><span>Tabiyat · Status</span><span>8</span></div>
+  <div class="foot"><span>Nadi · Status</span><span>9</span></div>
 </section>
 
 </body>

@@ -1,5 +1,6 @@
 // The emergency screen: what to do now, in big steps, read out loud; one tap to call 108 or the family.
 
+import { Check, MessageCircle, Phone } from 'lucide-react';
 import { fill, GUIDES, UI } from '../lib/i18n';
 import type { Guide, Home, Lang } from '../lib/types';
 
@@ -16,19 +17,19 @@ export function GuideSheet({ guide, lang, home, what, familySees, onClose }: {
   return (
     <div className="alarm" role="alertdialog" aria-modal="true" aria-labelledby="alarm-title">
       <div className="in">
-        <h1 id="alarm-title">⚠️ {g.title}</h1>
         <div className="what">{what}</div>
-        <ol>{g.steps.map((s, i) => <li key={i}><span>{i + 1}</span><div>{fill(s, { time })}</div></li>)}</ol>
-        {familySees && home.familyName && <div className="what" style={{ fontWeight: 600 }}>✓ {fill(UI.familyTold[lang], { name: home.familyName })}</div>}
-        <div style={{ marginTop: 'auto' }}>
-          <a href="tel:108" className={`btn danger ${urgent ? 'flash' : ''}`} style={urgent ? { color: '#fff', borderColor: '#fff' } : undefined}>📞 {UI.call108[lang]}</a>
+        <h1 id="alarm-title">{g.title}</h1>
+        <ol>{g.steps.map((s, i) => <li key={i} className="enter" style={{ animationDelay: `${i * 0.08}s` }}><span>{i + 1}</span><div>{fill(s, { time })}</div></li>)}</ol>
+        {familySees && home.familyName && <div className="note"><Check size={17} /> {fill(UI.familyTold[lang], { name: home.familyName })}</div>}
+        <div style={{ marginTop: 'auto', display: 'grid', gap: 10 }}>
+          <a href="tel:108" className={`btn white ${urgent ? 'flash' : ''}`}><Phone size={19} /> {UI.call108[lang]}</a>
           {home.familyPhone && (
-            <div className="two" style={{ marginTop: 10 }}>
-              <a href={`tel:+${home.familyPhone}`}>📞 {fill(UI.callFamily[lang], { name: home.familyName ?? '' })}</a>
-              <a href={wa} target="_blank" rel="noreferrer">💬 {fill(UI.whatsappFamily[lang], { name: home.familyName ?? '' })}</a>
+            <div className="two">
+              <a href={`tel:+${home.familyPhone}`}><Phone size={17} /> {fill(UI.callFamily[lang], { name: home.familyName ?? '' })}</a>
+              <a href={wa} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {fill(UI.whatsappFamily[lang], { name: home.familyName ?? '' })}</a>
             </div>
           )}
-          <button className="ok btn" onClick={onClose}>{UI.imOk[lang]}</button>
+          <button className="btn quiet" style={{ color: '#fff' }} onClick={onClose}>{UI.imOk[lang]}</button>
         </div>
       </div>
     </div>

@@ -1,10 +1,10 @@
 {
-  "name": "Tabiyat",
-  "short_name": "Tabiyat",
-  "description": "A sugar and BP diary you speak to in Gujarati, Hindi or English",
+  "name": "Nadi",
+  "short_name": "Nadi",
+  "description": "Your sugar and BP, in your own voice: guided checks, food, and family alerts in Gujarati, Hindi or English",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#F7E3C4",
-  "theme_color": "#123A5A",
+  "background_color": "#F3EFE9",
+  "theme_color": "#F3EFE9",
   "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
 }

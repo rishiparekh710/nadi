@@ -2,7 +2,7 @@
 // guide if needed, and say the answer out loud.
 
 import { useSyncExternalStore } from 'react';
-import { describe } from '../components/bits';
+import { describe } from '../components/ui';
 import { understand, type Pending, type Turn } from '../lib/understand';
 import type { Guide, Home } from '../lib/types';
 import { diary, randomId } from './store';

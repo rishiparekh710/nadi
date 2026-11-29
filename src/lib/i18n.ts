@@ -7,8 +7,8 @@ type Three = Record<Lang, string>;
 const t3 = (en: string, gu: string, hi: string): Three => ({ en, gu, hi });
 
 export const UI = {
-  app: t3('Tabiyat', 'તબિયત', 'तबीयत'),
-  tagline: t3('Speak your sugar, BP and meals', 'સુગર, બીપી અને જમવાનું બોલો', 'शुगर, बीपी और खाना बोलिए'),
+  app: t3('Nadi', 'નાડી', 'नाड़ी'),
+  tagline: t3('Your sugar and BP, in your own voice.', 'તમારી સુગર અને બીપી, તમારા અવાજમાં.', 'आपकी शुगर और बीपी, आपकी आवाज़ में.'),
   hello: t3('Namaste, {name}', 'નમસ્તે, {name}', 'नमस्ते, {name}'),
   tap: t3('Tap and speak', 'દબાવો અને બોલો', 'दबाइए और बोलिए'),
   listening: t3('Listening…', 'બોલો…', 'बोलिए…'),
@@ -43,10 +43,10 @@ export const UI = {
   family: t3('Family', 'પરિવાર', 'परिवार'),
   shareFamily: t3('Send the family link on WhatsApp', 'પરિવારને WhatsApp પર લિંક મોકલો', 'परिवार को WhatsApp पर लिंक भेजिए'),
   familyMsg: t3(
-    'I am keeping my sugar and BP diary on Tabiyat. Open this link to see it live and get an alert if a reading is dangerous: {url}',
-    'હું મારી સુગર અને બીપીની ડાયરી તબિયત પર રાખું છું. આ લિંક ખોલો, ડાયરી લાઇવ દેખાશે અને રીડિંગ જોખમી હશે તો અલર્ટ આવશે: {url}',
-    'मेरी शुगर और बीपी की डायरी तबीयत पर है. यह लिंक खोलिए, डायरी लाइव दिखेगी और रीडिंग ख़तरनाक हो तो अलर्ट आएगा: {url}'),
-  alertMsg: t3('Tabiyat alert for {name}: {what}. Please call now. {url}', 'તબિયત અલર્ટ, {name}: {what}. હમણાં ફોન કરો. {url}', 'तबीयत अलर्ट, {name}: {what}. अभी फ़ोन कीजिए. {url}'),
+    'I am keeping my sugar and BP diary on Nadi. Open this link to see it live and get an alert if a reading is dangerous: {url}',
+    'હું મારી સુગર અને બીપીની ડાયરી નાડી પર રાખું છું. આ લિંક ખોલો, ડાયરી લાઇવ દેખાશે અને રીડિંગ જોખમી હશે તો અલર્ટ આવશે: {url}',
+    'मेरी शुगर और बीपी की डायरी नाड़ी पर है. यह लिंक खोलिए, डायरी लाइव दिखेगी और रीडिंग ख़तरनाक हो तो अलर्ट आएगा: {url}'),
+  alertMsg: t3('Nadi alert for {name}: {what}. Please call now. {url}', 'નાડી અલર્ટ, {name}: {what}. હમણાં ફોન કરો. {url}', 'नाड़ी अलर्ट, {name}: {what}. अभी फ़ोन कीजिए. {url}'),
   call108: t3('Call 108', '108 પર ફોન', '108 पर फ़ोन'),
   callFamily: t3('Call {name}', '{name}ને ફોન', '{name} को फ़ोन'),
   whatsappFamily: t3('WhatsApp {name}', '{name}ને WhatsApp', '{name} को WhatsApp'),
@@ -63,9 +63,9 @@ export const UI = {
   micBlocked: t3('Allow the microphone to speak', 'બોલવા માટે માઇક ચાલુ કરો', 'बोलने के लिए माइक चालू कीजिए'),
   offline: t3('Saved on this phone. Will send when online.', 'ફોનમાં સાચવ્યું. નેટ આવે ત્યારે મોકલશે.', 'फ़ोन में सेव हुआ. नेट आने पर भेजेगा.'),
   disclaimer: t3(
-    'Tabiyat is a diary, not a doctor. Always follow your doctor\'s advice. In an emergency call 108.',
-    'તબિયત ડાયરી છે, ડૉક્ટર નથી. હંમેશાં ડૉક્ટરની સલાહ માનો. ઇમરજન્સીમાં 108 પર ફોન કરો.',
-    'तबीयत डायरी है, डॉक्टर नहीं. हमेशा डॉक्टर की सलाह मानिए. इमरजेंसी में 108 पर फ़ोन कीजिए.'),
+    'Nadi is a diary, not a doctor. Always follow your doctor\'s advice. In an emergency call 108.',
+    'નાડી ડાયરી છે, ડૉક્ટર નથી. હંમેશાં ડૉક્ટરની સલાહ માનો. ઇમરજન્સીમાં 108 પર ફોન કરો.',
+    'नाड़ी डायरी है, डॉक्टर नहीं. हमेशा डॉक्टर की सलाह मानिए. इमरजेंसी में 108 पर फ़ोन कीजिए.'),
   // first run
   chooseLang: t3('Choose your language', 'તમારી ભાષા પસંદ કરો', 'अपनी भाषा चुनिए'),
   yourName: t3('Your name', 'તમારું નામ', 'आपका नाम'),

@@ -1,6 +1,6 @@
 // Keeps the app opening with no signal: the page and its files come from the cache when the network fails.
 // The diary itself lives in the phone's storage, so readings said offline are kept and sent later.
-const CACHE = 'tabiyat-v1';
+const CACHE = 'nadi-v2';
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(['/', '/icon.svg', '/manifest.webmanifest']))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => { e.waitUntil(caches.keys().then((ks) => Promise.all(ks.filter((k) => k !== CACHE).map((k) => caches.delete(k))))); self.clients.claim(); });
 self.addEventListener('fetch', (e) => {

@@ -4,7 +4,7 @@
 import { useSyncExternalStore } from 'react';
 import type { Entry, Home } from '../lib/types';
 
-const KEY = 'tabiyat.v1';
+const KEY = 'nadi.v1';
 const ALPHABET = '0123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 const CODE_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 

@@ -1,4 +1,4 @@
-// Tabiyat: flat fallback scenes for phones without WebGL, adapted from my earlier prototype (8-10 Nov 2026).
+// Nadi: flat fallback scenes for phones without WebGL, adapted from my earlier prototype (8-10 Nov 2026).
 // Animated scenes for each guide step (inline SVG, animated with CSS): one outline colour,
 // warm skin, gold for energy, red for blood. Each loops while the voice explains the step, and short labels say
 // what is happening in the scene.
