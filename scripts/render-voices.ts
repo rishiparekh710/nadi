@@ -5,6 +5,7 @@
 //   npm run voices -- --limit 20         record 20 clips to try the voice
 //   npm run voices                       record everything not yet recorded (cached: re-runs cost nothing)
 //   npm run voices -- --list clips.json  the full list of clips, for checking the wording
+//   npm run voices -- --env-file D:/Arena/.env.local --key-name ELEVENLABS_API_KEY3   use a key kept elsewhere
 //
 // Needs ELEVENLABS_API_KEY (in the environment or in .env.local, which git ignores). Optional: NADI_VOICE_ID (a voice
 // in your ElevenLabs library; default "Kahani G – Motherly Gujarati Companion") and NADI_VOICE_MODEL (default
@@ -21,10 +22,11 @@ const args = process.argv.slice(2);
 const flag = (k: string) => args.includes(`--${k}`);
 const opt = (k: string) => { const i = args.indexOf(`--${k}`); return i >= 0 ? args[i + 1] : undefined; };
 
+// --env-file <path> reads keys from another env file (e.g. D:/Arena/.env.local); --key-name <NAME> picks which key
+const ENV_FILES = [opt('env-file'), join(ROOT, '.env.local'), join(ROOT, '.env')].filter(Boolean) as string[];
 function env(name: string): string | undefined {
   if (process.env[name]) return process.env[name];
-  for (const f of ['.env.local', '.env']) {
-    const p = join(ROOT, f);
+  for (const p of ENV_FILES) {
     if (!existsSync(p)) continue;
     const m = readFileSync(p, 'utf8').match(new RegExp(`^\\s*${name}\\s*=\\s*"?([^"\\r\\n]+)"?`, 'm'));
     if (m) return m[1].trim();
@@ -34,7 +36,7 @@ function env(name: string): string | undefined {
 
 const VOICE = env('NADI_VOICE_ID') ?? 'PNZSttkOynSptmC8H3ZM';
 const MODEL = env('NADI_VOICE_MODEL') ?? 'eleven_v4';
-const KEY = env('ELEVENLABS_API_KEY');
+const KEY = env(opt('key-name') ?? 'ELEVENLABS_API_KEY');
 
 interface Manifest { voice: string; model: string; clips: Record<string, string> }
 const manifestPath = join(OUT, 'manifest.json');
@@ -95,6 +97,9 @@ async function record(j: (typeof queue)[number]): Promise<void> {
     if ((r.status === 400 || r.status === 422) && useLanguageCode && /language/i.test(msg)) { useLanguageCode = false; continue; }
     if (r.status === 401) throw new Error('ElevenLabs refused the key (401). Check ELEVENLABS_API_KEY.');
     if (/quota|credits|insufficient/i.test(msg)) throw new Error(`Out of ElevenLabs credits: ${msg.slice(0, 200)}`);
+    if (r.status === 402 || /paid_plan_required|library voices/i.test(msg)) {
+      throw new Error('This account is on the free plan, and free plans cannot use Voice Library voices through the API. Upgrade it (Starter is enough), or set NADI_VOICE_ID to a voice you designed in this account.');
+    }
     if (r.status === 404 || /voice_not_found|voice.*not.*found/i.test(msg)) {
       throw new Error(`Voice ${VOICE} isn't in this account's library. Add it at https://elevenlabs.io/app/voice-library (search its name), or set NADI_VOICE_ID.`);
     }
