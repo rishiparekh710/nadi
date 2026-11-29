@@ -6,7 +6,7 @@
 // Hands are built from simple rounded shapes, drawn twice: once thick in cypress (the outline), once in skin on top,
 // so overlapping parts merge into one clean silhouette.
 window.HX_ART = (() => {
-  const C = '#123A5A', SKIN = '#D9AE92', NAIL = '#FCEBDD', GOLD = '#F2A93B', RED = '#B4442F', PAPER = '#FFFDF6';
+  const C = '#0B6B66', SKIN = '#D9AE92', NAIL = '#FCEBDD', GOLD = '#2BB3A8', RED = '#B4442F', PAPER = '#FFFDF6';
   const line = `stroke="${C}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"`;
   const crease = `stroke="${C}" stroke-width="2" stroke-linecap="round" fill="none" opacity=".32"`;
   const txt = (cls, x, y, s, anchor = 'middle') => `<text class="lbl ${cls}" x="${x}" y="${y}" text-anchor="${anchor}">${s}</text>`;

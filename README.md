@@ -143,7 +143,7 @@ CI runs all of these and boots `docker compose up` with no keys ([.github/workfl
 
 Nadi is a diary, not a doctor. In an emergency, call 108.
 
-Gujarati and Hindi voice by [ElevenLabs](https://elevenlabs.io) (built-in voice "Sarah", recorded once with `npm run voices`;
-the free plan's credit line is shown in the app). English uses the phone's own voice.
+Voice by [ElevenLabs](https://elevenlabs.io) (built-in voice "Sarah", recorded once with `npm run voices`; the free plan's
+credit line is shown in the app). Lines not yet recorded use the phone's own voice.
 
 MIT licence.

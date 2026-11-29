@@ -1,29 +1,44 @@
-// The first minute with Nadi: one question per screen, each spoken aloud, answers by voice or touch. Welcome,
-// language, name, what to keep an eye on, who to tell, and then the first check (or a sample week to explore).
-// The same screens, without the welcome, are the settings.
+// The first minute with Nadi, by voice: one question per screen, asked out loud, answered out loud (or by tapping).
+// "Gujarati" picks the language, the name is spoken, "sugar / BP / both", the family member's name and number, and
+// "start" begins the first check. The same screens, without the welcome, are the settings.
 
-import { useEffect, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Droplet, HeartPulse, Mic } from 'lucide-react';
-import { Aura, Scene } from '../components/ui';
+import { useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, Check, Droplet, HeartPulse, Mic, Users, Utensils } from 'lucide-react';
+import { Aura } from '../components/ui';
 import { diary, familyCode, randomId } from '../app/store';
-import { canListen, listen, speak } from '../app/speech';
+import { canListen, listen, speak, stopSpeaking, type Listening } from '../app/speech';
+import { command } from '../lib/checks';
 import { LANG_NAME, UI, fill } from '../lib/i18n';
+import { tokens } from '../lib/parse';
 import { sampleWeek } from '../lib/sample';
 import { fixed, template } from '../lib/speech';
+import { toLatin } from '../lib/translit';
 import type { Home, Lang } from '../lib/types';
 import { GREET_SAY, W } from '../lib/words';
 
 type Step = 'welcome' | 'lang' | 'name' | 'track' | 'family' | 'ready';
-const LANGS: { l: Lang; sub: string }[] = [{ l: 'gu', sub: 'Gujarati' }, { l: 'hi', sub: 'Hindi' }, { l: 'en', sub: 'English' }];
+const LANGS: { l: Lang; sub: string; mono: string }[] = [
+  { l: 'gu', sub: 'Gujarati', mono: 'ગુ' }, { l: 'hi', sub: 'Hindi', mono: 'हि' }, { l: 'en', sub: 'English', mono: 'En' },
+];
+
+/** "my name is Ramesh" / "મારું નામ રમેશભાઈ છે" -> the name. */
+function nameFrom(said: string): string {
+  return said.trim()
+    .replace(/^(my name is|i am|i'm|this is|call me)\s+/i, '')
+    .replace(/^(મારું નામ|મારુ નામ|હું)\s*/, '').replace(/\s*(છે|છું)[.!]?$/, '')
+    .replace(/^(मेरा नाम|मैं)\s*/, '').replace(/\s*(है|हूँ|हूं)[.!।]?$/, '')
+    .replace(/[.!?।]+$/, '').trim();
+}
 
 function VoiceField({ value, onChange, placeholder, lang, tel }: { value: string; onChange: (v: string) => void; placeholder: string; lang: Lang; tel?: boolean }) {
   const [on, setOn] = useState(false);
   const hear = async () => {
     if (on) return;
+    stopSpeaking();
     setOn(true);
     try {
       const said = (await listen(lang, () => {}).done)[0] ?? '';
-      if (said) onChange(tel ? said.replace(/[^\d+]/g, '') : said.replace(/[.।]$/, ''));
+      if (said) onChange(tel ? said.replace(/[^\d+]/g, '') : nameFrom(said));
     } catch { /* typed instead */ }
     setOn(false);
   };
@@ -44,16 +59,13 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   const [tracks, setTracks] = useState<('sugar' | 'bp')[]>(existing?.tracks ?? ['sugar', 'bp']);
   const [familyName, setFamilyName] = useState(existing?.familyName ?? '');
   const [familyPhone, setFamilyPhone] = useState(existing?.familyPhone ?? '');
-  const step = order[i];
   const [touched, setTouched] = useState(!!existing);
-
-  // each question is read aloud once the person has touched the screen (browsers need that first tap)
-  useEffect(() => {
-    if (!touched) return;
-    const line = step === 'lang' ? fixed(W.obLang[lang]) : step === 'name' ? fixed(GREET_SAY[lang]) : step === 'track' ? fixed(W.obTrack[lang])
-      : step === 'family' ? fixed(W.obFamily[lang]) : step === 'ready' ? [...template(W.obReady[lang], {}), ...fixed(W.obReadyBody[lang])] : [];
-    if (line.length) speak(line, lang);
-  }, [step, lang, touched]);  // eslint-disable-line react-hooks/exhaustive-deps
+  const [phase, setPhase] = useState<'idle' | 'speaking' | 'listening'>('idle');
+  const [heard, setHeard] = useState('');
+  const [loop, setLoop] = useState(0);
+  const step = order[i];
+  const gen = useRef(0);
+  const rec = useRef<Listening | null>(null);
 
   const shortName = () => name.trim() || (lang === 'gu' ? 'બાપુજી' : lang === 'hi' ? 'पापा' : 'Papa');
   const digits = (s: string) => { const d = s.replace(/\D/g, ''); return d.length === 10 ? `91${d}` : d || undefined; };
@@ -65,9 +77,82 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
     diary.setHome(home);
     return home;
   };
-  const next = () => { setTouched(true); if (i < order.length - 1) setI(i + 1); else { save(); onDone(); } };
-  const back = () => (i > 0 ? setI(i - 1) : existing && onDone());
+  const next = () => { setTouched(true); setHeard(''); if (i < order.length - 1) setI((x) => x + 1); else { save(); onDone(); } };
+  const back = () => { setHeard(''); if (i > 0) setI(i - 1); else if (existing) onDone(); };
+  const finish = (first: 'check' | 'sample') => {
+    const h = save();
+    if (first === 'sample') diary.loadSample(sampleWeek(Date.now(), 7, h.id.slice(-10)));
+    onDone(first);
+  };
   const toggle = (t: 'sugar' | 'bp') => setTracks((xs) => (xs.includes(t) ? (xs.length > 1 ? xs.filter((x) => x !== t) : xs) : [...xs, t]));
+
+  /** What a spoken answer does on each screen; true when the screen is done. */
+  function answer(said: string[]): boolean {
+    const text = said[0] ?? '';
+    const latin = said.map((x) => toLatin(x)).join(' ');
+    const cmd = said.map((x) => command(tokens(x))).find(Boolean);
+    if (step === 'lang') {
+      const l: Lang | null = /gujar|gujrat|ગુજ/.test(latin + text) ? 'gu' : /hindi|हिन|हिंद|હિન્દ|hindee/.test(latin + text) ? 'hi'
+        : /english|angrez|angrej|अंग्रेज|અંગ્રેજ/.test(latin + text) ? 'en' : null;
+      if (l) { setLang(l); return true; }
+      return cmd === 'next';
+    }
+    if (step === 'name') {
+      if (cmd === 'next' && name.trim()) return true;
+      if (!cmd) setName(nameFrom(text));
+      return false;
+    }
+    if (step === 'track') {
+      const both = /\b(both|banne|bane|dono|donon|donu)\b/.test(latin);
+      const sugar = /(sugar|shugar|suger|glucose|diabet|dayabit)/.test(latin);
+      const bp = /\b(bp|bipi|bi pi)\b|pressure|presar|preshar/.test(latin);
+      if (both || (sugar && bp)) { setTracks(['sugar', 'bp']); return true; }
+      if (sugar) { setTracks(['sugar']); return true; }
+      if (bp) { setTracks(['bp']); return true; }
+      return cmd === 'next';
+    }
+    if (step === 'family') {
+      if (cmd === 'next' || /(skip|chhod|chod|pachhi|baad|hamna nahi|abhi nahi)/.test(latin)) return true;
+      const d = text.replace(/[^\d]/g, '');
+      if (d.length >= 10) setFamilyPhone(d);
+      else if (text.trim()) setFamilyName(nameFrom(text));
+      return false;
+    }
+    if (step === 'ready') {
+      if (/(sample|namun|namoon|example|dekh)/.test(latin)) { finish('sample'); return false; }
+      if (cmd === 'next' || /(start|shuru|check|tapas|janch|jaanch)/.test(latin)) { finish('check'); return false; }
+    }
+    return false;
+  }
+
+  // each question is read aloud, then Nadi listens for the answer (after the first tap: browsers need it)
+  useEffect(() => {
+    if (!touched || step === 'welcome') return;
+    const my = ++gen.current;
+    const alive = () => gen.current === my;
+    (async () => {
+      setPhase('speaking');
+      const q = step === 'lang' ? fixed(W.obLang[lang]) : step === 'name' ? fixed(GREET_SAY[lang]) : step === 'track' ? fixed(W.obTrack[lang])
+        : step === 'family' ? fixed(W.obFamily[lang]) : [...template(W.obReady[lang], {}), ...fixed(W.obReadyBody[lang])];
+      await speak(q, lang);
+      if (!alive() || !canListen()) { setPhase('idle'); return; }
+      for (let quiet = 0; quiet < 3 && alive();) {
+        setPhase('listening');
+        const l = listen(step === 'lang' ? 'en' : lang, setHeard);
+        rec.current = l;
+        let said: string[] = [];
+        try { said = await l.done; } catch { break; }
+        if (!alive()) return;
+        if (!said.length) { quiet++; continue; }
+        if (answer(said)) { setPhase('idle'); next(); return; }
+      }
+      if (alive()) setPhase('idle');
+    })();
+    return () => { gen.current++; rec.current?.stop(); stopSpeaking(); };
+  }, [step, touched, loop]);  // eslint-disable-line react-hooks/exhaustive-deps
+
+  const hint = step === 'lang' ? W.hintLang : step === 'name' ? W.hintName : step === 'track' ? W.hintTrack : step === 'family' ? W.hintFamily : W.hintReady;
+  const steps = order.filter((s) => s !== 'welcome');
 
   return (
     <>
@@ -76,27 +161,34 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
         {step !== 'welcome' && (
           <div className="row">
             <button className="iconbtn" onClick={back} aria-label={W.back[lang]}><ArrowLeft size={20} /></button>
-            <div className="progress grow">{order.filter((s) => s !== 'welcome').map((s, k) => <i key={s} className={k <= order.indexOf(step) - (existing ? 0 : 1) ? 'on' : ''} />)}</div>
+            <div className="progress grow">{steps.map((s, k) => <i key={s} className={k <= steps.indexOf(step) ? 'on' : ''} />)}</div>
           </div>
         )}
 
         <div className="body" key={step}>
           {step === 'welcome' && (
             <div className="enter">
-              <Scene name="hello" lang={lang} className="art hero-art" />
+              <div className="hero-mark"><HeartPulse size={44} strokeWidth={1.6} /></div>
               <div className="eyebrow">Nadi · નાડી · नाड़ी</div>
               <h1>{W.obWelcome.gu}</h1>
               <p className="lede">{W.obWelcomeBody.gu}</p>
+              <div className="features">
+                <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck.gu}</b><small>{W.featCheckSub.gu}</small></span></div>
+                <div className="glass feature"><span className="ic" style={{ background: '#FFF2E2', color: '#C27A1E' }}><Utensils size={19} /></span><span><b>{W.featFood.gu}</b><small>{W.featFoodSub.gu}</small></span></div>
+                <div className="glass feature"><span className="ic bp"><Users size={19} /></span><span><b>{W.featFamily.gu}</b><small>{W.featFamilySub.gu}</small></span></div>
+              </div>
               <p className="fine">{W.obWelcome.hi} · {W.obWelcome.en}</p>
             </div>
           )}
+
           {step === 'lang' && (
             <div className="enter">
-              <div className="eyebrow">01</div>
+              <div className="step">1 / {steps.length}</div>
               <h1>{W.obLang[lang]}</h1>
               <div className="choices">
-                {LANGS.map(({ l, sub }) => (
+                {LANGS.map(({ l, sub, mono }) => (
                   <button key={l} className={`choice ${lang === l ? 'on' : ''}`} onClick={() => { setLang(l); setTouched(true); }}>
+                    <span className="cic">{mono}</span>
                     <span><b>{LANG_NAME[l]}</b><small>{sub}</small></span><span className="tick">{lang === l && <Check size={15} />}</span>
                   </button>
                 ))}
@@ -105,7 +197,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           )}
           {step === 'name' && (
             <div className="enter">
-              <div className="eyebrow">02</div>
+              <div className="step">2 / {steps.length}</div>
               <h1>{W.obName[lang]}</h1>
               <p className="lede">{W.obNameHint[lang]}</p>
               <VoiceField value={name} onChange={setName} placeholder={UI.yourNameHint[lang]} lang={lang} />
@@ -113,15 +205,15 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           )}
           {step === 'track' && (
             <div className="enter">
-              <div className="eyebrow">03</div>
+              <div className="step">3 / {steps.length}</div>
               <h1>{W.obTrack[lang]}</h1>
               <div className="choices">
                 <button className={`choice ${tracks.includes('sugar') ? 'on' : ''}`} onClick={() => toggle('sugar')}>
-                  <Droplet size={24} strokeWidth={1.5} /><span><b>{W.sugarLong[lang]}</b><small>{W.sugarSub[lang]}</small></span>
+                  <span className="cic"><Droplet size={21} strokeWidth={1.7} /></span><span><b>{W.sugarLong[lang]}</b><small>{W.sugarSub[lang]}</small></span>
                   <span className="tick">{tracks.includes('sugar') && <Check size={15} />}</span>
                 </button>
                 <button className={`choice ${tracks.includes('bp') ? 'on' : ''}`} onClick={() => toggle('bp')}>
-                  <HeartPulse size={24} strokeWidth={1.5} /><span><b>{W.bpLong[lang]}</b><small>{W.bpSub[lang]}</small></span>
+                  <span className="cic bp"><HeartPulse size={21} strokeWidth={1.7} /></span><span><b>{W.bpLong[lang]}</b><small>{W.bpSub[lang]}</small></span>
                   <span className="tick">{tracks.includes('bp') && <Check size={15} />}</span>
                 </button>
               </div>
@@ -129,7 +221,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           )}
           {step === 'family' && (
             <div className="enter">
-              <div className="eyebrow">04</div>
+              <div className="step">4 / {steps.length}</div>
               <h1>{W.obFamily[lang]}</h1>
               <VoiceField value={familyName} onChange={setFamilyName} placeholder={W.obFamilyName[lang]} lang={lang} />
               <VoiceField value={familyPhone} onChange={setFamilyPhone} placeholder={W.obFamilyPhone[lang]} lang={lang} tel />
@@ -138,24 +230,38 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           )}
           {step === 'ready' && (
             <div className="enter">
-              <Scene name="hello" lang={lang} className="art hero-art" />
+              <div className="hero-mark"><Check size={44} strokeWidth={1.8} /></div>
               <h1>{fill(W.obReady[lang], { name: shortName() })}</h1>
               <p className="lede">{W.obReadyBody[lang]}</p>
+              <div className="features">
+                <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck[lang]}</b><small>{W.featCheckSub[lang]}</small></span></div>
+                {familyName && <div className="glass feature"><span className="ic bp"><Users size={19} /></span><span><b>{familyName}</b><small>{W.featFamily[lang]}</small></span></div>}
+              </div>
             </div>
           )}
         </div>
 
         <div className="foot">
+          {step !== 'welcome' && canListen() && (
+            <button className="glass voicebar" onClick={() => { setTouched(true); setLoop((x) => x + 1); }} aria-live="polite">
+              <span className={`orb sm ${phase === 'listening' ? 'listening' : phase === 'speaking' ? 'speaking' : ''}`} style={{ width: 46, height: 46 }}><Mic size={20} /></span>
+              <span className="grow" style={{ textAlign: 'left' }}>
+                <b>{phase === 'listening' ? (heard || W.listening[lang]) : phase === 'speaking' ? '…' : W.tapToAnswer[lang]}</b>
+                <small>{hint[lang]}</small>
+              </span>
+            </button>
+          )}
           {step === 'ready' ? (
             <>
-              <button className="btn primary" onClick={() => { save(); onDone('check'); }}>{W.firstCheck[lang]} <ArrowRight size={18} /></button>
-              <button className="btn ghost" onClick={() => { const h = save(); diary.loadSample(sampleWeek(Date.now(), 7, h.id.slice(-10))); onDone('sample'); }}>{W.sampleWeek[lang]}</button>
+              <button className="btn primary" onClick={() => finish('check')}>{W.firstCheck[lang]} <ArrowRight size={18} /></button>
+              <button className="btn ghost" onClick={() => finish('sample')}>{W.sampleWeek[lang]}</button>
             </>
           ) : (
             <>
               <button className="btn primary" onClick={next}>
-                {step === 'welcome' ? W.begin.gu : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
+                {step === 'welcome' ? `${W.begin.gu} · Begin` : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
               </button>
+              {step === 'welcome' && <p className="fine" style={{ textAlign: 'center' }}><Mic size={13} style={{ verticalAlign: -2 }} /> {W.byVoice.gu} · {W.byVoice.en}</p>}
               {step === 'family' && !existing && <button className="btn quiet" onClick={next}>{W.skip[lang]}</button>}
             </>
           )}

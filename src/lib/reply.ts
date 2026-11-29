@@ -68,6 +68,9 @@ function sayOne(d: Done, lang: Lang, history: Entry[]): Line | null {
   }
 }
 
+/** A saved reading said again ("Sugar 120. Good."), e.g. from the Today screen's speaker button. */
+export const readingLine = (e: Entry, lang: Lang): Line | null => sayOne({ data: e.data, level: e.level, guide: e.guide }, lang, []);
+
 /** An emergency guide, read in full. */
 export function guideLine(guide: Guide, lang: Lang, now = Date.now()): Line {
   const g = GUIDES[guide][lang];

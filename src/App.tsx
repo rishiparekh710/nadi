@@ -54,7 +54,7 @@ export function App() {
     <>
       {view.name === 'check' ? <Check key={view.kind} kind={view.kind} home={home} onDone={back} onAction={(a) => { back(); act(a); }} /> : (
         <>
-          {tab === 'today' && <Today home={home} onCheck={(kind) => setView({ name: 'check', kind })} onSettings={() => setView({ name: 'settings' })} onAction={act} />}
+          {tab === 'today' && <Today home={home} onCheck={(kind) => setView({ name: 'check', kind })} onSettings={() => setView({ name: 'settings' })} onAction={act} onSpeak={() => setVoice({})} />}
           {tab === 'food' && <Food home={home} onSay={() => setVoice({ hint: W.sayMealHint[lang] })} onAction={act} />}
           {tab === 'trends' && <Trends home={home} />}
           {tab === 'family' && <FamilyTab home={home} />}

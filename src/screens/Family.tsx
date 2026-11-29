@@ -117,8 +117,8 @@ export function Family({ code }: { code: string }) {
 
         <section className="glass card enter enter-2">
           <div className="eyebrow" style={{ textAlign: 'center' }}>{W.lastSugar[lang]}</div>
-          <Gauge lang={lang} value={sugar?.data.kind === 'sugar' ? sugar.data.value : undefined} level={sugar?.level}
-            label={sugar ? `${dayOf(sugar.at, lang)} · ${timeOf(sugar.at, lang)}` : W.noReading[lang]} />
+          <Gauge lang={lang} value={sugar?.data.kind === 'sugar' ? sugar.data.value : undefined} level={sugar?.level} big />
+          <p className="fine" style={{ textAlign: 'center', marginTop: 10 }}>{sugar ? `${dayOf(sugar.at, lang)} · ${timeOf(sugar.at, lang)}` : W.noReading[lang]}</p>
           <div className="stats">
             <div><b className={bp ? `c-${bp.level}` : 'faint'}>{bp?.data.kind === 'bp' ? `${bp.data.sys}/${bp.data.dia}` : '—'}</b><small>{W.bpShort[lang]}</small></div>
             <div><b>{week(entries).fasting ?? '—'}</b><small>{W.fasting[lang]}</small></div>

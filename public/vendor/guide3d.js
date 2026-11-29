@@ -37,8 +37,8 @@ window.HX3D = (() => {
     pouch: new T.MeshPhysicalMaterial({ color: 0xF0E0BA, roughness: 0.6, clearcoat: 0.2 }),
     flap: new T.MeshPhysicalMaterial({ color: 0xE6D2A4, roughness: 0.6, clearcoat: 0.2 }),
     plastic: new T.MeshPhysicalMaterial({ color: 0xF8F4EA, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 }),
-    gold: new T.MeshPhysicalMaterial({ color: 0xF2A93B, roughness: 0.28, metalness: 0.35, clearcoat: 0.8 }),
-    cypress: new T.MeshPhysicalMaterial({ color: 0x123A5A, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.12 }),
+    gold: new T.MeshPhysicalMaterial({ color: 0x2BB3A8, roughness: 0.28, metalness: 0.35, clearcoat: 0.8 }),
+    cypress: new T.MeshPhysicalMaterial({ color: 0x0B6B66, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.12 }),
     cream: new T.MeshPhysicalMaterial({ color: 0xF6EBD0, roughness: 0.5, clearcoat: 0.3 }),
     eye: new T.MeshPhysicalMaterial({ color: 0x1B1210, roughness: 0.08, clearcoat: 1 }),
     white: new T.MeshBasicMaterial({ color: 0xffffff }),
@@ -49,7 +49,7 @@ window.HX3D = (() => {
   const blobTex = canvasTex(128, 128, (g) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(70,45,20,.5)'); r.addColorStop(0.55, 'rgba(70,45,20,.18)'); r.addColorStop(1, 'rgba(70,45,20,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128); });
   const starTex = canvasTex(128, 128, (g) => {
     const r = g.createRadialGradient(64, 64, 0, 64, 64, 40); r.addColorStop(0, 'rgba(255,226,140,.9)'); r.addColorStop(1, 'rgba(255,226,140,0)'); g.fillStyle = r; g.fillRect(0, 0, 128, 128);
-    g.fillStyle = '#F2A93B'; g.beginPath(); g.moveTo(64, 6); g.quadraticCurveTo(70, 58, 122, 64); g.quadraticCurveTo(70, 70, 64, 122); g.quadraticCurveTo(58, 70, 6, 64); g.quadraticCurveTo(58, 58, 64, 6); g.fill();
+    g.fillStyle = '#2BB3A8'; g.beginPath(); g.moveTo(64, 6); g.quadraticCurveTo(70, 58, 122, 64); g.quadraticCurveTo(70, 70, 64, 122); g.quadraticCurveTo(58, 70, 6, 64); g.quadraticCurveTo(58, 58, 64, 6); g.fill();
   });
   const wispTex = canvasTex(64, 64, (g) => { const r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,190,90,.75)'); r.addColorStop(1, 'rgba(255,190,90,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); });
   const blob = (w, h, o = 1) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false, opacity: o })); m.rotation.x = -Math.PI / 2; m.renderOrder = -1; return m; };
@@ -139,9 +139,9 @@ window.HX3D = (() => {
   const makeCard = (w, h, withCircle = true, code = '') => {
     const tex = canvasTex(512, Math.round((512 * h) / w), (g, W, H) => {
       g.fillStyle = '#FFFDF6'; g.fillRect(0, 0, W, H);
-      g.fillStyle = '#123A5A'; if (code) { g.font = '600 22px monospace'; g.fillText(code, 26, H - 24); }
+      g.fillStyle = '#0B6B66'; if (code) { g.font = '600 22px monospace'; g.fillText(code, 26, H - 24); }
       
-      if (withCircle) { g.setLineDash([10, 9]); g.lineWidth = 4; g.strokeStyle = '#123A5A'; g.beginPath(); g.arc(W / 2, H / 2, (0.43 / w) * W, 0, 7); g.stroke(); }
+      if (withCircle) { g.setLineDash([10, 9]); g.lineWidth = 4; g.strokeStyle = '#0B6B66'; g.beginPath(); g.arc(W / 2, H / 2, (0.43 / w) * W, 0, 7); g.stroke(); }
     });
     tex.repeat.set(1 / w, 1 / h); tex.offset.set(0.5, 0.5);
     const face = new T.MeshStandardMaterial({ map: tex, roughness: 0.8 });
@@ -238,7 +238,7 @@ window.HX3D = (() => {
       const g = new T.Group();
       const p = makePoint(); p.g.scale.setScalar(1.25); p.g.position.set(-0.35, -1.05, 0); p.g.rotation.y = Math.PI - 0.25; g.add(p.g);
       const ln = makeLancet(); ln.g.rotation.set(0, 0.15, 0.06); ln.g.scale.setScalar(1.3); g.add(ln.g);
-      const ring = new T.Mesh(new T.TorusGeometry(0.3, 0.02, 8, 60), new T.MeshBasicMaterial({ color: 0xF2A93B, transparent: true })); g.add(ring);
+      const ring = new T.Mesh(new T.TorusGeometry(0.3, 0.02, 8, 60), new T.MeshBasicMaterial({ color: 0x2BB3A8, transparent: true })); g.add(ring);
       const dot = makeDrop({ face: false }); dot.g.scale.setScalar(0.001); g.add(dot.g);
       const contact = V(-0.17, 1.32, 0.05);
       dot.g.position.set(-0.17, 1.32, 0.07);

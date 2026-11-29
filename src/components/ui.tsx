@@ -3,7 +3,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight, Coffee, Volume2, Droplet, Footprints, HeartPulse, Pill, Salad, ShieldCheck, Stethoscope, Sunrise, Timer,
+  ChevronRight, Coffee, Volume2, Droplet, Footprints, HeartPulse, Pill, Salad, ShieldCheck, Stethoscope, Sunrise, Timer,
   TriangleAlert, Utensils, Wheat, X, type LucideIcon,
 } from 'lucide-react';
 import type { Advice, AdviceAction } from '../lib/advice';
@@ -52,7 +52,7 @@ export function EntryRow({ e, lang, onRemove }: { e: Entry; lang: Lang; onRemove
   const Icon = KIND_ICON[e.data.kind];
   return (
     <div className="entry">
-      <span className="ic"><Icon size={19} strokeWidth={1.6} /></span>
+      <span className={`ic k-${e.data.kind}`}><Icon size={19} strokeWidth={1.7} /></span>
       <div className="m"><b>{d.main}</b><small>{timeOf(e.at, lang)}{d.sub ? ` · ${d.sub}` : ''}</small></div>
       {(e.data.kind === 'sugar' || e.data.kind === 'bp' || e.data.kind === 'symptom') && <LevelPill level={e.level} lang={lang} />}
       {onRemove && <button className="x" onClick={onRemove} aria-label="Remove"><X size={16} /></button>}
@@ -80,27 +80,50 @@ export function History({ entries, lang, onRemove, limit = 40 }: { entries: Entr
   );
 }
 
-/** A 270° gauge for a sugar reading, with the 80–180 target band. */
-export function Gauge({ value, level, label, lang }: { value?: number; level?: Level; label?: string; lang: Lang }) {
+/** A 270° gauge for a sugar reading: teal arc, a drop, the number, and how it looks. */
+export function Gauge({ value, level, lang, big = false }: { value?: number; level?: Level; lang: Lang; big?: boolean }) {
   const R = 100, C = 2 * Math.PI * R, ARC = C * 0.75;
   const lo = 40, hi = 400;
   const f = (v: number) => Math.max(0, Math.min(1, (v - lo) / (hi - lo)));
   const [shown, setShown] = useState(0);
   useEffect(() => { const t = setTimeout(() => setShown(value ?? 0), 60); return () => clearTimeout(t); }, [value]);
-  const color = !level ? 'var(--ink-3)' : level === 'good' ? 'var(--good)' : level === 'watch' ? 'var(--watch)' : level === 'high' ? 'var(--high)' : 'var(--bad)';
+  const id = useRef(`g${Math.random().toString(36).slice(2, 8)}`).current;
+  const warm = level && level !== 'good';
   return (
-    <div className="gauge">
+    <div className={`gauge ${big ? 'big' : ''}`}>
       <svg viewBox="0 0 240 240" aria-hidden>
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+            {warm ? <><stop offset="0" stopColor="#F2B24A" /><stop offset="1" stopColor={level === 'watch' ? '#D3962A' : '#E0485A'} /></>
+              : <><stop offset="0" stopColor="#5FD3C7" /><stop offset="1" stopColor="#0B6B66" /></>}
+          </linearGradient>
+        </defs>
         <circle className="trk" cx="120" cy="120" r={R} strokeDasharray={`${ARC} ${C}`} />
-        <circle className="band" cx="120" cy="120" r={R} strokeDasharray={`${ARC * (f(180) - f(80))} ${C}`} strokeDashoffset={-ARC * f(80)} />
-        {value !== undefined && <circle className="val" cx="120" cy="120" r={R} stroke={color} strokeDasharray={`${ARC * f(shown)} ${C}`} />}
+        {value !== undefined && <circle className="val" cx="120" cy="120" r={R} stroke={`url(#${id})`} strokeDasharray={`${ARC * f(shown)} ${C}`} />}
       </svg>
       <div className="mid">
-        <div className={`num ${level ? `c-${level}` : 'faint'}`}>{value ?? '—'}</div>
+        <Droplet className="drop" size={big ? 22 : 18} strokeWidth={1.8} />
+        <div className={`num ${value === undefined ? 'faint' : level && level !== 'good' ? `c-${level}` : ''}`}>{value ?? '—'}</div>
         <div className="unit">{W.mgdl[lang]}</div>
-        <div className="lab">{label && <span className="fine">{label}</span>}</div>
       </div>
+      {level && <div className="lab"><LevelPill level={level} lang={lang} /></div>}
     </div>
+  );
+}
+
+/** A small line of the last week's sugar readings. */
+export function Sparkline({ values }: { values: number[] }) {
+  if (values.length < 2) return null;
+  const W_ = 140, H = 42, lo = Math.min(...values, 70), hi = Math.max(...values, 200);
+  const x = (i: number) => 4 + (i / (values.length - 1)) * (W_ - 8);
+  const y = (v: number) => H - 5 - ((v - lo) / (hi - lo)) * (H - 10);
+  const d = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
+  return (
+    <svg className="spark" viewBox={`0 0 ${W_} ${H}`} aria-hidden>
+      <defs><linearGradient id="spk" x1="0" x2="1"><stop offset="0" stopColor="#9BE3D9" /><stop offset="1" stopColor="#0B6B66" /></linearGradient></defs>
+      <path d={d} fill="none" stroke="url(#spk)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="3.6" fill="#0B6B66" />
+    </svg>
   );
 }
 
@@ -109,20 +132,20 @@ const ADVICE_ICON: Record<Advice['kind'], LucideIcon> = {
   swap: Wheat, check_bp: HeartPulse, on_track: ShieldCheck,
 };
 
+/** A recommendation: tap the card to act on it (start the check, send to the doctor), or the speaker to hear it. */
 export function AdviceCard({ a, lang, onAction, i = 0 }: { a: Advice; lang: Lang; onAction?: (x: AdviceAction) => void; i?: number }) {
   const Icon = a.kind === 'swap' && a.foods?.some((f) => f === 'tea' || f === 'coffee') ? Coffee : ADVICE_ICON[a.kind];
-  const label = a.action === 'share_doctor' ? W.share[lang] : a.action === 'speak' ? W.sayIt[lang] : W.startCheck[lang];
+  const act = a.action && onAction ? () => onAction(a.action!) : undefined;
   return (
-    <div className={`glass advice k-${a.kind} enter enter-${Math.min(5, i + 2)}`}>
-      <span className="ic"><Icon size={19} strokeWidth={1.7} /></span>
+    <div className={`glass advice k-${a.kind} enter enter-${Math.min(5, i + 2)}`} role={act ? 'button' : undefined} onClick={act} style={act ? { cursor: 'pointer' } : undefined}>
+      <span className="ic"><Icon size={19} strokeWidth={1.8} /></span>
       <div className="grow">
         <h4>{a.title}</h4>
         <p>{a.body}</p>
-        <div className="row" style={{ gap: 14 }}>
-          {a.action && onAction && <button className="go" onClick={() => onAction(a.action!)}>{label} <ArrowRight size={16} /></button>}
-          <button className="go" style={{ color: 'var(--ink-3)' }} onClick={() => speak(a.speech, lang)} aria-label="Speak"><Volume2 size={17} /></button>
-        </div>
       </div>
+      <button className="chev" onClick={(e) => { e.stopPropagation(); if (act) act(); else speak(a.speech, lang); }} aria-label={act ? W.open[lang] : 'Speak'}>
+        {act ? <ChevronRight size={18} /> : <Volume2 size={16} />}
+      </button>
     </div>
   );
 }

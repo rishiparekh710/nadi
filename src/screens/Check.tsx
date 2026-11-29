@@ -125,9 +125,13 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
           </div>
           <section className="glass card enter enter-2" style={{ textAlign: 'center' }}>
             {d.kind === 'sugar'
-              ? <Gauge lang={lang} value={d.value} level={result.level} />
-              : <div className={`bignum c-${result.level}`} style={{ margin: '18px 0 8px' }}>{d.kind === 'bp' ? `${d.sys}/${d.dia}` : ''}</div>}
-            <div style={{ marginTop: 6 }}><LevelPill level={result.level} lang={lang} /></div>
+              ? <Gauge lang={lang} value={d.value} level={result.level} big />
+              : <>
+                <div className="stepicon" style={{ height: 'auto', margin: '6px 0 10px' }}><span className="disc" style={{ width: 84, height: 84 }}><HeartPulse size={36} strokeWidth={1.4} /></span></div>
+                <div className={`bignum ${result.level !== 'good' ? `c-${result.level}` : ''}`}>{d.kind === 'bp' ? `${d.sys}/${d.dia}` : ''}</div>
+                <div className="faint" style={{ fontSize: 13, fontWeight: 600, letterSpacing: '.06em', margin: '6px 0 8px' }}>mmHg{d.kind === 'bp' && d.pulse ? ` · ${UI.pulse[lang]} ${d.pulse}` : ''}</div>
+                <LevelPill level={result.level} lang={lang} />
+              </>}
             <p className={`verdict ${result.level}`} style={{ textAlign: 'left' }}>{turn.reply.text}</p>
             <div className="row" style={{ marginTop: 12 }}>
               <button className="iconbtn" onClick={() => speak(turn.reply.speech, lang)} aria-label="Speak"><Volume2 size={19} /></button>
