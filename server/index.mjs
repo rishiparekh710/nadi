@@ -15,10 +15,11 @@ const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const TYPES = {
   '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8',
   '.svg': 'image/svg+xml', '.png': 'image/png', '.json': 'application/json', '.webmanifest': 'application/manifest+json',
-  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2',
+  '.ico': 'image/x-icon', '.txt': 'text/plain; charset=utf-8', '.woff2': 'font/woff2', '.mp3': 'audio/mpeg',
 };
 
 export function makeServer({ dataDir = join(ROOT, 'data'), distDir = join(ROOT, 'dist'), sarvamKey = process.env.SARVAM_API_KEY ?? '' } = {}) {
+  distDir = resolve(distDir);  // so the folder check below works whichever slashes were passed
   if (dataDir !== ':memory:') mkdirSync(dataDir, { recursive: true });
   const store = openDb(dataDir === ':memory:' ? ':memory:' : join(dataDir, 'nadi.db'));
   const api = makeApi({ store, sarvamKey });

@@ -9,6 +9,7 @@ import { diary, familyCode, randomId } from '../app/store';
 import { canListen, listen, speak } from '../app/speech';
 import { LANG_NAME, UI, fill } from '../lib/i18n';
 import { sampleWeek } from '../lib/sample';
+import { fixed, template } from '../lib/speech';
 import type { Home, Lang } from '../lib/types';
 import { GREET_SAY, W } from '../lib/words';
 
@@ -49,9 +50,9 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   // each question is read aloud once the person has touched the screen (browsers need that first tap)
   useEffect(() => {
     if (!touched) return;
-    const line = step === 'lang' ? W.obLang[lang] : step === 'name' ? GREET_SAY[lang] : step === 'track' ? W.obTrack[lang]
-      : step === 'family' ? W.obFamily[lang] : step === 'ready' ? `${fill(W.obReady[lang], { name: shortName() })} ${W.obReadyBody[lang]}` : '';
-    if (line) speak(line, lang);
+    const line = step === 'lang' ? fixed(W.obLang[lang]) : step === 'name' ? fixed(GREET_SAY[lang]) : step === 'track' ? fixed(W.obTrack[lang])
+      : step === 'family' ? fixed(W.obFamily[lang]) : step === 'ready' ? [...template(W.obReady[lang], {}), ...fixed(W.obReadyBody[lang])] : [];
+    if (line.length) speak(line, lang);
   }, [step, lang, touched]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   const shortName = () => name.trim() || (lang === 'gu' ? 'બાપુજી' : lang === 'hi' ? 'पापा' : 'Papa');

@@ -3,10 +3,11 @@
 
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowRight, Coffee, Droplet, Footprints, HeartPulse, Pill, Salad, ShieldCheck, Stethoscope, Sunrise, Timer,
+  ArrowRight, Coffee, Volume2, Droplet, Footprints, HeartPulse, Pill, Salad, ShieldCheck, Stethoscope, Sunrise, Timer,
   TriangleAlert, Utensils, Wheat, X, type LucideIcon,
 } from 'lucide-react';
 import type { Advice, AdviceAction } from '../lib/advice';
+import { speak } from '../app/speech';
 import { SCENE_LABELS } from '../lib/checks';
 import { carbsOf } from '../lib/foods';
 import { LEVEL, SLOT, SYMPTOM_NAME, UI, WHEN, fill } from '../lib/i18n';
@@ -117,7 +118,10 @@ export function AdviceCard({ a, lang, onAction, i = 0 }: { a: Advice; lang: Lang
       <div className="grow">
         <h4>{a.title}</h4>
         <p>{a.body}</p>
-        {a.action && onAction && <button className="go" onClick={() => onAction(a.action!)}>{label} <ArrowRight size={16} /></button>}
+        <div className="row" style={{ gap: 14 }}>
+          {a.action && onAction && <button className="go" onClick={() => onAction(a.action!)}>{label} <ArrowRight size={16} /></button>}
+          <button className="go" style={{ color: 'var(--ink-3)' }} onClick={() => speak(a.speech, lang)} aria-label="Speak"><Volume2 size={17} /></button>
+        </div>
       </div>
     </div>
   );

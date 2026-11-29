@@ -3,6 +3,7 @@
 // can't listen and the server has a Sarvam key, the phone records a few seconds and the server transcribes it.
 
 import { SPEECH_LANG } from '../lib/i18n';
+import { fixed, numberWords, plain, type Speech } from '../lib/speech';
 import type { Lang } from '../lib/types';
 
 /* The Web Speech API isn't in TypeScript's DOM types yet. */
@@ -95,8 +96,99 @@ if (typeof speechSynthesis !== 'undefined') {
 export const canSpeak = (lang: Lang) =>
   typeof speechSynthesis !== 'undefined' && (lang === 'en' || voices.length === 0 || voices.some((v) => v.lang.toLowerCase().startsWith(lang)));
 
-/** Say it out loud; resolves when finished (or straight away if the phone can't talk). */
-export function speak(text: string, lang: Lang): Promise<void> {
+// ---------- the recorded voice ----------
+// public/voice/manifest.json maps "gu|સુગર" to a clip recorded once with ElevenLabs (scripts/render-voices.ts).
+// A line is played clip after clip, with the silence at each clip's edges trimmed so it flows as one sentence.
+// If any piece of a line hasn't been recorded, the whole line is read by the phone's own voice instead.
+
+interface Manifest { voice?: string; model?: string; clips: Record<string, string> }
+let manifest: Manifest | null = null;
+let manifestLoad: Promise<void> | undefined;
+export const loadVoice = () => (manifestLoad ??= fetch('/voice/manifest.json', { cache: 'no-cache' })
+  .then((r) => (r.ok ? r.json() : null))
+  .then((m) => { manifest = m && m.clips && Object.keys(m.clips).length ? m : null; })
+  .catch(() => { manifest = null; }));
+if (typeof window !== 'undefined') loadVoice();
+
+/** Which voice said the last line: the recorded one, or the phone's own (a piece wasn't recorded). */
+export let lastVoice: 'recorded' | 'browser' | '' = '';
+if (typeof window !== 'undefined') Object.defineProperty(window, '__nadiVoice', { get: () => lastVoice });
+
+/** Whether lines are spoken by the recorded voice (true) or the phone's own (false). */
+export const hasRecordedVoice = () => !!manifest;
+
+export type Clip = { url: string; gap: number };
+const clipsFor = (speech: Speech, lang: Lang) => (manifest ? planClips(speech, lang, manifest.clips) : null);
+
+/** The recorded clips that say a line, in order with the pause after each; null if any piece isn't recorded. */
+export function planClips(speech: Speech, lang: Lang, clips: Record<string, string>): Clip[] | null {
+  if (!speech.length) return null;
+  const out: Clip[] = [];
+  for (const part of speech) {
+    const words = 'num' in part ? numberWords(part.num, lang) : [part.text];
+    if (!words) return null;
+    for (let i = 0; i < words.length; i++) {
+      const file = clips[`${lang}|${words[i]}`];
+      if (!file) return null;
+      const end = 'text' in part && /[.!?।]$/.test(part.text);
+      out.push({ url: `/voice/${file}`, gap: 'num' in part ? (i < words.length - 1 ? 0.02 : 0.08) : end ? 0.3 : 0.12 });
+    }
+  }
+  return out;
+}
+
+let ctx: AudioContext | null = null;
+const decoded = new Map<string, Promise<AudioBuffer>>();
+let sources: AudioBufferSourceNode[] = [];
+let token = 0;
+
+/** A clip without the quiet at its start and end. */
+function trim(b: AudioBuffer): AudioBuffer {
+  const d = b.getChannelData(0), th = 0.012, pad = Math.round(b.sampleRate * 0.025);
+  let a = 0, z = d.length - 1;
+  while (a < z && Math.abs(d[a]) < th) a++;
+  while (z > a && Math.abs(d[z]) < th) z--;
+  a = Math.max(0, a - pad); z = Math.min(d.length - 1, z + pad);
+  if (z - a < b.sampleRate * 0.05) return b;
+  const out = ctx!.createBuffer(b.numberOfChannels, z - a + 1, b.sampleRate);
+  for (let c = 0; c < b.numberOfChannels; c++) out.copyToChannel(b.getChannelData(c).subarray(a, z + 1), c);
+  return out;
+}
+const load = (url: string) => {
+  let p = decoded.get(url);
+  if (!p) {
+    p = fetch(url).then((r) => { if (!r.ok) throw new Error(url); return r.arrayBuffer(); }).then((ab) => ctx!.decodeAudioData(ab)).then(trim);
+    p.catch(() => decoded.delete(url));
+    decoded.set(url, p);
+  }
+  return p;
+};
+
+async function playClips(clips: Clip[]): Promise<boolean> {
+  try {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    ctx ??= new AC();
+    if (ctx.state === 'suspended') await ctx.resume();
+    const mine = ++token;
+    const bufs = await Promise.all(clips.map((c) => load(c.url)));
+    if (mine !== token) return true;  // something newer is being said
+    let t = ctx.currentTime + 0.05;
+    sources = bufs.map((b, i) => {
+      const src = ctx!.createBufferSource();
+      src.buffer = b;
+      src.connect(ctx!.destination);
+      src.start(t);
+      t += b.duration + clips[i].gap;
+      return src;
+    });
+    await new Promise((ok) => setTimeout(ok, (t - ctx!.currentTime) * 1000));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function browserVoice(text: string, lang: Lang): Promise<void> {
   if (typeof speechSynthesis === 'undefined' || !text) return Promise.resolve();
   speechSynthesis.cancel();
   return new Promise((ok) => {
@@ -113,7 +205,24 @@ export function speak(text: string, lang: Lang): Promise<void> {
   });
 }
 
-export const stopSpeaking = () => typeof speechSynthesis !== 'undefined' && speechSynthesis.cancel();
+/** Say it out loud, in the recorded voice when every piece has been recorded; resolves when finished. */
+export async function speak(what: string | Speech, lang: Lang): Promise<void> {
+  stopSpeaking();
+  const speech = typeof what === 'string' ? fixed(what) : what;
+  if (!speech.length) return;
+  await Promise.race([loadVoice(), new Promise((ok) => setTimeout(ok, 800))]);
+  const clips = clipsFor(speech, lang);
+  if (clips && (await playClips(clips))) { lastVoice = 'recorded'; return; }
+  lastVoice = 'browser';
+  return browserVoice(plain(speech), lang);
+}
+
+export function stopSpeaking() {
+  token++;
+  for (const s of sources) { try { s.stop(); } catch { /* already ended */ } }
+  sources = [];
+  if (typeof speechSynthesis !== 'undefined') speechSynthesis.cancel();
+}
 
 /** A short two-tone alarm for the family screen (WebAudio, no sound files). */
 export function beep(times = 3) {

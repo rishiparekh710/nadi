@@ -12,6 +12,10 @@ import { UI } from '../lib/i18n';
 import type { Pending, Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { SAY } from '../lib/i18n';
+import { fixed } from '../lib/speech';
+
+let greeted = false;
 
 export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
   home: Home; sarvam: boolean; hint?: string; onClose: () => void; onAction: (a: AdviceAction) => void;
@@ -26,22 +30,39 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
   const rec = useRef<Listening | null>(null);
   const alive = useRef(true);
 
-  useEffect(() => { alive.current = true; start(); return () => { alive.current = false; rec.current?.stop(); stopSpeaking(); }; }, []);  // eslint-disable-line react-hooks/exhaustive-deps
+  // Nadi speaks first (a short question), then listens; after each answer it listens again, like a conversation
+  useEffect(() => {
+    alive.current = true;
+    (async () => {
+      setPhase('speaking');
+      const opener = hint ? fixed(W.sayMeal[lang]) : greeted ? fixed(SAY.yes_tell[lang]) : fixed(SAY.greet_ask[lang]);
+      greeted = true;
+      await speak(opener, lang);
+      if (alive.current) start();
+    })();
+    return () => { alive.current = false; rec.current?.stop(); stopSpeaking(); };
+  }, []);  // eslint-disable-line react-hooks/exhaustive-deps
 
   async function handle(guesses: string[]) {
+    rec.current?.stop();
     setPhase('speaking');
     setPartial('');
     const t = await takeTurn(guesses, home, pending.current, setTurn);
     if (!alive.current) return;
     pending.current = t.pending;
     setPhase('idle');
-    if (t.pending && canListen()) start();
+    if (t.heard.intent === 'check_sugar' || t.heard.intent === 'check_bp') {
+      onClose();
+      onAction(t.heard.intent);
+      return;
+    }
+    if (canListen()) start();  // keep the conversation going; silence ends it
   }
 
   async function start() {
     stopSpeaking();
     setProblem('');
-    if (phase === 'listening') { rec.current?.stop(); return; }
+    if (rec.current && phase === 'listening') { rec.current.stop(); return; }
     if (!canListen()) {
       if (!sarvam) { setProblem(UI.noMic[lang]); return; }
       try { setPhase('listening'); const g = await recordForServer(lang); if (g.length) await handle(g); else setPhase('idle'); }
@@ -87,7 +108,7 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
             {saved.length > 0 && <div className="entries" style={{ marginBottom: 10 }}>{saved.map((e) => <EntryRow key={e.id} e={e} lang={lang} />)}</div>}
             <p className="reply">{turn.reply.text}</p>
             <div className="row" style={{ marginTop: 8 }}>
-              <button className="chip" onClick={() => speak(turn.reply.text, lang)}><Volume2 size={16} /></button>
+              <button className="chip" onClick={() => speak(turn.reply.speech, lang)}><Volume2 size={16} /></button>
               {saved.length > 0 && <button className="chip" onClick={() => { saved.forEach((e) => diary.remove(e.id)); setTurn(null); }}><Undo2 size={16} /> {W.undo[lang]}</button>}
               <span className="grow" />
               <button className="chip" onClick={() => { setTurn(null); start(); }}><Mic size={16} /> {W.speak[lang]}</button>

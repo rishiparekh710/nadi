@@ -7,6 +7,7 @@ import { BellRing, Check, Phone } from 'lucide-react';
 import { Aura, dayOf, describe, Gauge, History, Ranked, timeOf, WeekChart } from '../components/ui';
 import { week } from '../lib/insight';
 import { W } from '../lib/words';
+import { fixed, type Speech } from '../lib/speech';
 import { beep, speak } from '../app/speech';
 import { fill, GUIDES, LANG_NAME, UI } from '../lib/i18n';
 import type { Entry, Lang } from '../lib/types';
@@ -67,7 +68,10 @@ export function Family({ code }: { code: string }) {
   function raise(e: Entry, name: string) {
     const l = langRef.current;
     const what = `${name}: ${describe(e, l).main}${e.guide ? `. ${GUIDES[e.guide][l].title}` : ''}`;
-    if (soundRef.current) { beep(4); setTimeout(() => speak(what, l), 2200); }
+    const said: Speech = e.data.kind === 'sugar' ? [...fixed(UI.sugar[l]), { num: e.data.value }]
+      : e.data.kind === 'bp' ? [...fixed(UI.bp[l]), { num: e.data.sys }, { text: l === 'en' ? 'by' : l === 'gu' ? 'બાય' : 'बाय' }, { num: e.data.dia }] : [];
+    if (e.guide) said.push(...fixed(GUIDES[e.guide][l].title));
+    if (soundRef.current) { beep(4); setTimeout(() => speak(said.length ? said : what, l), 2200); }
     navigator.vibrate?.([400, 200, 400, 200, 400]);
     if ('Notification' in window && Notification.permission === 'granted') {
       try { new Notification(UI.app[l], { body: what, tag: e.id, requireInteraction: true }); } catch { /* some phones need a service worker */ }

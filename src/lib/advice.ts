@@ -5,6 +5,7 @@
 
 import { carbsOf, foodName, FOOD, LIGHT } from './foods';
 import { SLOT, fill } from './i18n';
+import { fixed, foodSpeech, template, type Speech } from './speech';
 import { pairs, week } from './insight';
 import type { Entry, Lang, MealSlot } from './types';
 
@@ -14,9 +15,12 @@ const t3 = (en: string, gu: string, hi: string): Three => ({ en, gu, hi });
 export type AdviceKind = 'walk' | 'check_after' | 'check_later' | 'doctor' | 'check_fasting' | 'med' | 'meal' | 'swap' | 'check_bp' | 'on_track';
 export type AdviceAction = 'check_sugar' | 'check_bp' | 'speak' | 'share_doctor';
 
-export interface Advice { kind: AdviceKind; title: string; body: string; action?: AdviceAction; foods?: string[] }
+export interface Advice { kind: AdviceKind; title: string; body: string; action?: AdviceAction; foods?: string[]; speech: Speech }
 
-const T = {
+/** A food list or a meal-time name: shown as text, spoken from recorded words. */
+type Shown = { text: string; speech: Speech };
+
+export const T = {
   walk: [t3('Take a 15-minute walk', '15 મિનિટ ચાલી આવો', '15 मिनट टहल आइए'),
     t3('Your last reading was {v}. A slow walk, especially after eating, helps bring sugar down.',
       'છેલ્લું રીડિંગ {v} હતું. ધીમું ચાલવાથી, ખાસ કરીને જમ્યા પછી, સુગર નીચે આવવામાં મદદ મળે છે.',
@@ -33,6 +37,7 @@ const T = {
     t3('A reading two hours after {food} shows what that meal does to you.',
       '{food} પછી બે કલાકે તપાસવાથી ખબર પડશે કે એ જમવાની તમારા પર શું અસર થાય છે.',
       '{food} के दो घंटे बाद जाँचने से पता चलेगा कि उस खाने का आप पर क्या असर होता है.')],
+  check_later_voice: [t3('Check your sugar two hours after this meal.', 'આ જમવાના બે કલાક પછી સુગર તપાસો.', 'इस खाने के दो घंटे बाद शुगर जाँचिए.'), t3('', '', '')],
   check_fasting: [t3('Check fasting sugar', 'ખાલી પેટે સુગર તપાસો', 'खाली पेट शुगर जाँचिए'),
     t3('Before breakfast is the most useful reading of the day.', 'નાસ્તા પહેલાંનું રીડિંગ દિવસનું સૌથી કામનું રીડિંગ છે.', 'नाश्ते से पहले की रीडिंग दिन की सबसे काम की रीडिंग है.')],
   med: [t3('Medicine taken today?', 'આજે દવા લીધી?', 'आज दवाई ली?'),
@@ -59,10 +64,11 @@ const T = {
 
 const HOUR = 3600e3, DAY = 24 * HOUR;
 const and = (lang: Lang) => (lang === 'gu' ? ' અને ' : lang === 'hi' ? ' और ' : ' and ');
-const names = (ids: string[], lang: Lang) => {
+const names = (ids: string[], lang: Lang): Shown => {
   const n = ids.map((id) => foodName(id, lang));
-  return n.length <= 1 ? n.join('') : n.slice(0, -1).join(', ') + and(lang) + n[n.length - 1];
+  return { text: n.length <= 1 ? n.join('') : n.slice(0, -1).join(', ') + and(lang) + n[n.length - 1], speech: foodSpeech(ids, lang) };
 };
+const slotName = (slot: MealSlot, lang: Lang): Shown => ({ text: SLOT[slot][lang], speech: fixed(SLOT[slot][lang]) });
 export const slotNow = (h: number): MealSlot => (h < 10 ? 'breakfast' : h < 15 ? 'lunch' : h < 18 ? 'snack' : 'dinner');
 const startOfDay = (t: number) => { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); };
 
@@ -80,8 +86,12 @@ export function bestFor(entries: Entry[], slot: MealSlot): { foods: string[]; av
 
 export function advise(entries: Entry[], lang: Lang, now = Date.now()): Advice[] {
   const out: (Advice & { p: number })[] = [];
-  const say = (kind: AdviceKind, key: keyof typeof T, p: number, vars: Record<string, string | number> = {}, extra: Partial<Advice> = {}) =>
-    out.push({ kind, p, title: fill(T[key][0][lang], vars), body: fill(T[key][1][lang], vars), ...extra });
+  const say = (kind: AdviceKind, key: keyof typeof T, p: number, vars: Record<string, string | number | Shown> = {}, extra: Partial<Advice> = {}, voiceTitle?: keyof typeof T) => {
+    const tv = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, typeof v === 'object' ? v.text : v]));
+    const sv = Object.fromEntries(Object.entries(vars).map(([k, v]) => [k, typeof v === 'object' ? v.speech : v]));
+    const speech = [...template(T[voiceTitle ?? key][0][lang], sv), ...template(T[key][1][lang], sv)];
+    out.push({ kind, p, title: fill(T[key][0][lang], tv), body: fill(T[key][1][lang], tv), speech, ...extra });
+  };
   const h = new Date(now).getHours();
   const today = startOfDay(now);
   const sugars = entries.filter((e) => e.data.kind === 'sugar');
@@ -100,7 +110,7 @@ export function advise(entries: Entry[], lang: Lang, now = Date.now()): Advice[]
     say('check_after', 'check_after', 2, { food: names(lastMeal.data.items.map((f) => f.id).slice(0, 3), lang) }, { action: 'check_sugar' });
   } else if (lastMeal?.data.kind === 'meal' && now - lastMeal.at < 1.25 * HOUR && !sugars.some((s) => s.at > lastMeal.at)) {
     const time = new Date(lastMeal.at + 2 * HOUR).toLocaleTimeString(lang === 'en' ? 'en-IN' : `${lang}-IN`, { hour: 'numeric', minute: '2-digit' });
-    say('check_later', 'check_later', 2, { time, food: names(lastMeal.data.items.map((f) => f.id).slice(0, 3), lang) });
+    say('check_later', 'check_later', 2, { time, food: names(lastMeal.data.items.map((f) => f.id).slice(0, 3), lang) }, {}, 'check_later_voice');
   }
 
   // a week with several readings out of range: the doctor should see it
@@ -120,10 +130,10 @@ export function advise(entries: Entry[], lang: Lang, now = Date.now()): Advice[]
   // the next meal: their own best for this part of the day, or a lighter idea
   const slot = slotNow(h);
   const best = bestFor(entries, slot);
-  if (best && best.avg <= 180) say('meal', 'meal_best', 6, { slot: SLOT[slot][lang], foods: names(best.foods, lang), v: best.avg }, { foods: best.foods });
+  if (best && best.avg <= 180) say('meal', 'meal_best', 6, { slot: slotName(slot, lang), foods: names(best.foods, lang), v: best.avg }, { foods: best.foods });
   else {
     const pick = LIGHT[slot][new Date(now).getDate() % LIGHT[slot].length];
-    say('meal', 'meal_light', 6, { slot: SLOT[slot][lang], foods: names(pick, lang), c: carbsOf(pick.map((id) => ({ id, qty: 1 }))) }, { foods: pick });
+    say('meal', 'meal_light', 6, { slot: slotName(slot, lang), foods: names(pick, lang), c: carbsOf(pick.map((id) => ({ id, qty: 1 }))) }, { foods: pick });
   }
 
   // the meal that sends sugar highest: a swap
@@ -137,7 +147,10 @@ export function advise(entries: Entry[], lang: Lang, now = Date.now()): Advice[]
   if (worst && worst.avg > 180) {
     const vars = { worst: names(worst.foods, lang), wv: worst.avg };
     if (worst.foods.includes('tea') || worst.foods.includes('coffee')) say('swap', 'swap_tea', 7, vars, { foods: worst.foods });
-    else say('swap', 'swap', 7, { ...vars, worst: names(worst.foods.filter((f) => FOOD[f]?.load !== 'low'), lang) || vars.worst }, { foods: worst.foods });
+    else {
+      const heavy = worst.foods.filter((f) => FOOD[f]?.load !== 'low');
+      say('swap', 'swap', 7, { ...vars, worst: heavy.length ? names(heavy, lang) : vars.worst }, { foods: worst.foods });
+    }
   }
 
   // BP not checked for 3 days (only for people who check BP)

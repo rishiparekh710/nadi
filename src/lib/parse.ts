@@ -14,7 +14,7 @@ import { readNumber } from './numbers';
 import { skeleton, soft, toLatin } from './translit';
 import type { EntryData, FoodItem, Lang, MealSlot, SugarWhen, Symptom } from './types';
 
-export type Intent = 'log' | 'summary' | 'insight' | 'undo' | 'help' | 'unknown';
+export type Intent = 'log' | 'summary' | 'insight' | 'undo' | 'help' | 'check_sugar' | 'check_bp' | 'advice' | 'unknown';
 export type Ask = 'sugar_value' | 'bp_value';
 
 export interface Heard {
@@ -105,6 +105,11 @@ const SUMMARY = new Words('report summary halat haal kevu kevi kaisa kaisi kaisi
 const INSIGHT_Q = new Words('khavathi khane kya kis shu food kai kayu kaun kaunsa which');
 const INSIGHT_UP = new Words('vadhe vadhi vadhare vadhu badhe badhti badhta badhati raise raises rise increase up high barhe barhti barhati barhta barhata barhte');
 const HELP = new Words('help madad sahay');
+// "I want to check my sugar" (not "I checked it": that asks for the number)
+const CHECK = new Words(`check checking tapas tapasvi tapasvu tapasva tapasu tapaso tapasie tapasiye jaanch janch janchni janchani
+  janchna janchana jaanchni jaanchna janchenge test mapvi mapva mapvu mapish mapu mapo mapie naapna naapni napna napni naapo nap naap`);
+// "what should I do?"
+const ADVICE_RE = /\b(shu (karu|karun|karvu|karvanu)|have shu|kya (karu|karun|karna|karoon)|ab kya|what (should|do) i do|what next|salah|sujhav|suggest|recommend|advice|tips?)\b/;
 const QUESTION = new Words('kevu kevi kaisa kaisi kya shu how what kitna kitni ketlu ketli');
 
 // symptoms
@@ -293,6 +298,9 @@ export function hear(text: string, lang: Lang, now = new Date()): Heard {
   if (symptom) items.push({ kind: 'symptom', symptom });
 
   if (items.length) return heard('log', { medNotTaken });
+  if (!nums.length && CHECK.any(words) && BP.any(words)) return heard('check_bp');
+  if (!nums.length && CHECK.any(words) && SUGAR.any(words)) return heard('check_sugar');
+  if (!nums.length && ADVICE_RE.test(words.map(soft).join(' '))) return heard('advice');
   if (!nums.length && INSIGHT_Q.any(words) && INSIGHT_UP.any(words)) return heard('insight');
   if (!nums.length && (SUMMARY.any(words) || QUESTION.any(words))) return heard('summary');
   if (ask) return heard('log', { ask, when });

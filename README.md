@@ -77,8 +77,18 @@ needs `https` or `localhost`. Every voice step also has buttons and a text box.
   - The rest is standard home-care advice: when to check, a short walk after meals, cutting sugar in tea, and taking
     a week out of range to the doctor.
   - It never touches medicine doses.
-- **Talking back:** the browser's voices. Every line is written in three languages ([i18n.ts](src/lib/i18n.ts),
-  [words.ts](src/lib/words.ts)).
+- **Talking back: a real voice, baked in.** Every line is split into short pieces: fixed phrases, number words and
+  food names ([speech.ts](src/lib/speech.ts)). "સુગર 140, થોડી વધારે છે" plays as "સુગર" + "એકસો" + "ચાલીસ" + "થોડી
+  વધારે છે", with the silence between clips trimmed. So about 1,100 clips cover everything Nadi says in three
+  languages ([voicelines.ts](src/lib/voicelines.ts); `tests/voice.test.ts` proves it).
+  - `npm run voices` records them once with ElevenLabs (`eleven_v4`, voice "Kahani G – Motherly Gujarati
+    Companion", about 16,600 characters) into `public/voice/`.
+  - The app then plays the files, with no key at run time.
+  - Any line without a recording is read by the phone's own voice.
+- **It talks first.** The mic asks "શું કરવું છે?" ("what would you like to do?") and keeps listening after each answer.
+  - "સુગર તપાસવી છે" ("I want to check my sugar") starts the guided check.
+  - "હવે શું કરું?" ("what should I do now?") reads out the recommendations.
+  - Every check ends by saying the result and then what to do next.
 - **Storage:** saved on the phone first, sent when online.
   - `docker compose up` uses SQLite on Node's built-in `node:sqlite`.
   - The live link uses Neon Postgres when `DATABASE_URL` is set, and memory until then.
@@ -90,7 +100,7 @@ needs `https` or `localhost`. Every voice step also has buttons and a text box.
 |---|---|---|
 | Speech to text | Browser recognisers, free | Sarvam already wired in (optional key); buttons and typing always work |
 | Understanding, judging, recommendations | Our own code, on the phone | Nothing to pay; an LLM could add free-form answers later |
-| Text to speech | Browser voices, free | Text is always on screen; Sarvam/ElevenLabs could add warmer voices |
+| Text to speech | ElevenLabs clips recorded once and shipped with the app (no key at run time); browser voice for anything not recorded | Already paid for: the clips are files. A new language costs a few thousand characters once |
 | 3D guide | three.js (MIT) on the phone | Falls back to flat drawings without WebGL |
 | Icons, fonts | Lucide (ISC); Instrument Serif, Inter, Anek, Noto (OFL) | Bundled or swappable |
 | Server | One small Node process + SQLite, or Vercel + Neon free tier | Any VPS; the diary also lives on the phone |
@@ -116,9 +126,10 @@ Round 2 asks for our own code written during the hackathon. To be transparent ab
 ## Checks
 
 ```bash
-npm test            # 95 parser, logic and recommendation tests (vitest) + 6 server tests (node:test)
+npm test            # 112 parser, logic, recommendation and voice tests (vitest) + 6 server tests (node:test)
 npm run typecheck
 npm run eval        # the parser's exam on eval/sentences.tsv: add real spoken sentences there
+npm run voices -- --dry-run   # how many voice clips and ElevenLabs characters; without --dry-run it records them
 ```
 
 CI runs all of these and boots `docker compose up` with no keys ([.github/workflows/ci.yml](.github/workflows/ci.yml)).

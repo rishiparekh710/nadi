@@ -15,7 +15,8 @@
     "start": "vite build && node --no-warnings server/index.mjs",
     "test": "vitest run && node --test --no-warnings tests/server.test.mjs",
     "eval": "vitest run tests/eval.test.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "voices": "vite build --ssr scripts/render-voices.ts --outDir .voices-build --emptyOutDir --logLevel warn && node .voices-build/render-voices.js"
   },
   "dependencies": {
     "lucide-react": "^1.84.0",

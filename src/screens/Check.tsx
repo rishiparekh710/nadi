@@ -12,6 +12,8 @@ import { advise, type AdviceAction } from '../lib/advice';
 import { command, GUIDE_UI, STEPS, type CheckKind } from '../lib/checks';
 import { fill, UI } from '../lib/i18n';
 import { tokens } from '../lib/parse';
+import { fixed } from '../lib/speech';
+import { SAY } from '../lib/i18n';
 import type { Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
@@ -39,9 +41,14 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
   const go = (d: number) => { setHeard(''); setSi((i) => Math.max(0, Math.min(steps.length - 1, i + d))); };
 
   async function reading(guesses: string[]): Promise<boolean> {
-    const t = await takeTurn(guesses, home, { ask: kind === 'sugar' ? 'sugar_value' : 'bp_value' });
-    if (t.entries.some((e) => e.data.kind === kind)) { setTurn(t); return true; }
-    return false;
+    const t = await takeTurn(guesses, home, { ask: kind === 'sugar' ? 'sugar_value' : 'bp_value' }, (x) => { if (x.entries.some((e) => e.data.kind === kind)) setTurn(x); });
+    if (!t.entries.some((e) => e.data.kind === kind)) return false;
+    // the check ends with what to do next, spoken (not over an emergency guide, which has its own steps)
+    if (!t.reply.guide) {
+      const first = advise(diary.get().entries, lang).find((a) => a.kind !== 'check_fasting' && a.kind !== 'check_after');
+      if (first) await speak([...fixed(SAY.next_is[lang]), ...first.speech], lang);
+    }
+    return true;
   }
 
   async function hearNumber(alive: () => boolean) {
@@ -64,7 +71,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
     const alive = () => gen.current === my;
     (async () => {
       setTalking(true);
-      await speak(`${step.title[lang]}. ${step.body[lang]}`, lang);
+      await speak([...fixed(step.title[lang]), ...fixed(step.body[lang])], lang);
       setTalking(false);
       if (!alive() || !voice) return;
       if (step.listen) { await hearNumber(alive); return; }
@@ -83,7 +90,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
       }
     })();
     return () => { gen.current++; rec.current?.stop(); stopSpeaking(); setTalking(false); setHearing(false); };
-  }, [si, started, voice, again, turn]);  // eslint-disable-line react-hooks/exhaustive-deps
+  }, [si, started, voice, again]);  // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
     if (!started || !step.timer) { setLeft(null); return; }
@@ -123,7 +130,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
             <div style={{ marginTop: 6 }}><LevelPill level={result.level} lang={lang} /></div>
             <p className={`verdict ${result.level}`} style={{ textAlign: 'left' }}>{turn.reply.text}</p>
             <div className="row" style={{ marginTop: 12 }}>
-              <button className="iconbtn" onClick={() => speak(turn.reply.text, lang)} aria-label="Speak"><Volume2 size={19} /></button>
+              <button className="iconbtn" onClick={() => speak(turn.reply.speech, lang)} aria-label="Speak"><Volume2 size={19} /></button>
               <button className="btn ghost grow" style={{ minHeight: 48 }} onClick={() => { setTurn(null); setSi(0); setStarted(false); }}><RotateCcw size={17} /> {GUIDE_UI.again[lang]}</button>
             </div>
           </section>

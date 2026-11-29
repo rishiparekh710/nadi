@@ -30,6 +30,6 @@ export async function takeTurn(guesses: string[], home: Home, pending?: Pending,
     const what = t.entries.filter((e) => e.guide).map((e) => describe(e, lang).main).join(', ');
     alarms.set({ guide: t.reply.guide, what });
   }
-  await speak(t.reply.text, lang);
+  await speak(t.reply.speech, lang);
   return t;
 }
