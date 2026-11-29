@@ -70,3 +70,23 @@ test('without a built app the server still answers', async () => {
   assert.equal(r.status, 200);
   assert.match(await r.text(), /running/);
 });
+
+test('the live link without a database (memory) behaves the same', async () => {
+  const { createServer } = await import('node:http');
+  const { makeApi } = await import('../server/api.mjs');
+  const { openMemory } = await import('../server/memory.mjs');
+  const api = makeApi({ store: openMemory() });
+  const s = createServer((req, res) => api.handle(req, res, new URL(req.url, 'http://x').pathname));
+  await new Promise((ok) => s.listen(0, ok));
+  const b = `http://127.0.0.1:${s.address().port}`;
+  const j = async (m, p, body) => { const r = await fetch(b + p, { method: m, body: body && JSON.stringify(body) }); return { status: r.status, body: await r.json() }; };
+  assert.equal((await j('GET', '/api/health')).body.store, 'memory');
+  assert.equal((await j('PUT', `/api/homes/${id}`, { code: 'MEM123', name: 'Ramesh', lang: 'gu' })).status, 200);
+  assert.equal((await j('PUT', '/api/homes/home_bbbbbbbbbbbbbbbb', { code: 'MEM123', name: 'X', lang: 'gu' })).status, 409);
+  const e = entry(2, { kind: 'bp', sys: 190, dia: 115 }, 'urgent');
+  assert.equal((await j('POST', `/api/homes/${id}/entries`, { entries: [e, e] })).body.saved, 1);
+  assert.equal((await j('GET', '/api/family/mem123')).body.entries[0].data.sys, 190);
+  assert.equal((await j('DELETE', `/api/homes/${id}/entries/${e.id}`)).body.removed, true);
+  assert.equal((await j('GET', '/api/family/MEM123')).body.entries.length, 0);
+  s.close();
+});
