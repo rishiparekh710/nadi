@@ -89,3 +89,27 @@ describe('what the week shows', () => {
     expect(understand(['बे थेपला अने चा'], 'gu', week7, { now: NOW, makeId }).reply.text).toMatch(/ગયા વખતે આ ખાધા પછી સુગર \d+ હતી/);
   });
 });
+
+describe('the guided check', () => {
+  test('"next", "repeat" and "back" in three languages', async () => {
+    const { command } = await import('../src/lib/checks');
+    const { tokens } = await import('../src/lib/parse');
+    const c = (s: string) => command(tokens(s));
+    expect(c('આગળ')).toBe('next');
+    expect(c('હા, થઈ ગયું')).toBe('next');
+    expect(c('आगे चलो')).toBe('next');
+    expect(c('हो गया')).toBe('next');
+    expect(c('ok next')).toBe('next');
+    expect(c('ફરીથી બોલો')).toBe('repeat');
+    expect(c('फिर से')).toBe('repeat');
+    expect(c('પાછળ')).toBe('back');
+    expect(c('पीछे')).toBe('back');
+    expect(c('આજે વરસાદ છે')).toBe(null);
+  });
+  test('the number at the end of a check, said on its own', () => {
+    const t = understand(['એકસો ચાલીસ'], 'gu', [], { now: NOW, makeId, pending: { ask: 'sugar_value' } });
+    expect(t.entries[0].data).toMatchObject({ kind: 'sugar', value: 140 });
+    const b = understand(['130 बाय 85'], 'hi', [], { now: NOW, makeId, pending: { ask: 'bp_value' } });
+    expect(b.entries[0].data).toEqual({ kind: 'bp', sys: 130, dia: 85 });
+  });
+});

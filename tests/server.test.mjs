@@ -18,7 +18,7 @@ const call = async (method, path, body) => {
 const entry = (n, data, level = 'good') => ({ id: `entry_${String(n).padStart(12, '0')}`, at: Date.now() - 1000 * n, level, heard: 'સુગર 140', data });
 
 test('starts with no keys and says what is missing', async () => {
-  assert.deepEqual((await call('GET', '/api/health')).body, { ok: true });
+  assert.deepEqual((await call('GET', '/api/health')).body, { ok: true, store: 'sqlite' });
   assert.deepEqual((await call('GET', '/api/config')).body, { stt: { sarvam: false } });
   const r = await fetch(`${base}/api/stt`, { method: 'POST', body: 'x' });
   assert.equal(r.status, 501);
@@ -50,20 +50,19 @@ test('a diary: create, write, read, resend safely, remove', async () => {
   assert.equal((await call('GET', '/api/family/ZZZ999')).status, 404);
 });
 
-test('the family hears an alert the moment it is saved', async () => {
-  const ctrl = new AbortController();
-  const r = await fetch(`${base}/api/family/ABC123/events`, { signal: ctrl.signal });
-  assert.equal(r.headers.get('content-type'), 'text/event-stream');
-  const reader = r.body.getReader();
-  const dec = new TextDecoder();
-  await reader.read();  // "retry:"
+test('the family sees an alert on its next look (it checks every 2 seconds)', async () => {
   await call('POST', `/api/homes/${id}/entries`, { entries: [entry(9, { kind: 'sugar', value: 320, when: 'after_meal' }, 'urgent')] });
-  let text = '';
-  while (!text.includes('\n\n') || !text.includes('event: entry')) text += dec.decode((await reader.read()).value);
-  const data = JSON.parse(text.split('event: entry\ndata: ')[1].split('\n')[0]);
-  assert.equal(data.level, 'urgent');
-  assert.equal(data.data.value, 320);
-  ctrl.abort();
+  const fam = (await call('GET', '/api/family/ABC123')).body;
+  const alert = fam.entries.find((e) => e.level === 'urgent');
+  assert.equal(alert.data.value, 320);
+});
+
+test('two diaries can use the same entry id (sample weeks, phones that collide)', async () => {
+  const other = 'home_aaaaaaaaaaaaaaaa';
+  assert.equal((await call('PUT', `/api/homes/${other}`, { code: 'XYZ789', name: 'Meena', lang: 'hi' })).status, 200);
+  const e = entry(1, { kind: 'sugar', value: 150, when: 'random' });
+  assert.equal((await call('POST', `/api/homes/${other}/entries`, { entries: [e] })).body.saved, 1);
+  assert.equal((await call('GET', `/api/homes/${other}`)).body.entries.length, 1);
 });
 
 test('without a built app the server still answers', async () => {

@@ -1,13 +1,13 @@
 // A made-up week, so someone trying the app sees what a week of speaking to it gives: the meal that sends this
 // person's sugar up (thepla with sweet tea) and the one that doesn't (bajra rotla, sabzi, chaas).
-// Every entry is marked as sample ("sample..." ids) and the screen says so.
+// Every entry is marked as sample ("sample_<tag>_..." ids, unique per diary) and the screen says so.
 
 import { judge } from './judge';
 import type { Entry, EntryData, FoodItem } from './types';
 
 const HOUR = 3_600_000;
 
-export function sampleWeek(now = Date.now(), seed = 7): Entry[] {
+export function sampleWeek(now = Date.now(), seed = 7, tag = 'x'): Entry[] {
   let s = seed;
   const rand = () => ((s = (s * 16807) % 2147483647) / 2147483647);
   const jitter = (n: number, spread: number) => Math.round(n + (rand() - 0.5) * 2 * spread);
@@ -19,7 +19,7 @@ export function sampleWeek(now = Date.now(), seed = 7): Entry[] {
     const at = dayStart + hour * HOUR + jitter(0, 0.2 * HOUR);
     if (at >= now) return;
     const v = judge(data);
-    out.push({ id: `sample${String(n++).padStart(14, '0')}`, at, heard, level: v.level, ...(v.guide ? { guide: v.guide } : {}), data });
+    out.push({ id: `sample_${tag}_${String(n++).padStart(4, '0')}`, at, heard, level: v.level, ...(v.guide ? { guide: v.guide } : {}), data });
   };
   const meal = (slot: 'breakfast' | 'lunch' | 'snack' | 'dinner', items: [string, number][]): EntryData =>
     ({ kind: 'meal', slot, items: items.map(([id, qty]): FoodItem => ({ id, qty })) });
