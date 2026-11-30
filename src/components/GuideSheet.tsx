@@ -1,6 +1,8 @@
 // The emergency screen: what to do now, in big steps, read out loud; one tap to call 108 or the family.
 
-import { Check, MessageCircle, Phone } from 'lucide-react';
+import { Check, MapPin, MessageCircle, Phone } from 'lucide-react';
+import { careSheet } from './Care';
+import { CARE } from '../lib/care';
 import { fill, GUIDES, UI } from '../lib/i18n';
 import type { Guide, Home, Lang } from '../lib/types';
 
@@ -29,6 +31,7 @@ export function GuideSheet({ guide, lang, home, what, familySees, onClose }: {
               <a href={wa} target="_blank" rel="noreferrer"><MessageCircle size={17} /> {fill(UI.whatsappFamily[lang], { name: home.familyName ?? '' })}</a>
             </div>
           )}
+          <button className="btn quiet" style={{ color: '#fff', border: '1.5px solid rgba(255,255,255,.6)' }} onClick={() => careSheet.set('emergency')}><MapPin size={18} /> {CARE.emergency.find[lang]}</button>
           <button className="btn quiet" style={{ color: '#fff' }} onClick={onClose}>{UI.imOk[lang]}</button>
         </div>
       </div>

@@ -17,6 +17,8 @@ import { SAY } from '../lib/i18n';
 import type { Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { CareCard } from '../components/Care';
+import { careFor } from '../lib/care';
 
 const STEP_ICON = { rest: Armchair, cuff: BicepsFlexed, arm: HeartPulse, start: CirclePlay };
 
@@ -138,6 +140,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
               <button className="btn ghost grow" style={{ minHeight: 48 }} onClick={() => { setTurn(null); setSi(0); setStarted(false); }}><RotateCcw size={17} /> {GUIDE_UI.again[lang]}</button>
             </div>
           </section>
+          <CareCard level={careFor(diary.get().entries)} lang={lang} />
           {next.length > 0 && <div className="section-h enter enter-3"><h3>{W.next[lang]}</h3></div>}
           <div className="stack">{next.map((a, k) => <AdviceCard key={a.kind} a={a} lang={lang} i={k + 3} onAction={onAction} />)}</div>
           <button className="btn primary enter enter-5" style={{ marginTop: 'auto' }} onClick={onDone}>{W.done[lang]}</button>

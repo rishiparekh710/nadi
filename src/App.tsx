@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChartLine, House, Mic, Users, Utensils } from 'lucide-react';
 import { GuideSheet } from './components/GuideSheet';
+import { CareSheet, careSheet, useCareSheet } from './components/Care';
 import { useDiary } from './app/store';
 import { alarms, useAlarm } from './app/talk';
 import { stopSpeaking } from './app/speech';
@@ -22,6 +23,7 @@ type View = { name: 'tabs' } | { name: 'check'; kind: CheckKind } | { name: 'set
 export function App() {
   const s = useDiary();
   const alarm = useAlarm();
+  const care = useCareSheet();
   const [tab, setTab] = useState<Tab>('today');
   const [view, setView] = useState<View>({ name: 'tabs' });
   const [voice, setVoice] = useState<{ hint?: string } | null>(null);
@@ -68,6 +70,7 @@ export function App() {
       {voice && <VoiceSheet home={home} sarvam={sarvam} hint={voice.hint} onClose={() => { stopSpeaking(); setVoice(null); }} onAction={act} />}
       {alarm && <GuideSheet guide={alarm.guide} lang={lang} home={home} what={alarm.what} familySees={!!home.familyName}
         onClose={() => { stopSpeaking(); alarms.set(null); }} />}
+      {care && <CareSheet level={care} lang={lang} onClose={() => careSheet.set(null)} />}
     </>
   );
 }

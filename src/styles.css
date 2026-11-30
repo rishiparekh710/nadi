@@ -374,3 +374,24 @@ select { font: inherit; font-size: 14px; border-radius: 999px; border: 1px solid
 @media (prefers-reduced-motion: reduce) {
   .aura i, .enter, .orb, .orb::before, .orb::after, .talk.on i, .flash, .live .dot, .listen-chip.on .dot, .ask .wave i { animation: none !important; }
 }
+
+/* ---------- care: which doctor, how soon ---------- */
+.care { padding: 14px 16px; }
+.care .ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-3); color: var(--brand); flex: none; }
+.care h4 { margin: 0 0 2px; font: 700 16px/1.25 var(--sans); }
+.care p { margin: 0; color: var(--ink-2); font-size: 14px; }
+.care .chev { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-3); color: var(--brand); flex: none; }
+.care-emergency { border: 1.5px solid rgba(215, 67, 79, .45); background: rgba(255, 240, 241, .9); }
+.care-emergency .ic { background: var(--bad); color: #fff; }
+.care-soon .ic { background: rgba(226, 115, 58, .15); color: var(--high); }
+.care-discuss .ic { background: rgba(211, 150, 42, .16); color: #8F6416; }
+.care-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.care-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; flex: 1; min-height: 46px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line-2); font-weight: 600; font-size: 14.5px; text-decoration: none; color: var(--brand); }
+.care-btn.solid { background: var(--bad); border-color: var(--bad); color: #fff; }
+.sheet-care { position: fixed; inset: 0; z-index: 70; overflow-y: auto; background: linear-gradient(180deg, #F6FAFB, #EEF5F7); }
+.sheet-care .in { max-width: 480px; margin: 0 auto; padding: calc(env(safe-area-inset-top) + 18px) 16px 28px; display: flex; flex-direction: column; gap: 10px; }
+.sheet-care .solid108 { background: var(--bad); color: #fff; }
+.place { display: flex; align-items: center; gap: 10px; padding: 14px 14px; }
+.place b { display: block; font-size: 15.5px; line-height: 1.3; }
+.place small { display: block; color: var(--ink-3); font-size: 13px; }
+.place .iconbtn.go { background: var(--brand-grad); color: #fff; border: 0; }

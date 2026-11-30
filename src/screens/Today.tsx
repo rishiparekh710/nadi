@@ -11,6 +11,8 @@ import { UI, WHEN } from '../lib/i18n';
 import { readingLine } from '../lib/reply';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { CareCard } from '../components/Care';
+import { careFor } from '../lib/care';
 
 export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
   home: Home; onCheck: (k: 'sugar' | 'bp') => void; onSettings: () => void; onAction: (a: AdviceAction) => void; onSpeak: () => void;
@@ -81,6 +83,8 @@ export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
             <span className="chev"><ChevronRight size={17} /></span>
           </button>
         </section>
+
+        {(sugar || bp) && <CareCard level={careFor(s.entries)} lang={lang} />}
 
         <button className="glass ask enter enter-4" onClick={onSpeak}>
           <span className="mic"><Mic size={20} strokeWidth={1.8} /></span>

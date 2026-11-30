@@ -3,6 +3,7 @@
 // pieces for the recorded voice (speech.ts).
 
 import { advise } from './advice';
+import { CARE, careFor } from './care';
 import { foodName, FOOD } from './foods';
 import { fill, GUIDES, SAY, UI } from './i18n';
 import { bestAndWorst, mealEffects, week } from './insight';
@@ -114,6 +115,10 @@ export function reply(heard: Heard, done: Done[], lang: Lang, history: Entry[], 
   }
   if (heard.intent === 'insight') return insight(history, lang) ?? { text: UI.insightEmpty[lang], speech: fixed(UI.insightEmpty[lang]) };
   if (heard.intent === 'check_sugar' || heard.intent === 'check_bp') return line('okay_check', lang);
+  if (heard.intent === 'doctor') {
+    const c = CARE[careFor(history, opts.now)];
+    return { text: `${c.title[lang]}. ${c.body[lang]}`, speech: [...fixed(c.title[lang]), ...fixed(c.body[lang])] };
+  }
   if (heard.intent === 'advice') {
     const a = advise(history, lang, opts.now).slice(0, 2);
     if (!a.length) return line('no_advice', lang);

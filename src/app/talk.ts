@@ -7,6 +7,8 @@ import { understand, type Pending, type Turn } from '../lib/understand';
 import type { Guide, Home } from '../lib/types';
 import { diary, randomId } from './store';
 import { speak } from './speech';
+import { careSheet } from '../components/Care';
+import { careFor } from '../lib/care';
 
 // ---------- the emergency sheet, open from anywhere ----------
 export interface Alarm { guide: Guide; what: string }
@@ -31,5 +33,6 @@ export async function takeTurn(guesses: string[], home: Home, pending?: Pending,
     alarms.set({ guide: t.reply.guide, what });
   }
   await speak(t.reply.speech, lang);
+  if (t.heard.intent === 'doctor') careSheet.set(careFor(diary.get().entries));
   return t;
 }

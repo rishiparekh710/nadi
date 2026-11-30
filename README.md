@@ -36,6 +36,10 @@ another city.
 8. **Danger gets a plan.** For sugar under 70 or 250+, BP 180/120+, chest pain, stroke signs or dizziness, a
    full-screen guide is read aloud with one tap to 108 or the family.
 
+9. **Care near you.** Every check ends with how soon to see a doctor, from the same published lines: emergency (call
+   108, nearest hospitals), this week, within a month, or the routine check-up every 3 to 6 months. One tap lists nearby
+   hospitals or clinics with directions (OpenStreetMap, no key); "find a doctor" works by voice. It does not diagnose.
+
 The centre mic takes anything: a reading, a meal, "took my medicine", "how was my week?", "what raises my sugar?"
 
 ## Run it
@@ -105,6 +109,7 @@ needs `https` or `localhost`. Every voice step also has buttons and a text box.
 | Icons, fonts | Lucide (ISC); Instrument Serif, Inter, Anek, Noto (OFL) | Bundled or swappable |
 | Server | One small Node process + SQLite, or Vercel + Neon free tier | Any VPS; the diary also lives on the phone |
 | Alerts | Family page + WhatsApp link | WhatsApp Business API or SMS for push when someone pays |
+| Nearby doctors | Photon (photon.komoot.io), free OpenStreetMap search; only a location rounded to about 100 m is sent, and only on tap | A Google Maps search link is always there; a paid places API or a verified doctor list later |
 
 ## Built during the hackathon, and what was reused
 
@@ -126,7 +131,7 @@ Round 2 asks for our own code written during the hackathon. To be transparent ab
 ## Checks
 
 ```bash
-npm test            # 112 parser, logic, recommendation and voice tests (vitest) + 6 server tests (node:test)
+npm test            # 130 parser, logic, recommendation, voice and care tests (vitest) + 6 server tests (node:test)
 npm run typecheck
 npm run eval        # the parser's exam on eval/sentences.tsv: add real spoken sentences there
 npm run voices -- --dry-run   # how many voice clips and ElevenLabs characters; without --dry-run it records them
