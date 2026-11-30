@@ -25,6 +25,7 @@ export function voiceLines(lang: Lang): string[] {
   for (const steps of Object.values(STEPS)) for (const s of steps) { add(fixed(s.title[lang])); add(fixed(s.body[lang])); }
   for (const [title, body] of Object.values(ADVICE)) { tpl(title[lang]); tpl(body[lang]); }
   for (const s of Object.values(SLOT)) add(fixed(s[lang]));
+  add(fixed(W.introNew[lang])); add(fixed(W.introBack[lang]));
   add(fixed(W.askFood[lang])); add(fixed(W.askMed[lang]));
   for (const w of [W.featCheck, W.featCheckSub, W.featFood, W.featFoodSub, W.featFamily, W.featFamilySub]) add(fixed(w[lang]));
   add(fixed(W.obWelcome[lang])); add(fixed(W.obWelcomeBody[lang]));

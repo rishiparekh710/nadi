@@ -86,6 +86,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   const next = () => { stopSpeaking(); setTouched(true); setHeard(''); if (i < order.length - 1) setI((x) => x + 1); else { save(); onDone(); } };
   const back = () => { setHeard(''); if (i > 0) setI(i - 1); else if (existing) onDone(); };
   const finish = (first: 'check' | 'sample') => {
+    try { sessionStorage.setItem('nadi.met', '1'); } catch { /* private window */ }
     const h = save();
     if (first === 'sample') diary.loadSample(sampleWeek(Date.now(), 7, h.id.slice(-10)));
     onDone(first);

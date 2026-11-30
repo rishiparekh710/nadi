@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ChartLine, House, Mic, Users, Utensils } from 'lucide-react';
 import { GuideSheet } from './components/GuideSheet';
+import { Intro } from './components/Intro';
 import { CareSheet, careSheet, useCareSheet } from './components/Care';
 import { useDiary } from './app/store';
 import { alarms, useAlarm } from './app/talk';
@@ -34,7 +35,7 @@ export function App() {
 
   const family = location.pathname.match(/^\/f\/([A-Za-z0-9]{6,12})\/?$/);
   if (family) return <Family code={family[1].toUpperCase()} />;
-  if (!s.home) return <Onboarding onDone={(first) => { if (first === 'check') setView({ name: 'check', kind: 'sugar' }); }} />;
+  if (!s.home) return <><Onboarding onDone={(first) => { if (first === 'check') setView({ name: 'check', kind: 'sugar' }); }} /><Intro lang="en" returning={false} /></>;
   const home = s.home;
   const lang = home.lang;
   const back = () => { stopSpeaking(); setView({ name: 'tabs' }); };
@@ -70,6 +71,7 @@ export function App() {
       {voice && <VoiceSheet home={home} sarvam={sarvam} hint={voice.hint} onClose={() => { stopSpeaking(); setVoice(null); }} onAction={act} />}
       {alarm && <GuideSheet guide={alarm.guide} lang={lang} home={home} what={alarm.what} familySees={!!home.familyName}
         onClose={() => { stopSpeaking(); alarms.set(null); }} />}
+      <Intro lang={lang} returning />
       {care && <CareSheet level={care} lang={lang} onClose={() => careSheet.set(null)} />}
     </>
   );

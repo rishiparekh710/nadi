@@ -1161,7 +1161,22 @@
   "en|Learns which meals raise your sugar": "en/4a729d7f6c75.mp3",
   "en|And tells you what to eat next": "en/ef5cf65b6628.mp3",
   "en|Your family is alerted if it’s serious": "en/89cb52a55bf8.mp3",
-  "en|A live link on WhatsApp, no app needed": "en/70479f5f2d8d.mp3"
+  "en|A live link on WhatsApp, no app needed": "en/70479f5f2d8d.mp3",
+  "gu|નમસ્તે, હું નાડી છું.": "gu/f77ad9b6e28d.mp3",
+  "gu|બસ મારી સાથે વાત કરીને સુગર અને બીપી તપાસો.": "gu/63fb947240f6.mp3",
+  "gu|તૈયાર હો ત્યારે શરૂ કરો.": "gu/9c6abdbdbf2c.mp3",
+  "gu|નમસ્તે, હું નાડી.": "gu/b27a1178473d.mp3",
+  "hi|नमस्ते, मैं नाड़ी हूँ.": "hi/b2ae61d5246c.mp3",
+  "hi|बस मुझसे बात करके शुगर और बीपी जाँचिए.": "hi/e9816a4ada5c.mp3",
+  "hi|तैयार हों तो शुरू कीजिए.": "hi/69e8986aba5d.mp3",
+  "hi|नमस्ते, मैं नाड़ी.": "hi/723f2cef1075.mp3",
+  "gu|વાત કરવી હોય ત્યારે માઇક દબાવો.": "gu/23edaacb08c3.mp3",
+  "hi|जब बात करनी हो, माइक दबाइए.": "hi/cdccc39eaba0.mp3",
+  "en|Hi, I am Nadi.": "en/8118a83cc3e4.mp3",
+  "en|I help you check your sugar and BP, just by talking to me.": "en/a18b20cf2f3b.mp3",
+  "en|Press begin when you are ready.": "en/931cb9c84e38.mp3",
+  "en|Hi, it is Nadi.": "en/9d500a272bea.mp3",
+  "en|Tap the microphone whenever you want to talk.": "en/df540cb8f04b.mp3"
  },
  "models": {
   "gu": "eleven_v4",

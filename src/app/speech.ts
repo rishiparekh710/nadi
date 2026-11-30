@@ -190,13 +190,44 @@ const load = (url: string) => {
   return p;
 };
 
+const audio = () => {
+  const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+  return (ctx ??= new AC());
+};
+/** Start the audio, giving up after a moment: while a browser blocks sound, resume() never finishes. */
+const resume = async (c: AudioContext) => {
+  if (c.state !== 'running') await Promise.race([c.resume().catch(() => {}), new Promise((ok) => setTimeout(ok, 500))]);
+  return (c.state as string) === 'running';
+};
+
+/** Whether the app may speak before anyone has touched the screen. */
+export async function canAutoplay(): Promise<boolean> {
+  try { return await resume(audio()); } catch { return false; }
+}
+
+/** Called on a touch: browsers (iPhones above all) only allow sound that was started from one. */
+export function unlockAudio() {
+  try {
+    const c = audio();
+    if (c.state === 'running') return;
+    c.resume();
+    const src = c.createBufferSource();
+    src.buffer = c.createBuffer(1, 1, 22050);
+    src.connect(c.destination);
+    src.start();
+    tones?.resume();
+  } catch { /* no sound on this phone */ }
+}
+if (typeof document !== 'undefined') {
+  for (const type of ['pointerdown', 'touchend', 'keydown']) document.addEventListener(type, unlockAudio, { capture: true, passive: true });
+}
+
 async function playClips(clips: Clip[]): Promise<boolean> {
   try {
-    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    ctx ??= new AC();
-    if (ctx.state === 'suspended') await ctx.resume();
+    if (!(await resume(audio()))) return false;
     const mine = ++token;
     const bufs = await Promise.all(clips.map((c) => load(c.url)));
+    if (!ctx) return false;
     if (mine !== token) return true;  // something newer is being said
     let t = ctx.currentTime + 0.05;
     sources = bufs.map((b, i) => {
