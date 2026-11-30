@@ -28,7 +28,7 @@ export function App() {
   const [sarvam, setSarvam] = useState(false);
   useEffect(() => { fetch('/api/config').then((r) => r.json()).then((c) => setSarvam(!!c.stt?.sarvam)).catch(() => {}); }, []);
   useEffect(() => { window.scrollTo(0, 0); }, [view, tab]);
-  useEffect(() => { document.documentElement.lang = s.home?.lang ?? 'gu'; }, [s.home?.lang]);
+  useEffect(() => { document.documentElement.lang = s.home?.lang ?? 'en'; }, [s.home?.lang]);
 
   const family = location.pathname.match(/^\/f\/([A-Za-z0-9]{6,12})\/?$/);
   if (family) return <Family code={family[1].toUpperCase()} />;

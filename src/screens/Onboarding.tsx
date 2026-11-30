@@ -53,7 +53,7 @@ function VoiceField({ value, onChange, placeholder, lang, tel }: { value: string
 export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (first?: 'check' | 'sample') => void }) {
   const order: Step[] = existing ? ['lang', 'name', 'track', 'family'] : ['welcome', 'lang', 'name', 'track', 'family', 'ready'];
   const [i, setI] = useState(0);
-  const [lang, setLang] = useState<Lang>(existing?.lang ?? 'gu');
+  const [lang, setLang] = useState<Lang>(existing?.lang ?? 'en');
   const [name, setName] = useState(existing?.name ?? '');
   const [phone, setPhone] = useState(existing?.phone ?? '');
   const [tracks, setTracks] = useState<('sugar' | 'bp')[]>(existing?.tracks ?? ['sugar', 'bp']);
@@ -170,14 +170,14 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
             <div className="enter">
               <div className="hero-mark"><HeartPulse size={44} strokeWidth={1.6} /></div>
               <div className="eyebrow">Nadi · નાડી · नाड़ी</div>
-              <h1>{W.obWelcome.gu}</h1>
-              <p className="lede">{W.obWelcomeBody.gu}</p>
+              <h1>{W.obWelcome.en}</h1>
+              <p className="lede">{W.obWelcomeBody.en}</p>
               <div className="features">
-                <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck.gu}</b><small>{W.featCheckSub.gu}</small></span></div>
-                <div className="glass feature"><span className="ic" style={{ background: '#FFF2E2', color: '#C27A1E' }}><Utensils size={19} /></span><span><b>{W.featFood.gu}</b><small>{W.featFoodSub.gu}</small></span></div>
-                <div className="glass feature"><span className="ic bp"><Users size={19} /></span><span><b>{W.featFamily.gu}</b><small>{W.featFamilySub.gu}</small></span></div>
+                <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck.en}</b><small>{W.featCheckSub.en}</small></span></div>
+                <div className="glass feature"><span className="ic" style={{ background: '#FFF2E2', color: '#C27A1E' }}><Utensils size={19} /></span><span><b>{W.featFood.en}</b><small>{W.featFoodSub.en}</small></span></div>
+                <div className="glass feature"><span className="ic bp"><Users size={19} /></span><span><b>{W.featFamily.en}</b><small>{W.featFamilySub.en}</small></span></div>
               </div>
-              <p className="fine">{W.obWelcome.hi} · {W.obWelcome.en}</p>
+              <p className="fine" lang="gu">{W.obWelcome.gu}<br /><span lang="hi">{W.obWelcome.hi}</span></p>
             </div>
           )}
 
@@ -259,9 +259,9 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           ) : (
             <>
               <button className="btn primary" onClick={next}>
-                {step === 'welcome' ? `${W.begin.gu} · Begin` : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
+                {step === 'welcome' ? W.begin.en : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
               </button>
-              {step === 'welcome' && <p className="fine" style={{ textAlign: 'center' }}><Mic size={13} style={{ verticalAlign: -2 }} /> {W.byVoice.gu} · {W.byVoice.en}</p>}
+              {step === 'welcome' && <p className="fine" style={{ textAlign: 'center' }}><Mic size={13} style={{ verticalAlign: -2 }} /> {W.byVoice.en}</p>}
               {step === 'family' && !existing && <button className="btn quiet" onClick={next}>{W.skip[lang]}</button>}
             </>
           )}
