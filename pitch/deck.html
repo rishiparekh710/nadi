@@ -192,7 +192,7 @@
     <tr><td>Speaking back</td><td>ElevenLabs, recorded once (about 1,170 short clips in Gujarati, Hindi and English) and shipped with the app: no key or cost at run time</td><td>Already recorded, so price changes don't touch users. Recorded on the free plan (credited, non-commercial): a paid plan before commercial launch. Unrecorded lines use the phone's voice</td></tr>
     <tr><td>Nearby doctors</td><td>Photon, a free OpenStreetMap search; sent only a rounded location, only on tap</td><td>A Google Maps link is always there; a paid places API or a verified doctor list later. Map coverage varies by town</td></tr>
     <tr><td>3D guide</td><td>three.js (open source, MIT) on the phone</td><td>Falls back to flat drawings on phones without 3D</td></tr>
-    <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel + Neon free tier for the live link</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
+    <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel for the live link (built to use a free Neon database; not connected yet, so server copies can reset)</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
     <tr><td>Family alerts</td><td>A live family page plus a one-tap WhatsApp message</td><td>WhatsApp Business API or SMS for push alerts when a family plan pays for them</td></tr>
   </table>
   <div class="foot"><span>Nadi · Dependencies</span><span>7</span></div>
