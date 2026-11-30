@@ -77,6 +77,8 @@ export const W = {
   doctorBody: t3('A one-message summary of your week: averages, readings out of range, medicine.', 'તમારા અઠવાડિયાનો એક સંદેશામાં સારાંશ: સરેરાશ, હદ બહારનાં રીડિંગ, દવા.', 'आपके हफ़्ते का एक संदेश में सारांश: औसत, सीमा से बाहर रीडिंग, दवाई.'),
   sendDoctor: t3('Send the week to my doctor', 'અઠવાડિયું ડૉક્ટરને મોકલો', 'हफ़्ता डॉक्टर को भेजिए'),
   settings: t3('Settings', 'સેટિંગ', 'सेटिंग'),
+  listenDay: t3('Listen to my day', 'મારો દિવસ સાંભળો', 'मेरा दिन सुनिए'),
+  stopListening: t3('Stop', 'બંધ કરો', 'बंद कीजिए'),
   speakNow: t3('Speak now', 'હવે બોલો', 'अब बोलिए'),
   micWait: t3('Wait… mic is starting', 'થોભો… માઇક ચાલુ થાય છે', 'रुकिए… माइक चालू हो रहा है'),
   nadiSpeaking: t3('Wait, Nadi is speaking', 'થોભો, નાડી બોલે છે', 'रुकिए, नाड़ी बोल रही है'),

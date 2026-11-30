@@ -432,3 +432,38 @@ select { font: inherit; font-size: 14px; border-radius: 999px; border: 1px solid
 .switch.on { background: var(--brand-2); }
 .switch.on i { transform: translateX(20px); }
 @media (prefers-reduced-motion: reduce) { .micstatus .ic, .micstatus .bars i, .micglow { animation: none !important; } }
+
+/* ---------- main screen hero ---------- */
+.dayhero { position: relative; overflow: hidden; border-radius: 32px; padding: 18px 18px 20px; color: #fff; background: linear-gradient(145deg, #17A398 0%, #0B6B66 48%, #073B46 100%); box-shadow: 0 26px 48px -24px rgba(7, 59, 70, .85); }
+.dayhero::before, .dayhero::after { content: ''; position: absolute; border-radius: 50%; border: 1px solid rgba(255, 255, 255, .13); pointer-events: none; }
+.dayhero::before { width: 240px; height: 240px; right: -80px; top: -70px; background: radial-gradient(closest-side, rgba(143, 240, 227, .28), transparent); }
+.dayhero::after { width: 170px; height: 170px; right: -44px; top: -34px; }
+.dayhero > * { position: relative; z-index: 1; }
+.dayhero .date { color: rgba(255, 255, 255, .82); margin: 0; }
+.dayhero h1 { color: #fff; margin: 12px 0 16px; }
+.dayhero .iconbtn { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .2); color: #fff; box-shadow: none; }
+.listen { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 7px 18px 7px 7px; border-radius: 999px; background: #fff; color: #08454D; font: 700 17px/1.2 var(--sans); text-align: left; box-shadow: 0 14px 28px -16px rgba(0, 0, 0, .55); }
+.listen:active { transform: scale(.98); }
+.listen .ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--brand-grad); color: #fff; flex: none; }
+.listen .eqs { margin-left: auto; display: inline-flex; align-items: center; gap: 3px; height: 22px; }
+.listen .eqs i { width: 4px; height: 8px; border-radius: 2px; background: var(--brand-2); }
+.listen .eqs i:nth-child(2) { height: 16px; } .listen .eqs i:nth-child(3) { height: 11px; } .listen .eqs i:nth-child(4) { height: 6px; }
+.listen.on .eqs i { animation: micbar .45s ease-in-out infinite alternate; }
+.listen.on .eqs i:nth-child(2) { animation-delay: .12s; } .listen.on .eqs i:nth-child(3) { animation-delay: .24s; } .listen.on .eqs i:nth-child(4) { animation-delay: .06s; }
+
+/* ---------- welcome hero ---------- */
+.hero-stage { position: relative; height: 150px; display: flex; align-items: center; margin-bottom: 8px; }
+.hero-stage .hero-mark { margin: 0; position: relative; z-index: 2; }
+.hero-stage .ring { position: absolute; left: 0; top: 29px; width: 92px; height: 92px; border-radius: 28px; border: 2px solid rgba(21, 163, 154, .55); animation: halo 2.4s ease-out infinite; }
+.hero-stage .ring.r2 { animation-delay: 1.2s; }
+.hero-stage .ecg { position: absolute; left: 80px; right: -20px; top: 35px; width: calc(100% - 60px); height: 80px; }
+.hero-stage .ecg path { fill: none; stroke: var(--brand-2); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 260 420; animation: beat 2.8s linear infinite; opacity: .75; }
+@keyframes beat { from { stroke-dashoffset: 680; } to { stroke-dashoffset: 0; } }
+.ob h1.grad { background: linear-gradient(120deg, #0F2233 35%, #0B6B66 70%, #17A398); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hearrow { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 14px 0 0; }
+.hearrow + .features { margin-top: 14px; }
+.hear { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; border-radius: 999px; background: #fff; border: 1.5px solid rgba(21, 163, 154, .35); color: var(--brand); font-weight: 700; font-size: 15px; box-shadow: var(--shadow-sm); }
+.hear.on { background: var(--brand-grad); border-color: transparent; color: #fff; }
+.feature { box-shadow: var(--shadow-sm); }
+.action, .care-btn, .btn { -webkit-user-select: none; user-select: none; }
+@media (prefers-reduced-motion: reduce) { .hero-stage .ring, .hero-stage .ecg path, .listen.on .eqs i { animation: none !important; } }

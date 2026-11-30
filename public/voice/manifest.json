@@ -1131,7 +1131,13 @@
   "en|Time to check your sugar before breakfast.": "en/0478c51e87e8.mp3",
   "en|Time to check your BP.": "en/025a29c33740.mp3",
   "en|Time for your medicine.": "en/127fc32a17ca.mp3",
-  "en|Time to check your sugar after lunch.": "en/341512244036.mp3"
+  "en|Time to check your sugar after lunch.": "en/341512244036.mp3",
+  "gu|તમારી સુગર અને બીપી, તમારા અવાજમાં.": "gu/c4dc1a019852.mp3",
+  "hi|आपकी शुगर और बीपी, आपकी आवाज़ में.": "hi/589839fbf9d9.mp3",
+  "hi|नाड़ी हर जाँच में आवाज़ से साथ देती है, कौन सा खाना शुगर बढ़ाता है यह सीखती है, और कुछ गड़बड़ हो तो परिवार को बताती है.": "hi/204147f3cf24.mp3",
+  "en|Your sugar and BP, in your own voice.": "en/0ec6e85c421c.mp3",
+  "en|Nadi walks you through every check by voice, learns which meals raise your sugar, and tells your family if something is wrong.": "en/a7be720b9047.mp3",
+  "gu|નાડી દરેક તપાસમાં અવાજથી સાથ આપે છે, કયું જમવાનું સુગર વધારે છે તે શીખે છે, અને કંઈ ખોટું હોય તો પરિવારને જણાવે છે.": "gu/5d35172107b8.mp3"
  },
  "models": {
   "gu": "eleven_v4",

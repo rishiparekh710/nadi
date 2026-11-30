@@ -2,18 +2,19 @@
 // main actions; "Ask Nadi" to do anything by voice; what to do next; and the day so far.
 
 import { useEffect, useState } from 'react';
-import { CalendarDays, ChevronRight, Droplet, HeartPulse, Mic, Settings, Volume2 } from 'lucide-react';
+import { CalendarDays, ChevronRight, Droplet, HeartPulse, Mic, Settings, Square, Volume2 } from 'lucide-react';
 import { AdviceCard, Aura, EntryRow, Gauge, Sparkline, greeting, startOfDay, timeOf } from '../components/ui';
 import { diary, useDiary } from '../app/store';
-import { speak } from '../app/speech';
+import { speak, stopSpeaking } from '../app/speech';
+import { fixed } from '../lib/speech';
 import { advise, type AdviceAction } from '../lib/advice';
-import { UI, WHEN } from '../lib/i18n';
+import { SAY, UI, WHEN } from '../lib/i18n';
 import { readingLine } from '../lib/reply';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
 import { DueReminders, ReminderCard } from '../components/Reminders';
 import { CareCard } from '../components/Care';
-import { careFor } from '../lib/care';
+import { CARE, careFor } from '../lib/care';
 
 export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
   home: Home; onCheck: (k: 'sugar' | 'bp') => void; onSettings: () => void; onAction: (a: AdviceAction) => void; onSpeak: () => void;
@@ -34,6 +35,23 @@ export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
   const when = (t: number) => (t >= startOfDay() ? timeOf(t, lang) : new Date(t).toLocaleDateString(lang === 'en' ? 'en-IN' : `${lang}-IN`, { day: 'numeric', month: 'short' }));
   const examples = W.askExamples[lang];
 
+  // the whole day, spoken: greeting, last readings, how soon to see a doctor, what to do next
+  const [telling, setTelling] = useState(false);
+  useEffect(() => () => stopSpeaking(), []);
+  const tellDay = async () => {
+    if (telling) { stopSpeaking(); setTelling(false); return; }
+    setTelling(true);
+    const readings = [sugar, bp].flatMap((e) => (e ? readingLine(e, lang)?.speech ?? [] : []));
+    const care = sugar || bp ? CARE[careFor(s.entries)] : null;
+    await speak([
+      ...fixed(greeting(lang)),
+      ...readings,
+      ...(care ? [...fixed(care.title[lang]), ...fixed(care.body[lang])] : []),
+      ...(tips[0] ? [...fixed(SAY.next_is[lang]), ...tips[0].speech] : []),
+    ], lang);
+    setTelling(false);
+  };
+
   const readAloud = () => {
     const lines = [sugar, bp].flatMap((e) => (e ? [readingLine(e, lang)] : [])).filter(Boolean);
     if (lines.length) speak(lines.flatMap((l) => l!.speech), lang);
@@ -43,12 +61,17 @@ export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
     <>
       <Aura />
       <main className="page">
-        <header className="top enter">
-          <div>
+        <header className="dayhero enter">
+          <div className="row" style={{ justifyContent: 'space-between' }}>
             <div className="date"><CalendarDays size={16} strokeWidth={1.8} /> {date}</div>
-            <h1>{greeting(lang)},<br /><span className="name">{home.name}</span></h1>
+            <button className="iconbtn" onClick={onSettings} aria-label={W.settings[lang]}><Settings size={20} strokeWidth={1.7} /></button>
           </div>
-          <button className="iconbtn" onClick={onSettings} aria-label={W.settings[lang]}><Settings size={20} strokeWidth={1.7} /></button>
+          <h1>{greeting(lang)},<br />{home.name}</h1>
+          <button className={`listen ${telling ? 'on' : ''}`} onClick={tellDay} aria-pressed={telling}>
+            <span className="ic">{telling ? <Square size={18} /> : <Volume2 size={21} />}</span>
+            {telling ? W.stopListening[lang] : W.listenDay[lang]}
+            <span className="eqs" aria-hidden><i /><i /><i /><i /></span>
+          </button>
         </header>
 
         {s.sample && <div className="notice enter"><span>{UI.sampleOn[lang]}</span><button onClick={() => diary.clearSample()}>{UI.clearSample[lang]}</button></div>}

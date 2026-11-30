@@ -3,7 +3,7 @@
 // "start" begins the first check. The same screens, without the welcome, are the settings.
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Droplet, HeartPulse, Mic, Users, Utensils } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, Droplet, HeartPulse, Mic, Square, Users, Utensils, Volume2 } from 'lucide-react';
 import { Aura } from '../components/ui';
 import { diary, familyCode, randomId } from '../app/store';
 import { canListen, listen, speak, stopSpeaking, type Listening } from '../app/speech';
@@ -78,7 +78,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
     diary.setHome(home);
     return home;
   };
-  const next = () => { setTouched(true); setHeard(''); if (i < order.length - 1) setI((x) => x + 1); else { save(); onDone(); } };
+  const next = () => { stopSpeaking(); setTouched(true); setHeard(''); if (i < order.length - 1) setI((x) => x + 1); else { save(); onDone(); } };
   const back = () => { setHeard(''); if (i > 0) setI(i - 1); else if (existing) onDone(); };
   const finish = (first: 'check' | 'sample') => {
     const h = save();
@@ -86,6 +86,15 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
     onDone(first);
   };
   const toggle = (t: 'sugar' | 'bp') => setTracks((xs) => (xs.includes(t) ? (xs.length > 1 ? xs.filter((x) => x !== t) : xs) : [...xs, t]));
+
+  // the welcome read aloud, in the language of the button tapped (a second tap stops it)
+  const [telling, setTelling] = useState<Lang | null>(null);
+  const tell = async (l: Lang) => {
+    if (telling === l) { stopSpeaking(); setTelling(null); return; }
+    setTelling(l);
+    await speak([...fixed(W.obWelcome[l]), ...fixed(W.obWelcomeBody[l])], l);
+    setTelling((x) => (x === l ? null : x));
+  };
 
   /** What a spoken answer does on each screen; true when the screen is done. */
   function answer(said: string[]): boolean {
@@ -170,10 +179,23 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
         <div className="body" key={step}>
           {step === 'welcome' && (
             <div className="enter">
-              <div className="hero-mark"><HeartPulse size={44} strokeWidth={1.6} /></div>
+              <div className="hero-stage">
+                <span className="ring" /><span className="ring r2" />
+                <div className="hero-mark"><HeartPulse size={44} strokeWidth={1.6} /></div>
+                <svg className="ecg" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden>
+                  <path d="M0 44h96l10-18 14 38 16-52 14 44 10-12h90l10-18 14 38 16-52 14 44 10-12h86" />
+                </svg>
+              </div>
               <div className="eyebrow">Nadi · નાડી · नाड़ी</div>
-              <h1>{W.obWelcome.en}</h1>
+              <h1 className="grad">{W.obWelcome.en}</h1>
               <p className="lede">{W.obWelcomeBody.en}</p>
+              <div className="hearrow" role="group" aria-label="Listen">
+                {([['en', 'Listen'], ['gu', 'સાંભળો'], ['hi', 'सुनिए']] as const).map(([l, label]) => (
+                  <button key={l} className={`hear ${telling === l ? 'on' : ''}`} lang={l} onClick={() => tell(l)} aria-pressed={telling === l}>
+                    {telling === l ? <Square size={15} /> : <Volume2 size={17} />} {label}
+                  </button>
+                ))}
+              </div>
               <div className="features">
                 <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck.en}</b><small>{W.featCheckSub.en}</small></span></div>
                 <div className="glass feature"><span className="ic" style={{ background: '#FFF2E2', color: '#C27A1E' }}><Utensils size={19} /></span><span><b>{W.featFood.en}</b><small>{W.featFoodSub.en}</small></span></div>
