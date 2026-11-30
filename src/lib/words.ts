@@ -77,6 +77,8 @@ export const W = {
   doctorBody: t3('A one-message summary of your week: averages, readings out of range, medicine.', 'તમારા અઠવાડિયાનો એક સંદેશામાં સારાંશ: સરેરાશ, હદ બહારનાં રીડિંગ, દવા.', 'आपके हफ़्ते का एक संदेश में सारांश: औसत, सीमा से बाहर रीडिंग, दवाई.'),
   sendDoctor: t3('Send the week to my doctor', 'અઠવાડિયું ડૉક્ટરને મોકલો', 'हफ़्ता डॉक्टर को भेजिए'),
   settings: t3('Settings', 'સેટિંગ', 'सेटिंग'),
+  together: t3('Better health, together', 'સાથે મળીને સારી તબિયત', 'साथ मिलकर बेहतर सेहत'),
+  heroAlt: t3('A woman at home, smiling', 'ઘરે હસતાં એક મહિલા', 'घर पर मुस्कुराती एक महिला'),
   introTitle: t3('Hi, I’m Nadi', 'નમસ્તે, હું નાડી', 'नमस्ते, मैं नाड़ी'),
   introNew: t3('Hi, I am Nadi. I help you check your sugar and BP, just by talking to me. Press begin when you are ready.',
     'નમસ્તે, હું નાડી છું. બસ મારી સાથે વાત કરીને સુગર અને બીપી તપાસો. તૈયાર હો ત્યારે શરૂ કરો.',

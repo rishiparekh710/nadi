@@ -37,8 +37,8 @@ window.HX3D = (() => {
     pouch: new T.MeshPhysicalMaterial({ color: 0xF0E0BA, roughness: 0.6, clearcoat: 0.2 }),
     flap: new T.MeshPhysicalMaterial({ color: 0xE6D2A4, roughness: 0.6, clearcoat: 0.2 }),
     plastic: new T.MeshPhysicalMaterial({ color: 0xF8F4EA, roughness: 0.3, clearcoat: 0.8, clearcoatRoughness: 0.15 }),
-    gold: new T.MeshPhysicalMaterial({ color: 0x3A9C76, roughness: 0.28, metalness: 0.35, clearcoat: 0.8 }),
-    cypress: new T.MeshPhysicalMaterial({ color: 0x145C46, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.12 }),
+    gold: new T.MeshPhysicalMaterial({ color: 0x3B8C90, roughness: 0.28, metalness: 0.35, clearcoat: 0.8 }),
+    cypress: new T.MeshPhysicalMaterial({ color: 0x1B5560, roughness: 0.32, clearcoat: 0.9, clearcoatRoughness: 0.12 }),
     cream: new T.MeshPhysicalMaterial({ color: 0xF6EBD0, roughness: 0.5, clearcoat: 0.3 }),
     eye: new T.MeshPhysicalMaterial({ color: 0x1B1210, roughness: 0.08, clearcoat: 1 }),
     white: new T.MeshBasicMaterial({ color: 0xffffff }),
@@ -238,7 +238,7 @@ window.HX3D = (() => {
       const g = new T.Group();
       const p = makePoint(); p.g.scale.setScalar(1.25); p.g.position.set(-0.35, -1.05, 0); p.g.rotation.y = Math.PI - 0.25; g.add(p.g);
       const ln = makeLancet(); ln.g.rotation.set(0, 0.15, 0.06); ln.g.scale.setScalar(1.3); g.add(ln.g);
-      const ring = new T.Mesh(new T.TorusGeometry(0.3, 0.02, 8, 60), new T.MeshBasicMaterial({ color: 0x3A9C76, transparent: true })); g.add(ring);
+      const ring = new T.Mesh(new T.TorusGeometry(0.3, 0.02, 8, 60), new T.MeshBasicMaterial({ color: 0x3B8C90, transparent: true })); g.add(ring);
       const dot = makeDrop({ face: false }); dot.g.scale.setScalar(0.001); g.add(dot.g);
       const contact = V(-0.17, 1.32, 0.05);
       dot.g.position.set(-0.17, 1.32, 0.07);

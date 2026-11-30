@@ -170,6 +170,9 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
 
   const hint = step === 'lang' ? W.hintLang : step === 'name' ? W.hintName : step === 'track' ? W.hintTrack : step === 'family' ? W.hintFamily : W.hintReady;
   const steps = order.filter((s) => s !== 'welcome');
+  // the headline in two lines, split at its comma
+  const comma = W.obWelcome[lang].indexOf(',');
+  const headline = [W.obWelcome[lang].slice(0, comma + 1), W.obWelcome[lang].slice(comma + 1).trim()];
 
   return (
     <>
@@ -185,28 +188,29 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
         <div className="body" key={step}>
           {step === 'welcome' && (
             <div className="welcome enter">
-              <div className="crest">
-                <svg className="waves" viewBox="0 0 420 90" preserveAspectRatio="none" aria-hidden>
-                  <path d="M0 52C30 20 70 20 105 48S170 74 205 45" /><path className="soft" d="M0 40C34 70 76 68 108 46S168 20 205 45" />
-                  <path d="M215 45C250 16 285 20 315 48S385 74 420 38" /><path className="soft" d="M215 45C252 72 288 70 318 46S384 22 420 52" />
-                </svg>
-                <div className="hero-mark"><HeartPulse size={42} strokeWidth={1.7} /></div>
+              <header className="w-top">
+                <span className="w-logo"><HeartPulse size={28} strokeWidth={2.2} /> Nadi</span>
+                <select className="w-lang" value={lang} onChange={(e) => { stopSpeaking(); setTelling(null); setLang(e.target.value as Lang); }} aria-label="Language">
+                  {LANGS.map(({ l }) => <option key={l} value={l}>{LANG_NAME[l]}</option>)}
+                </select>
+              </header>
+              <div className="w-hero">
+                <h1>{headline[0]}<br /><em>{headline[1]}</em></h1>
+                <img src="/hero.jpg" alt={W.heroAlt[lang]} width={436} height={528} />
               </div>
-              <div className="eyebrow brandline">Nadi • <span lang="hi">नाड़ी</span> • <span lang="gu">નાડી</span></div>
-              <h1>Your sugar and BP,<br /><em>in your own voice.</em></h1>
-              <p className="lede">{W.obWelcomeBody.en}</p>
+              <p className="lede">{W.obWelcomeBody[lang]}</p>
               <div className="hearrow" role="group" aria-label="Listen">
-                {([['en', 'Listen'], ['gu', 'સાંભળો'], ['hi', 'सुनिए']] as const).map(([l, label], k) => (
-                  <button key={l} className={`hear ${telling === l || (!telling && k === 0) ? 'on' : ''}`} lang={l} onClick={() => tell(l)} aria-pressed={telling === l}>
+                {([['en', 'Listen'], ['gu', 'સાંભળો'], ['hi', 'सुनिए']] as const).map(([l, label]) => (
+                  <button key={l} className={`hear ${(telling ?? lang) === l ? 'on' : ''}`} lang={l} onClick={() => tell(l)} aria-pressed={telling === l}>
                     {telling === l ? <Square size={15} /> : <Volume2 size={17} />} {label}
                   </button>
                 ))}
               </div>
               <div className="features">
                 {FEATURES.map(({ Icon, tone, title, sub }) => (
-                  <button key={tone} className="glass feature" onClick={() => speak([...fixed(title.en), ...fixed(sub.en)], 'en')}>
+                  <button key={tone} className="glass feature" onClick={() => speak([...fixed(title[lang]), ...fixed(sub[lang])], lang)}>
                     <span className={`ic ${tone}`}><Icon size={24} strokeWidth={1.8} /></span>
-                    <span className="grow"><b>{title.en}</b><small>{sub.en}</small></span>
+                    <span className="grow"><b>{title[lang]}</b><small>{sub[lang]}</small></span>
                     <ChevronRight size={19} className="chevy" />
                   </button>
                 ))}
@@ -286,13 +290,18 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
           ) : (
             <>
               <button className="btn primary" onClick={next}>
-                {step === 'welcome' ? W.begin.en : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
+                {step === 'welcome' ? W.begin[lang] : existing && i === order.length - 1 ? UI.start[lang] : W.continue[lang]} <ArrowRight size={18} />
               </button>
-              {step === 'welcome' && <p className="fine" style={{ textAlign: 'center' }}><Mic size={13} style={{ verticalAlign: -2 }} /> {W.byVoice.en}</p>}
+              {step === 'welcome' && <p className="fine" style={{ textAlign: 'center' }}><Mic size={15} style={{ verticalAlign: -3 }} /> {W.byVoice[lang]}</p>}
               {step === 'family' && !existing && <button className="btn quiet" onClick={next}>{W.skip[lang]}</button>}
             </>
           )}
-          {step === 'welcome' && <div className="rule" aria-hidden><HeartPulse size={22} strokeWidth={1.8} /></div>}
+          {step === 'welcome' && (
+            <div className="w-sign">
+              <svg viewBox="0 0 150 40" aria-hidden><path d="M2 24h34l7-12 9 22 10-30 8 20h14" /><path d="M104 16c-4-6-14-4-14 4 0 7 9 12 14 16 5-4 14-9 14-16 0-8-10-10-14-4z" /><path d="M126 24h22" /></svg>
+              <span>{W.together[lang]}</span>
+            </div>
+          )}
           <p className="foot-note">{UI.disclaimer[lang]} · {W.voiceCredit[lang]}</p>
         </div>
       </main>

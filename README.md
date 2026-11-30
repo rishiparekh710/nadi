@@ -137,7 +137,8 @@ Round 2 asks for our own code written during the hackathon. To be transparent ab
   and `public/vendor/art.js`, the 3D clay-hand scenes for a finger-prick test (about 540 lines). For Nadi they were
   recoloured, given Indian skin tones, had the kit code removed, and had their labels translated. The rest of that
   prototype was not used.
-- **Third-party:** three.js (MIT), React (MIT), lucide-react (ISC), and Google Fonts (OFL).
+- **Third-party:** three.js (MIT), React (MIT), lucide-react (ISC), and Google Fonts (OFL). The welcome photo
+  (`public/hero.jpg`) is cropped from the author's design mock-up; it is an illustration, not a Nadi user.
 
 ## Checks
 
