@@ -3,290 +3,280 @@
 <head>
 <meta charset="utf-8">
 <title>Nadi: pitch deck</title>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&family=Anek+Gujarati:wght@400;600;700&family=Anek+Devanagari:wght@400;600&family=Noto+Serif+Gujarati&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  @page { size: 13.333in 7.5in; margin: 0; }
-  :root { --brand: #12263F; --gold: #1B5560; --ink: #15171D; --muted: #4B505C; --paper: #F4F3F1; --line: rgba(21,23,29,.1); --bad: #C0402E; --good: #3D8C68; }
-  * { box-sizing: border-box; }
-  body { margin: 0; font: 19px/1.45 'Inter', 'Anek Gujarati', 'Anek Devanagari', sans-serif; color: var(--ink); background: #ddd; }
-  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: radial-gradient(60% 70% at 0% 0%, #CFE0EA 0%, transparent 60%), radial-gradient(55% 60% at 100% 10%, #DCE7F1 0%, transparent 60%), var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  @page { size: 1280px 720px; margin: 0; }
+  :root {
+    --ink: #12263F; --ink-2: #4A5668; --muted: #7A8596; --teal: #1B5560; --teal-2: #2F7F86; --serif-em: #2E5F8A;
+    --paper: #F6F5F2; --blue: #DCE7F1; --mint: #DDEFE2; --lav: #E9E0F3; --rose: #F8E3E5; --red: #C8414B; --line: rgba(18, 38, 63, .09);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font: 18px/1.5 'Figtree', 'Noto Sans Gujarati', 'Noto Sans Devanagari', sans-serif; color: var(--ink); background: #ccc; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; padding: 60px 72px 0; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column;
+    background: radial-gradient(520px 420px at 100% 0%, rgba(220, 231, 241, .9), transparent 70%), radial-gradient(600px 500px at 0% 100%, rgba(221, 239, 226, .55), transparent 70%), var(--paper); }
   .slide:last-child { page-break-after: auto; }
-  .tag { font: 500 13px/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
-  h1 { font: 400 66px/1.04 'Instrument Serif', 'Noto Serif Gujarati', serif; color: var(--brand); margin: 0 0 18px; }
-  h2 { font: 400 46px/1.08 'Instrument Serif', 'Noto Serif Gujarati', serif; color: var(--brand); margin: 0 0 20px; }
-  h3 { font: 600 20px/1.25 'Inter', 'Anek Gujarati', sans-serif; color: var(--brand); margin: 0 0 6px; }
-  p { margin: 0 0 12px; }
-  ul, ol { margin: 0; padding-left: 26px; }
-  li { margin: 0 0 9px; }
-  .muted { color: var(--muted); }
-  .small { font-size: 15px; color: var(--muted); }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 34px; flex: 1; }
-  .cols3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; }
-  .box { background: rgba(255,255,255,.72); border: 1px solid rgba(255,255,255,.8); box-shadow: 0 14px 40px -18px rgba(27,40,71,.3); border-radius: 22px; padding: 18px 20px; }
-  .big { font: 400 60px/1 'Instrument Serif', serif; color: var(--brand); }
-  .big.red { color: var(--bad); }
-  .foot { position: absolute; left: 0.7in; right: 0.7in; bottom: 0.32in; display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
-  table { width: 100%; border-collapse: collapse; font-size: 17px; }
-  th, td { text-align: left; padding: 9px 10px; border-bottom: 1.5px solid var(--line); vertical-align: top; }
-  th { color: var(--brand); font-size: 15px; text-transform: uppercase; letter-spacing: .06em; }
-  .title { justify-content: center; }
-  .title .card { background: rgba(255, 255, 255, .7); box-shadow: 0 20px 60px -24px rgba(27,40,71,.35); border-radius: 28px; padding: 40px 46px; max-width: 9.6in; }
-  .flow { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 6px; }
-  .flow .box { padding: 14px 14px; font-size: 17px; }
-  .flow .n { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; margin-bottom: 8px; }
-  .say { font-weight: 700; color: var(--brand); }
-  .tight { font-size: 18px; } .tight li { margin-bottom: 6px; } .tight h3 { font-size: 20px; }
-  table.t2 { font-size: 15.5px; } table.t2 td, table.t2 th { padding: 7px 9px; }
-  .quote { border-left: 5px solid var(--gold); padding: 6px 0 6px 18px; font-size: 22px; }
+  .tag { font: 700 12.5px/1 'Figtree', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 16px; }
+  h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
+  h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--serif-em); }
+  h1 { font-size: 64px; line-height: 1.04; }
+  h2 { font-size: 42px; line-height: 1.1; max-width: 1136px; }
+  h3 { font-size: 19px; font-weight: 700; line-height: 1.25; margin-bottom: 6px; }
+  p, li { color: var(--ink-2); }
+  .say { font-weight: 700; color: var(--teal); white-space: nowrap; }
+  .foot { position: absolute; left: 72px; right: 72px; bottom: 26px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+  .foot .mark { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; color: var(--teal); }
+  .foot .mark svg { width: 17px; height: 17px; }
+  .card { background: rgba(255, 255, 255, .82); border: 1px solid rgba(255, 255, 255, .9); border-radius: 22px; box-shadow: 0 18px 44px -26px rgba(18, 38, 63, .35); }
+  .dot { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; flex: none; }
+  .dot svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .dot.blue { background: var(--blue); color: #1C4E86; } .dot.mint { background: var(--mint); color: #1F6B52; } .dot.lav { background: var(--lav); color: #3F3A78; } .dot.rose { background: var(--rose); color: var(--red); }
+  .phone { width: 214px; border-radius: 34px; padding: 7px; background: #0E1B2B; box-shadow: 0 30px 60px -28px rgba(18, 38, 63, .7); flex: none; }
+  .phone img { display: block; width: 100%; border-radius: 28px; }
+
+  /* 1 title */
+  .s-title { padding-top: 54px; }
+  .logo { display: inline-flex; align-items: center; gap: 10px; font: 800 28px/1 'Figtree', sans-serif; color: var(--teal); }
+  .logo svg { width: 34px; height: 34px; }
+  .s-title .left { width: 600px; margin-top: 70px; position: relative; z-index: 2; }
+  .s-title h1 { margin: 6px 0 22px; }
+  .s-title h1 em { display: inline-block; padding-bottom: 12px; background: linear-gradient(100deg, transparent 6%, rgba(88, 150, 135, .8) 40%, rgba(88, 150, 135, .3)) right bottom / 72% 3px no-repeat; }
+  .s-title .lede { font-size: 20px; line-height: 1.55; max-width: 540px; }
+  .links { display: flex; gap: 10px; margin-top: 30px; flex-wrap: wrap; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 15px; font-weight: 600; color: var(--ink); }
+  .pill.dark { background: var(--teal); color: #fff; border-color: var(--teal); }
+  .pill svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .s-title .blob { position: absolute; right: -90px; top: -60px; width: 640px; height: 640px; border-radius: 46% 54% 50% 50%; background: var(--blue); }
+  .s-title .photo { position: absolute; right: 0; bottom: 0; width: 520px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(transparent, #000 16%, #000 85%, transparent); -webkit-mask-composite: source-in;
+    mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(transparent, #000 16%, #000 85%, transparent); mask-composite: intersect; }
+  .s-title .phone { position: absolute; right: 455px; bottom: -150px; width: 200px; transform: rotate(-5deg); z-index: 3; }
+  .s-title .note { position: absolute; left: 72px; bottom: 26px; font-size: 13px; color: var(--muted); }
+
+  /* 2 problem */
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
+  .stat { padding: 26px 28px; }
+  .stat b { display: block; font: 600 58px/1 'Source Serif 4', serif; color: var(--ink); letter-spacing: -.02em; }
+  .stat b.red { color: var(--red); }
+  .stat p { margin-top: 12px; font-size: 16.5px; }
+  .stat small { display: block; margin-top: 8px; font-size: 12.5px; color: var(--muted); }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 34px; }
+  .why > div { display: flex; gap: 16px; align-items: flex-start; }
+  .why p { font-size: 16.5px; }
+  .why h3 { margin-bottom: 4px; }
+
+  /* 3 solution */
+  .sol { display: grid; grid-template-columns: 1fr 700px; gap: 36px; margin-top: 30px; flex: 1; }
+  .steps { display: flex; flex-direction: column; gap: 18px; }
+  .step { display: flex; gap: 16px; }
+  .step .n { width: 34px; height: 34px; border-radius: 50%; background: var(--teal); color: #fff; font-weight: 800; display: grid; place-items: center; flex: none; font-size: 16px; }
+  .step p { font-size: 16px; line-height: 1.45; }
+  .phones { position: relative; display: flex; justify-content: center; align-items: flex-start; gap: 22px; }
+  .phones .phone:nth-child(2) { margin-top: -26px; }
+  .phones .cap { position: absolute; bottom: -2px; font-size: 13px; color: var(--muted); text-align: center; width: 214px; }
+
+  /* 4 users */
+  .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
+  .person { padding: 28px; }
+  .person .dot { margin-bottom: 18px; }
+  .person p { font-size: 16.5px; }
+  .band { margin-top: 26px; padding: 22px 28px; border-radius: 22px; background: var(--teal); color: #fff; display: flex; gap: 40px; align-items: center; }
+  .band p { color: rgba(255, 255, 255, .88); font-size: 16.5px; }
+  .band b { color: #fff; }
+  .band .big { font: 600 40px/1 'Source Serif 4', serif; color: #fff; white-space: nowrap; }
+
+  /* 5 dependencies */
+  table { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 14.5px; line-height: 1.4; }
+  th { text-align: left; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); padding: 0 14px 10px; }
+  td { padding: 11px 14px; vertical-align: top; color: var(--ink-2); border-top: 1px solid var(--line); }
+  td:first-child { font-weight: 700; color: var(--ink); width: 150px; }
+  tr.next td { background: rgba(220, 231, 241, .55); }
+  tr.next td:first-child { border-radius: 12px 0 0 12px; } tr.next td:last-child { border-radius: 0 12px 12px 0; }
+
+  /* 6 launch */
+  .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
+  .road .card { padding: 26px 26px 22px; }
+  .road .when { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 10px; }
+  .road ul { list-style: none; margin-top: 10px; }
+  .road li { position: relative; padding-left: 18px; margin-bottom: 9px; font-size: 15.5px; line-height: 1.45; }
+  .road li::before { content: ''; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-2); }
+  .measure { margin-top: 22px; font-size: 15.5px; color: var(--ink-2); }
+  .measure b { color: var(--ink); }
+
+  /* 7 whatsapp */
+  .wa { display: grid; grid-template-columns: 360px 1fr; gap: 48px; margin-top: 20px; }
+  .chat { border-radius: 26px; overflow: hidden; background: #EFEAE2; box-shadow: 0 30px 60px -30px rgba(18, 38, 63, .6); border: 7px solid #0E1B2B; }
+  .chat .top { background: var(--teal); color: #fff; padding: 12px 16px; display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 15px; }
+  .chat .top .av { width: 32px; height: 32px; border-radius: 50%; background: #fff; display: grid; place-items: center; color: var(--teal); }
+  .chat .top .av svg { width: 19px; height: 19px; }
+  .chat .top small { display: block; font-weight: 500; font-size: 11.5px; opacity: .8; }
+  .chat .body { padding: 12px 12px 12px; display: flex; flex-direction: column; gap: 7px; }
+  .b { max-width: 84%; padding: 8px 11px; border-radius: 12px; font-size: 13.5px; line-height: 1.4; color: #1d2a36; box-shadow: 0 1px 1px rgba(0, 0, 0, .08); }
+  .b.me { align-self: flex-end; background: #DCF3D3; border-top-right-radius: 3px; }
+  .b.nadi { align-self: flex-start; background: #fff; border-top-left-radius: 3px; }
+  .b small { display: block; text-align: right; font-size: 10.5px; color: #7d8a96; margin-top: 2px; }
+  .vn { display: flex; align-items: center; gap: 9px; min-width: 200px; }
+  .vn .play { width: 26px; height: 26px; border-radius: 50%; background: var(--teal); display: grid; place-items: center; flex: none; }
+  .vn .play::after { content: ''; border-left: 9px solid #fff; border-top: 6px solid transparent; border-bottom: 6px solid transparent; margin-left: 2px; }
+  .vn .wave { flex: 1; height: 20px; background: repeating-linear-gradient(90deg, #8FA8A6 0 2px, transparent 2px 5px); -webkit-mask: linear-gradient(90deg, #000, #000) center / 100% 40%, radial-gradient(#000, transparent) ; mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 8h4v4H0zM5 5h4v10H5zM10 2h4v16h-4zM15 6h4v8h-4zM20 3h4v14h-4zM25 7h4v6h-4zM30 4h4v12h-4zM35 1h4v18h-4zM40 6h4v8h-4zM45 3h4v14h-4zM50 7h4v6h-4zM55 4h4v12h-4zM60 2h4v16h-4zM65 6h4v8h-4zM70 4h4v12h-4zM75 7h4v6h-4zM80 3h4v14h-4zM85 6h4v8h-4zM90 8h4v4h-4zM95 7h4v6h-4z'/%3E%3C/svg%3E"); mask-size: 100% 100%; -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 8h4v4H0zM5 5h4v10H5zM10 2h4v16h-4zM15 6h4v8h-4zM20 3h4v14h-4zM25 7h4v6h-4zM30 4h4v12h-4zM35 1h4v18h-4zM40 6h4v8h-4zM45 3h4v14h-4zM50 7h4v6h-4zM55 4h4v12h-4zM60 2h4v16h-4zM65 6h4v8h-4zM70 4h4v12h-4zM75 7h4v6h-4zM80 3h4v14h-4zM85 6h4v8h-4zM90 8h4v4h-4zM95 7h4v6h-4z'/%3E%3C/svg%3E"); -webkit-mask-size: 100% 100%; background: #6F8F8C; }
+  .vn em { font-style: normal; font-size: 11.5px; color: #7d8a96; }
+  .b .heard { display: block; margin-top: 5px; font-size: 12.5px; color: #4b5866; font-style: italic; }
+  .b.alert { background: #FBE9EA; }
+  .wa-points .pt { display: flex; gap: 16px; margin-bottom: 18px; }
+  .wa-points .pt p { font-size: 16px; line-height: 1.45; }
+  .also { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
+  .also h3 { grid-column: 1 / -1; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 4px; }
+  .also p { font-size: 14.5px; line-height: 1.45; }
+  .also p b { color: var(--ink); }
 </style>
 </head>
 <body>
 
-<!-- 1 -->
-<section class="slide title">
-  <div class="card">
-    <div class="tag">India Runs on Voice · Round 2 · Healthcare access</div>
-    <h1>Nadi <span style="font-weight:600">· નાડી · नाड़ी</span></h1>
-    <p style="font-size:25px">Your sugar and BP, in your own voice. Nadi guides older Indians through every home check <b>by voice</b>
-      in Gujarati, Hindi or English, tracks what they eat, learns which meals raise <i>their</i> sugar, ends every check
-      with what to do next, and alerts the family the moment a reading is dangerous.</p>
-    <p class="muted"><i>Nadi</i> (નાડી, नाड़ी) is the pulse: the first thing an Indian vaidya checks.</p>
-    <p class="muted" style="margin-top:18px">Starts with no keys. Listening is the browser's own speech recognition, understanding is our own code on the phone, and Nadi's voice is pre-recorded and shipped with the app.</p>
-    <p class="small">Live: nadi-voice.vercel.app · Code: github.com/rishiparekh710/nadi · Solo entry</p>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="nadi" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 22a7 7 0 0 0 7-7c0-2-1-3.9-3-5.5s-3.5-4-4-6.5c-.5 2.5-2 4.9-4 6.5C6 11.1 5 13 5 15a7 7 0 0 0 7 7z"/></symbol>
+  <symbol id="i-keys" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01M14 8h.01M18 8h.01M8 12h.01M12 12h.01M16 12h.01M7 16h10"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M4.8 2.3A.3.3 0 1 0 5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 6 6 6 6 0 0 0 6-6V4a2 2 0 0 0-2-2h-1a.2.2 0 1 0 .3.3"/><path d="M8 15v1a6 6 0 0 0 6 6 6 6 0 0 0 6-6v-4"/><circle cx="20" cy="10" r="2"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></symbol>
+  <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></symbol>
+</svg>
+
+<!-- 1 · title -->
+<section class="slide s-title">
+  <div class="blob"></div>
+  <img class="photo" src="../public/hero.jpg" alt="">
+  <div class="left">
+    <span class="logo"><svg><use href="#nadi"/></svg> Nadi</span>
+    <div style="margin-top:56px" class="tag">India Runs on Voice · Round 2 · Healthcare</div>
+    <h1>Your sugar and BP,<br><em>in your own voice.</em></h1>
+    <p class="lede">Nadi talks older Indians through every home sugar and BP check in <b>Gujarati, Hindi or English</b>, tells them what to do next, and alerts the family when a reading is dangerous.</p>
+    <div class="links">
+      <span class="pill dark"><svg><use href="#i-link"/></svg> nadi-voice.vercel.app</span>
+      <span class="pill"><svg><use href="#i-code"/></svg> github.com/rishiparekh710/nadi</span>
+    </div>
   </div>
+  <div class="note"><i>Nadi</i> (નાડી, नाड़ी) is the pulse: the first thing a vaidya checks. · Solo entry · Photo: illustration from the design mock-up</div>
 </section>
 
-<!-- 2 -->
+<!-- 2 · problem -->
 <section class="slide">
   <div class="tag">The problem</div>
-  <h2>Crores of Indians are told to check at home. Most can't keep it up.</h2>
-  <div class="cols">
-    <div>
-      <div class="cols" style="grid-template-columns:1fr 1fr; gap:18px; flex:0">
-        <div class="box"><div class="big">10.1 cr</div><p class="small">adults with diabetes, plus 13.6 crore with prediabetes (ICMR-INDIAB, 2023)</p></div>
-        <div class="box"><div class="big">31.5 cr</div><p class="small">adults with high blood pressure (ICMR-INDIAB, 2023)</p></div>
-        <div class="box"><div class="big red">7.8%</div><p class="small">of people with high BP have it under control (NFHS-5 analysis, Lancet Regional Health SE Asia)</p></div>
-        <div class="box"><div class="big red">~1 in 2</div><p class="small">rural elderly with both conditions don't take treatment as advised (Udupi study, 55.6%)</p></div>
-      </div>
-    </div>
-    <div>
-      <h3>Why home checks fail today</h3>
-      <ul>
-        <li><b>The steps are fiddly.</b> Wash, strip, lancet, drop, wait; or sit 5 minutes, cuff, arm at heart level. Get one wrong and the number is wrong.</li>
-        <li><b>The numbers are written on scraps of paper</b>, or not at all. Apps are typed, in English and made for the young.</li>
-        <li><b>A number means nothing on its own.</b> Is 210 after thepla bad? Nobody tells you, in your language, what to do now.</li>
-        <li><b>Children live in another city.</b> They hear about a 300 or a 60 days later, if ever.</li>
-      </ul>
-    </div>
+  <h2>Told to check at home. <em>Most can't keep it up.</em></h2>
+  <div class="stats">
+    <div class="card stat"><b>10.1 cr</b><p>Indian adults have diabetes, and 13.6 crore more have prediabetes.</p><small>ICMR-INDIAB, 2023</small></div>
+    <div class="card stat"><b>31.5 cr</b><p>Indian adults have high blood pressure. Many have both.</p><small>ICMR-INDIAB, 2023</small></div>
+    <div class="card stat"><b class="red">7.8%</b><p>of people with high BP have it under control.</p><small>NFHS-5 analysis, Lancet Regional Health SE Asia</small></div>
   </div>
-  <div class="foot"><span>Nadi · Problem</span><span>2</span></div>
+  <div class="why">
+    <div><span class="dot blue"><svg><use href="#i-drop"/></svg></span><div><h3>The steps are fiddly</h3><p>Strip, lancet, drop; or rest, cuff, arm at heart level. One wrong step, a wrong number.</p></div></div>
+    <div><span class="dot lav"><svg><use href="#i-keys"/></svg></span><div><h3>Apps are typed</h3><p>In English, for the young. A number on its own means nothing: is 210 after thepla bad?</p></div></div>
+    <div><span class="dot rose"><svg><use href="#i-users"/></svg></span><div><h3>Family is far away</h3><p>Children live in another city and hear about a 300, or a 60, days later.</p></div></div>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>2</span></div>
 </section>
 
-<!-- 3 -->
+<!-- 3 · solution -->
 <section class="slide">
-  <div class="tag">The solution: one flow, end to end, by voice</div>
-  <h2>Papa never types. He listens, says "next", and says the number.</h2>
-  <div class="flow">
-    <div class="box"><span class="n">1</span><h3>Guided check</h3>Tap <span class="say">"સુગર તપાસો"</span>. A 3D guide shows and reads each step aloud: wash hands, strip in, lancet, drop, touch the strip.</div>
-    <div class="box"><span class="n">2</span><h3>Moves by voice</h3>His hands are busy with a lancet or a cuff, so he says <span class="say">"આગળ"</span> (next), <span class="say">"ફરી"</span> (again) or <span class="say">"पीछे"</span> (back).</div>
-    <div class="box"><span class="n">3</span><h3>Says the number</h3><span class="say">"એકસો ચાલીસ"</span> or <span class="say">"130 बाय 80"</span>. Nadi judges it against medical targets, says it back and saves it.</div>
-    <div class="box"><span class="n">4</span><h3>Danger gets a plan</h3>Sugar 62 → a red screen reads aloud: "eat 3 teaspoons of sugar now, sit down, check again in 15 minutes", with one tap to 108. The family page flashes and beeps.</div>
-    <div class="box"><span class="n">5</span><h3>Learns his meals</h3>He says meals too (<span class="say">"બે થેપલા અને ચા"</span>). After a few days: "after thepla and tea your sugar averages 216; after rotla and chaas, 144."</div>
-  </div>
-  <p class="quote" style="margin-top:26px">Voice isn't a feature here. It's the only interface that works when your hands hold a lancet, your eyes are weak, and you think in Gujarati.</p>
-  <div class="foot"><span>Nadi · Solution</span><span>3</span></div>
-</section>
-
-<!-- 3b -->
-<section class="slide">
-  <div class="tag">Food, and what to do next</div>
-  <h2>Every check ends with a recommendation from your own data.</h2>
-  <div class="cols">
-    <div>
-      <h3>Food, tracked by voice</h3>
-      <ul>
-        <li>Meals are spoken, not typed: <span class="say">"બે થેપલા અને ચા"</span>, <span class="say">"दो रोटी और दाल"</span>. About 90 Indian dishes understood in three scripts.</li>
-        <li>Each meal shows how heavy it is on sugar (light, medium, heavy) and approximate carbs per usual helping.</li>
-        <li>Each meal is paired with the sugar reading 45 minutes to 4 hours later, so Nadi ranks <b>this person's</b> meals by what they actually did: "thepla + sweet tea → 216; bajra rotla + chaas → 144".</li>
-      </ul>
+  <div class="tag">The solution</div>
+  <h2>Nadi talks them through it. <em>They just speak.</em></h2>
+  <div class="sol">
+    <div class="steps">
+      <div class="step"><span class="n">1</span><div><h3>A guided check, read aloud</h3><p>Each step is shown and spoken. <span class="say">"આગળ"</span> (next) moves on, so hands stay on the lancet or cuff.</p></div></div>
+      <div class="step"><span class="n">2</span><div><h3>Say the number</h3><p><span class="say">"એકસો ચાલીસ"</span> or <span class="say">"130 बाय 80"</span>: judged against published targets, said back, saved.</p></div></div>
+      <div class="step"><span class="n">3</span><div><h3>What to do next</h3><p>A walk, a lighter meal from <i>their own</i> history, how soon to see a doctor, and the nearest clinics.</p></div></div>
+      <div class="step"><span class="n">4</span><div><h3>Danger gets a plan</h3><p>Sugar 62: a spoken red screen, one tap to 108, and the family sees it within seconds.</p></div></div>
     </div>
-    <div>
-      <h3>What to do next (rule-based, honest)</h3>
-      <ul>
-        <li><b>Right after a high reading:</b> "take a 15-minute walk".</li>
-        <li><b>After a meal:</b> "check sugar at 3:00, two hours after lunch". That's what teaches Nadi the meal.</li>
-        <li><b>From their own history:</b> "try tea without sugar: after thepla and tea your sugar averaged 216"; "dinner: bajra rotla, sabzi and chaas, your best so far".</li>
-        <li><b>From the week:</b> "show this week to your doctor", with a one-message WhatsApp summary.</li>
-        <li>Every number comes from the person's own readings. Nadi never changes medicine.</li>
-      </ul>
+    <div class="phones">
+      <div class="phone"><img src="img/check.jpg" alt="Guided sugar check in Gujarati"></div>
+      <div class="phone"><img src="img/today.jpg" alt="Today screen"></div>
+      <div class="phone"><img src="img/alarm.jpg" alt="Low sugar emergency guide"></div>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Food and recommendations</span><span>4</span></div>
+  <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>Real screens from the live app (sample week) · 3</span></div>
 </section>
 
-<!-- 3c -->
-<section class="slide">
-  <div class="tag">Beyond the number</div>
-  <h2>Built for someone who can't type and may not notice a tiny mic icon.</h2>
-  <div class="cols tight">
-    <div>
-      <h3>Voice that guides</h3>
-      <ul>
-        <li><b>Nadi introduces itself</b> and asks every setup question aloud; the answers are spoken.</li>
-        <li><b>"Speak now" is impossible to miss:</b> amber while Nadi talks or the mic starts, then a large green signal, a chime and a vibration once the mic is really recording.</li>
-        <li><b>"Listen to my day"</b> reads out the last readings, how soon to see a doctor and what to do next.</li>
-        <li><b>After a check</b> it asks "what did you eat?" and "did you take your medicine?"</li>
-      </ul>
-    </div>
-    <div>
-      <h3>The next step, not just a number</h3>
-      <ul>
-        <li><b>Care near you:</b> emergency now, see a doctor this week, within a month, or the routine 3–6 month check-up; one tap lists nearby hospitals or doctors with directions. It does not diagnose.</li>
-        <li><b>Daily reminders</b> for fasting sugar, BP, medicine and after-lunch sugar: spoken while the app is open, and added to the phone calendar for when it is closed.</li>
-        <li><b>Medicine list</b> ticked each day. Nadi records; it never suggests a medicine or dose.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="foot"><span>Nadi · Guidance</span><span>5</span></div>
-</section>
-
-<!-- 4 -->
+<!-- 4 · users -->
 <section class="slide">
   <div class="tag">Who it's for</div>
-  <h2>People over 50 managing sugar or BP at home, and the children who worry about them.</h2>
-  <div class="cols tight">
-    <div>
-      <h3>Users</h3>
-      <ul>
-        <li><b>The patient:</b> 50+, Gujarati or Hindi first, with a glucometer or BP machine at home, uncomfortable typing.</li>
-        <li><b>The family:</b> a son or daughter in another city who opens a WhatsApp link once and gets alerts. No app, no login.</li>
-        <li><b>Later, the doctor:</b> a week of readings and meals instead of "sugar was fine, I think".</li>
-      </ul>
-      <h3 style="margin-top:18px">How many</h3>
-      <ul>
-        <li>About 41 crore adults have diabetes or high BP (ICMR-INDIAB; the two groups overlap).</li>
-        <li>We start with Gujarati and Hindi speakers who already own a home meter. We don't have a reliable national count of home meters, and we'll measure it in our first pilots instead of guessing.</li>
-      </ul>
-    </div>
-    <div>
-      <h3>Why now</h3>
-      <ul>
-        <li>Phones already listen and speak in Indian languages for free (gu-IN, hi-IN in Chrome on Android).</li>
-        <li>Home glucometers and BP machines are cheap and common in pharmacies, but the software around them isn't built for this user.</li>
-      </ul>
-      <h3 style="margin-top:18px">Languages</h3>
-      <p>Gujarati, Hindi and English today. A new language is new phrase lists and voice lines, not new engineering. Marathi, Tamil and Bengali are next.</p>
-    </div>
+  <h2>People over 50 with sugar or BP, <em>and the children who worry.</em></h2>
+  <div class="people">
+    <div class="card person"><span class="dot blue"><svg><use href="#i-user"/></svg></span><h3>The patient</h3><p>50+, thinks in Gujarati or Hindi, has a glucometer or BP machine at home, and doesn't like typing.</p></div>
+    <div class="card person"><span class="dot mint"><svg><use href="#i-users"/></svg></span><h3>The family</h3><p>A son or daughter in another city. Opens one link on WhatsApp and sees every reading and alert. No app, no login.</p></div>
+    <div class="card person"><span class="dot lav"><svg><use href="#i-steth"/></svg></span><h3>The doctor, later</h3><p>A week of readings and meals, instead of "sugar was fine, I think".</p></div>
   </div>
-  <div class="foot"><span>Nadi · Users</span><span>6</span></div>
+  <div class="band">
+    <span class="big">Anand → Ahmedabad</span>
+    <p><b>We start with Gujarati and Hindi speakers who already own a meter.</b> Nobody has a reliable count of home meters in India, so our first pilots will measure it instead of guessing.</p>
+  </div>
+  <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>4</span></div>
 </section>
 
-<!-- 5 -->
+<!-- 5 · dependencies -->
 <section class="slide">
-  <div class="tag">What it depends on, and what if that changes</div>
-  <h2>No paid AI in the core flow. Every outside service has a fallback.</h2>
-  <table class="t2">
-    <tr><th>Piece</th><th>Today</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Speech to text</td><td>The browser's own recogniser (Web Speech API: gu-IN, hi-IN, en-IN), free; in Chrome the audio is processed by Google</td><td>Sarvam speech-to-text is already wired in as an optional server key; every voice step also has buttons and a text box</td></tr>
-    <tr><td>Understanding what was said</td><td>Our own rule-based parser on the phone: three scripts, every number 1–100 in Gujarati and Hindi, ~90 dishes, symptoms, next/again/back. No AI model, no internet needed</td><td>Nothing to pay. An LLM could later answer free-form questions, but readings never depend on one</td></tr>
-    <tr><td>Speaking back</td><td>ElevenLabs, recorded once (about 1,170 short clips in Gujarati, Hindi and English) and shipped with the app: no key or cost at run time</td><td>Already recorded, so price changes don't touch users. Recorded on the free plan (credited, non-commercial): a paid plan before commercial launch. Unrecorded lines use the phone's voice</td></tr>
-    <tr><td>Nearby doctors</td><td>Photon, a free OpenStreetMap search; sent only a rounded location, only on tap</td><td>A Google Maps link is always there; a paid places API or a verified doctor list later. Map coverage varies by town</td></tr>
-    <tr><td>3D guide</td><td>three.js (open source, MIT) on the phone</td><td>Falls back to flat drawings on phones without 3D</td></tr>
-    <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel for the live link (built to use a free Neon database; not connected yet, so server copies can reset)</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
-    <tr><td>Family alerts</td><td>A live family page plus a one-tap WhatsApp message</td><td>WhatsApp Business API or SMS for push alerts when a family plan pays for them</td></tr>
+  <div class="tag">What it depends on</div>
+  <h2>No paid AI in the core. <em>Every service has a fallback.</em></h2>
+  <table>
+    <tr><th>Piece</th><th>Today</th><th>If it gets costly or stops</th></tr>
+    <tr><td>Listening</td><td>The browser's speech recognition (gu-IN, hi-IN, en-IN), free. In Chrome, Google processes the audio</td><td>Sarvam speech-to-text is already wired in as an optional key; buttons and typing always work</td></tr>
+    <tr><td>Understanding</td><td>Our own rule-based code on the phone: numbers, about 90 dishes, symptoms, next / again / back</td><td>Nothing to pay and no model to switch off</td></tr>
+    <tr><td>Nadi's voice</td><td>ElevenLabs, recorded once: about 1,170 clips in three languages, shipped as files</td><td>No cost at run time. The free plan is non-commercial, so a paid plan before launch. Anything unrecorded uses the phone's voice</td></tr>
+    <tr><td>Nearby doctors</td><td>Photon (OpenStreetMap), free; a rounded location, only on tap</td><td>A Google Maps link always works; a paid places API or a verified doctor list later</td></tr>
+    <tr><td>Server</td><td>One Node + SQLite container (docker compose); Vercel for the live link</td><td>Any ₹500-a-month server. The diary is kept on the phone too</td></tr>
+    <tr><td>3D guide</td><td>three.js (MIT), on the phone</td><td>Flat drawings on phones without 3D</td></tr>
+    <tr class="next"><td>WhatsApp (next)</td><td>Meta's WhatsApp Business API: replies within 24 hours of the user's message are free; alerts Nadi starts are paid per message</td><td>SMS for alerts, or the free share link the family page uses today</td></tr>
   </table>
-  <div class="foot"><span>Nadi · Dependencies</span><span>7</span></div>
+  <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>5</span></div>
 </section>
 
-<!-- 6 -->
-<section class="slide">
-  <div class="tag">Safety and trust</div>
-  <h2>A diary, not a doctor, and honest about it.</h2>
-  <div class="cols">
-    <div>
-      <ul>
-        <li><b>Published targets, not guesses.</b> Sugar: ADA targets (80–130 fasting, under 180 after meals, under 70 is low). BP: ACC/AHA and Indian guidelines (180/120 and above is a crisis).</li>
-        <li><b>It never changes medicine.</b> High readings say "take your medicine as your doctor said" and "call your doctor today".</li>
-        <li><b>Every emergency screen shows 108 first.</b> Chest pain and stroke signs go straight to "call 108 now".</li>
-        <li><b>Every number it says comes from the person's own readings.</b> The meal insight is an average of real readings, with how many times it was seen.</li>
-      </ul>
-    </div>
-    <div>
-      <ul>
-        <li><b>Careful with data.</b> The diary lives on the phone first; the family link is read-only. Speech goes to the browser's recogniser; a rounded location goes to the map search only when the person asks for doctors.</li>
-        <li><b>Undo everywhere.</b> "ખોટું" (wrong) or one tap removes a wrong entry.</li>
-        <li><b>Tested:</b> 146 parser, logic, voice, care and reminder tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
-        <li><b>Known gaps:</b> accuracy on real elderly speech isn't measured yet (that's our first pilot), and the Gujarati and Hindi lines need a review by a clinician who speaks them.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="foot"><span>Nadi · Safety</span><span>8</span></div>
-</section>
-
-<!-- 7 -->
+<!-- 6 · launch -->
 <section class="slide">
   <div class="tag">Launch plan</div>
-  <h2>Start where the meter is bought. Grow through the family.</h2>
-  <div class="cols3" style="flex:1">
-    <div class="box">
-      <h3>First 100 users (weeks 1–6)</h3>
-      <ul>
-        <li>Anand and Ahmedabad, Gujarat, our home ground.</li>
-        <li>Pharmacies and diagnostic labs: staff set Nadi up when a glucometer or BP machine is sold, in 2 minutes.</li>
-        <li>Two diabetologists' clinics hand a QR card to patients.</li>
-        <li>Senior citizens' groups and temple and society WhatsApp groups.</li>
-        <li>Measure: checks per week, accuracy on real speech, alerts that reached family.</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>The growth loop</h3>
-      <ul>
-        <li>Every user brings a family member: the alert link is sent on WhatsApp, and the son or daughter sees the value on day one.</li>
-        <li>Children in cities install it for parents back home. That's our second channel: "set up Mummy's Nadi".</li>
-        <li>Each new language opens a new state with the same playbook.</li>
-      </ul>
-    </div>
-    <div class="box">
-      <h3>Business</h3>
-      <ul>
-        <li>Free for the patient, forever: checks, voice and the diary.</li>
-        <li>Family plan (around ₹99/month): WhatsApp/SMS push alerts, a weekly summary, a doctor report.</li>
-        <li>Partners: glucometer and BP-machine brands (a QR in the box), pharmacy chains, diagnostic labs, insurers who want controlled sugar.</li>
-      </ul>
-    </div>
+  <h2>Start where the meter is sold. <em>Grow through the family.</em></h2>
+  <div class="road">
+    <div class="card"><div class="when">Weeks 1–6 · first 100 users</div><h3>Anand and Ahmedabad</h3>
+      <ul><li>Pharmacies and labs set Nadi up in 2 minutes when a meter is sold.</li><li>Two diabetologists hand patients a QR card.</li><li>Senior citizens' groups and society WhatsApp groups.</li></ul></div>
+    <div class="card"><div class="when">The growth loop</div><h3>Every alert brings a family member</h3>
+      <ul><li>The family link travels on WhatsApp; the son or daughter sees the value on day one.</li><li>Children in cities "set up Mummy's Nadi" back home.</li><li>Each new language opens a new state, same playbook.</li></ul></div>
+    <div class="card"><div class="when">Money</div><h3>Free for the patient, forever</h3>
+      <ul><li>Family plan, around ₹99 a month: WhatsApp alerts and a weekly report.</li><li>Meter brands: a Nadi QR in the box.</li><li>Pharmacy chains, labs, and insurers who want controlled sugar.</li></ul></div>
   </div>
-  <div class="foot"><span>Nadi · Launch</span><span>9</span></div>
+  <p class="measure"><b>We'll measure:</b> checks per person per week, accuracy on real elderly speech, and alerts that reached the family.</p>
+  <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>6</span></div>
 </section>
 
-<!-- 8 -->
+<!-- 7 · whatsapp -->
 <section class="slide">
-  <div class="tag">Built for Round 2</div>
-  <h2>What works today, and what's next.</h2>
-  <div class="cols">
-    <div>
-      <h3>Working now (try the live link)</h3>
-      <ul>
-        <li>Guided sugar and BP checks, read aloud in Gujarati, Hindi or English, moved by voice.</li>
-        <li>Say the number → judged, spoken back, saved, with the family alerted if dangerous.</li>
-        <li>Say anything: meals, medicine, readings, "how was my week?", "what raises my sugar?"</li>
-        <li>Emergency guides for low and high sugar, BP crisis, chest pain, stroke signs and dizziness.</li>
-        <li>Food and medicine by voice, meals ranked by the sugar that followed, and recommendations after every check.</li>
-        <li>Nearby doctors by urgency, daily reminders, and a recorded voice in all three languages.</li>
-        <li>A live family page, a weekly doctor summary, offline saving, and starting with no keys.</li>
-      </ul>
+  <div class="tag">Where it goes next</div>
+  <h2>Nadi on WhatsApp, <em>where they already are.</em></h2>
+  <div class="wa">
+    <div class="chat" aria-label="Concept: Nadi in a chat">
+      <div class="top"><span class="av"><svg><use href="#nadi"/></svg></span><span>Nadi<small>concept, not built yet</small></span></div>
+      <div class="body">
+        <div class="b me"><div class="vn"><span class="play"></span><span class="wave"></span><em>0:04</em></div><span class="heard">"સુગર 140, બે થેપલા ખાધા"</span><small>8:42</small></div>
+        <div class="b nadi"><div class="vn"><span class="play"></span><span class="wave"></span><em>0:07</em></div><span class="heard">140 after food: a little high. A 15-minute walk will help. Check again at 10:45.</span><small>8:42</small></div>
+        <div class="b me">📷 Photo of the meter<small>10:46</small></div>
+        <div class="b nadi">Read 128 from your meter. Saved.<small>10:46</small></div>
+        <div class="b nadi alert"><b>To Riya:</b> Papa's sugar is 62. He has been told what to do. Call him now.<small>Alert</small></div>
+      </div>
     </div>
-    <div>
-      <h3>Next</h3>
-      <ul>
-        <li>A pilot with 20 families in Anand to measure accuracy on real elderly speech.</li>
-        <li>Push reminders that ring when the app is closed, and a one-page report for the doctor.</li>
-        <li>Reading the meter's screen with the camera, as a second check on the spoken number.</li>
-        <li>Marathi, Tamil and Bengali.</li>
-      </ul>
-      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 5,700 lines of app code and 650 of tests, was written during the hackathon. See the README and git history. The welcome illustration is cropped from my design mock-up.</p>
+    <div class="wa-points">
+      <div class="pt"><span class="dot mint"><svg><use href="#i-mic"/></svg></span><div><h3>Send a voice note, get one back</h3><p>In Gujarati, Hindi or English, in the app they already use every day. Nothing to install.</p></div></div>
+      <div class="pt"><span class="dot blue"><svg><use href="#i-chat"/></svg></span><div><h3>The same brain, a new door</h3><p>The parser, targets and recommendations are already built. Replies are stitched from the clips we recorded, so the voice costs nothing.</p></div></div>
+      <div class="pt"><span class="dot rose"><svg><use href="#i-bell"/></svg></span><div><h3>Alerts and reminders as messages</h3><p>The family gets dangerous readings, and the patient gets daily check reminders that ring even with the app closed.</p></div></div>
+      <div class="pt"><span class="dot lav"><svg><use href="#i-camera"/></svg></span><div><h3>A photo of the meter</h3><p>The number is read from the screen and checked against what was said.</p></div></div>
+      <div class="also">
+        <h3>Also next</h3>
+        <p><b>Pilot:</b> 20 families in Anand, to measure accuracy on real elderly speech.</p>
+        <p><b>Languages:</b> Marathi, Tamil and Bengali; a clinician checks the Gujarati and Hindi lines.</p>
+      </div>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Status</span><span>10</span></div>
+  <div class="foot"><span>Built during the hackathon: about 5,700 lines of app code + 650 of tests. The 3D hand scenes are adapted from my own earlier prototype (see the README).</span><span>7</span></div>
 </section>
 
 </body>
