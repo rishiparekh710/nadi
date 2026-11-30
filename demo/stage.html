@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nadi demo stage</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,600;1,8..60,500&family=Figtree:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --ink: #12263F; --ink-2: #4A5668; --muted: #7A8596; --teal: #1B5560; --teal-2: #2F7F86; --em: #2E5F8A; --paper: #F6F5F2; --blue: #DCE7F1; --rose: #F8E3E5; --red: #C8414B; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1920px; height: 1080px; overflow: hidden; }
+  body { font: 24px/1.45 'Figtree', 'Noto Sans Gujarati', sans-serif; color: var(--ink);
+    background: radial-gradient(900px 700px at 100% 0%, rgba(220, 231, 241, .95), transparent 70%), radial-gradient(900px 700px at 0% 100%, rgba(221, 239, 226, .6), transparent 70%), var(--paper); }
+  .logo { position: absolute; left: 130px; top: 84px; display: flex; align-items: center; gap: 12px; font: 800 34px/1 'Figtree', sans-serif; color: var(--teal); }
+  .logo svg, .mark { width: 40px; height: 40px; }
+  .left { position: absolute; left: 130px; top: 230px; width: 780px; }
+  .tag { font: 700 17px/1 'Figtree', sans-serif; letter-spacing: .22em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 20px; }
+  h1 { font: 600 60px/1.08 'Source Serif 4', Georgia, serif; letter-spacing: -.015em; }
+  h1 em { font-style: italic; font-weight: 500; color: var(--em); }
+  .tag, h1 { transition: opacity .4s; }
+  .fade .tag, .fade h1 { opacity: 0; }
+  #bubbles { margin-top: 44px; display: flex; flex-direction: column; gap: 16px; }
+  .bub { max-width: 720px; padding: 16px 22px; border-radius: 22px; background: #fff; box-shadow: 0 16px 40px -24px rgba(18, 38, 63, .45); animation: in .45s cubic-bezier(.2, .8, .2, 1) both; }
+  .bub b { display: flex; align-items: center; gap: 8px; font-size: 15px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; color: var(--teal-2); }
+  .bub b svg { width: 18px; height: 18px; }
+  .bub span { display: block; font-size: 26px; line-height: 1.35; }
+  .bub small { display: block; margin-top: 4px; font-size: 19px; color: var(--muted); font-style: italic; }
+  .bub.papa { align-self: flex-end; background: var(--teal); color: #fff; border-top-right-radius: 6px; }
+  .bub.papa b { color: rgba(255, 255, 255, .75); }
+  .bub.papa small { color: rgba(255, 255, 255, .75); }
+  .bub.nadi { border-top-left-radius: 6px; }
+  .bub.riya { background: var(--rose); }
+  .bub.riya b { color: var(--red); }
+  .bub.old { opacity: .45; transition: opacity .4s; }
+  @keyframes in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+  .phone { position: absolute; top: 88px; width: 408px; transition: left .9s cubic-bezier(.4, .1, .2, 1), opacity .6s; }
+  .phone .body { width: 408px; height: 862px; border-radius: 52px; padding: 9px; background: #0E1B2B; box-shadow: 0 50px 90px -40px rgba(18, 38, 63, .75); }
+  .phone iframe { display: block; width: 390px; height: 844px; border: 0; border-radius: 44px; background: var(--paper); }
+  .phone figcaption { margin-top: 18px; text-align: center; font-size: 19px; font-weight: 700; color: var(--ink-2); }
+  .phone figcaption i { font-style: normal; font-weight: 500; color: var(--muted); }
+  #p1 { left: 1240px; }
+  #p2 { left: 1460px; opacity: 0; }
+  .two #p1 { left: 990px; }
+  .two #p2 { left: 1440px; opacity: 1; }
+  .two .left { width: 760px; }
+  .note { position: absolute; left: 130px; bottom: 46px; width: 760px; font-size: 15.5px; line-height: 1.45; color: var(--muted); }
+  .cover { position: absolute; inset: 0; z-index: 10; background: radial-gradient(900px 700px at 100% 0%, rgba(220, 231, 241, .95), transparent 70%), var(--paper); transition: opacity .9s; }
+  .cover.off { opacity: 0; pointer-events: none; }
+  .cover .blob { position: absolute; right: -140px; top: -90px; width: 960px; height: 960px; border-radius: 46% 54% 50% 50%; background: var(--blue); }
+  .cover img { position: absolute; right: 0; bottom: 0; width: 780px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%), linear-gradient(transparent, #000 16%, #000 85%, transparent); -webkit-mask-composite: source-in; }
+  .cover .txt { position: absolute; left: 140px; top: 250px; width: 860px; }
+  .cover h1 { font-size: 96px; line-height: 1.03; margin: 18px 0 30px; }
+  .cover p { font-size: 30px; color: var(--ink-2); max-width: 780px; }
+  .cover .links { display: flex; gap: 14px; margin-top: 40px; }
+  .pill { padding: 14px 24px; border-radius: 999px; background: #fff; font-size: 24px; font-weight: 700; border: 1px solid rgba(18, 38, 63, .1); }
+  .pill.dark { background: var(--teal); color: #fff; }
+  .cover .small { position: absolute; left: 140px; bottom: 60px; font-size: 18px; color: var(--muted); }
+  #end { opacity: 0; }
+  #end.on { opacity: 1; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="nadi" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="mic" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/></g></symbol>
+</svg>
+
+<div id="stage">
+  <div class="logo"><svg><use href="#nadi"/></svg> Nadi</div>
+  <div class="left" id="left"><div class="tag" id="tag"></div><h1 id="title"></h1><div id="bubbles"></div></div>
+  <figure class="phone" id="p1"><div class="body"><iframe id="app" src="about:blank"></iframe></div><figcaption>Papa's phone <i>· Anand</i></figcaption></figure>
+  <figure class="phone" id="p2"><div class="body"><iframe id="fam" src="about:blank"></iframe></div><figcaption>Riya's phone <i>· the family link</i></figcaption></figure>
+  <p class="note">The live app (nadi-voice.vercel.app), screen-recorded on a computer. There is no microphone here, so Papa's answers are handed to the app as text, where the phone's speech recognition would put them. On a phone you just speak.</p>
+</div>
+
+<div class="cover" id="cover">
+  <div class="blob"></div><img src="/hero.jpg" alt="">
+  <div class="txt">
+    <div class="logo" style="position:static"><svg><use href="#nadi"/></svg> Nadi</div>
+    <h1 style="margin-top:70px">Your sugar and BP,<br><em>in your own voice.</em></h1>
+    <p>A voice companion for older Indians, in Gujarati, Hindi and English.</p>
+  </div>
+  <div class="small">India Runs on Voice · Round 2 · Healthcare</div>
+</div>
+
+<div class="cover off" id="end">
+  <div class="blob"></div><img src="/hero.jpg" alt="">
+  <div class="txt">
+    <div class="logo" style="position:static"><svg><use href="#nadi"/></svg> Nadi</div>
+    <h1 style="margin-top:70px">No typing.<br><em>No English needed.</em></h1>
+    <p>Starts with no keys. Next: Nadi on WhatsApp.</p>
+    <div class="links"><span class="pill dark">nadi-voice.vercel.app</span><span class="pill">github.com/rishiparekh710/nadi</span></div>
+  </div>
+  <div class="small">Voices by ElevenLabs (elevenlabs.io): Nadi is "Sarah", the narrator is "George". Photo: illustration from the design mock-up.</div>
+</div>
+
+<script>
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const $ = (id) => document.getElementById(id);
+const A = $('app'), F = $('fam');
+const aw = () => A.contentWindow, ad = () => A.contentDocument;
+const q = (sel) => { try { return ad().querySelector(sel); } catch { return null; } };
+const notes = [];
+const warn = (m) => { notes.push(m); console.warn('STAGE ' + m); };
+async function until(fn, max = 15000, what = '') {
+  const t = Date.now();
+  while (Date.now() - t < max) { try { if (fn()) return true; } catch { /* not yet */ } await sleep(100); }
+  warn('timeout: ' + (what || fn.toString().slice(0, 80)));
+  return false;
+}
+const playing = () => { const now = Date.now(); return (window.__alog || []).some((e) => e.where !== 'stage' && e.kind === 'buf' && e.dur > 0.05 && e.wall <= now + 60 && now < Math.min(e.wall + e.dur * 1000, e.stopWall ?? Infinity)); };
+async function quiet(max = 20000) {
+  const t = Date.now(); let calm = 0;
+  while (Date.now() - t < max) { if (playing()) calm = 0; else if ((calm += 100) >= 700) return true; await sleep(100); }
+  return false;
+}
+// wait for Nadi to start talking, then to finish (or stop waiting after `cap` ms)
+async function nadiTalks(cap = 20000) { await until(playing, 6000, 'nadi starts talking'); return quiet(cap); }
+
+const actx = new AudioContext();
+const buffers = {};
+async function narr(id) {
+  const b = buffers[id], s = actx.createBufferSource();
+  s.buffer = b; s.connect(actx.destination); s.start();
+  await sleep(b.duration * 1000 + 300);
+}
+function scene(tag, title) {
+  $('left').classList.add('fade');
+  setTimeout(() => { $('tag').textContent = tag; $('title').innerHTML = title; $('bubbles').innerHTML = ''; $('left').classList.remove('fade'); }, 400);
+}
+function bubble(who, text, sub) {
+  const box = $('bubbles');
+  [...box.children].forEach((c) => c.classList.add('old'));
+  const el = document.createElement('div');
+  el.className = 'bub ' + who;
+  const label = who === 'papa' ? '<svg><use href="#mic"/></svg> Papa says' : who === 'riya' ? "Riya's phone" : '<svg><use href="#nadi"/></svg> Nadi says';
+  el.innerHTML = `<b>${label}</b><span>${text}</span>${sub ? `<small>${sub}</small>` : ''}`;
+  box.appendChild(el);
+  while (box.children.length > 3) box.firstChild.remove();
+}
+async function say(text, sub) {
+  if (!(await until(() => aw().__ready === true, 25000, 'app listening before: ' + text))) return false;
+  await sleep(500);
+  bubble('papa', text, sub);
+  await sleep(350);
+  aw().__say(text);
+  await until(() => aw().__ready === false, 5000, 'words taken: ' + text);
+  return true;
+}
+const click = (sel, what) => { const el = typeof sel === 'string' ? q(sel) : sel; if (el) el.click(); else warn('missing ' + (what || sel)); return !!el; };
+const byText = (sel, re) => [...(ad()?.querySelectorAll(sel) ?? [])].find((e) => re.test(e.textContent));
+
+window.prepare = async () => {
+  for (const id of ['n0', 'n1', 'n2', 'n3', 'n4', 'n5', 'n6', 'n7', 'n8']) buffers[id] = await actx.decodeAudioData(await (await fetch(`/narr/${id}.mp3`)).arrayBuffer());
+  await document.fonts.ready;
+  await actx.resume();
+  return actx.state;
+};
+
+window.run = async () => {
+  const marks = {};
+  const mark = (k) => (marks[k] = Date.now());
+  mark('start');
+  await sleep(300);
+  await narr('n0');
+
+  // ---------- meet Nadi ----------
+  mark('meet');
+  $('cover').classList.add('off');
+  scene('Meet Nadi', 'It talks you through<br><em>every check.</em>');
+  await sleep(500);
+  A.src = '/';
+  await until(() => q('.intro'), 12000, 'intro');
+  bubble('nadi', 'Hi, I am Nadi. I help you check your sugar and BP, just by talking to me.');
+  await nadiTalks(15000);
+  if (!(await until(() => !q('.intro'), 4000, 'intro closes'))) click(byText('.intro button', /skip/i), 'skip intro');
+  await sleep(500);
+
+  // ---------- setup by voice ----------
+  mark('setup');
+  scene('Setup, by voice', 'A short conversation.<br><em>No typing.</em>');
+  await narr('n2');
+  click('.ob .btn.primary', 'Begin');
+  await sleep(300);
+  bubble('nadi', 'Which language do you speak at home?');
+  await say('ગુજરાતી', 'Gujarati');
+  await sleep(400);
+  bubble('nadi', 'નમસ્તે! હું નાડી. તમને શું કહીને બોલાવું?', 'Namaste! I am Nadi. What should I call you?');
+  await say('રમેશ', 'Ramesh');
+  await say('આગળ', 'Next');
+  bubble('nadi', 'શેનું ધ્યાન રાખવું છે?', 'What would you like to keep an eye on?');
+  await say('બંને', 'Both');
+  bubble('nadi', 'રીડિંગ જોખમી હોય તો કોને ખબર પડવી જોઈએ?', 'Who should know if a reading is dangerous?');
+  await say('રિયા', 'Riya, my daughter');
+  await say('આગળ', 'Next');
+  bubble('nadi', 'બધું તૈયાર છે, રમેશ.', 'All set, Ramesh.');
+  await say('નમૂનો બતાવો', 'Show me a sample week');
+  if (!(await until(() => q('.dayhero'), 5000, 'sample by voice'))) click('.ob .btn.ghost', 'sample week');
+
+  // ---------- today ----------
+  await until(() => q('.dayhero'), 10000, 'today');
+  mark('today');
+  scene('His day', 'Read out to him,<br><em>in Gujarati.</em>');
+  await sleep(500);
+  await narr('n3');
+  click('.dayhero .listen', 'listen to my day');
+  bubble('nadi', 'His last readings, how soon to see a doctor, and what to do next.', 'Read aloud in Gujarati');
+  await until(playing, 6000, 'day starts');
+  if (!(await quiet(5500))) click('.dayhero .listen', 'stop day');
+  await sleep(400);
+
+  // ---------- guided check ----------
+  mark('check');
+  scene('A guided sugar check', 'Every step shown,<br><em>and read aloud.</em>');
+  await narr('n4');
+  click('.action.sugar', 'check sugar');
+  await until(() => q('.guide .btn.primary'), 5000, 'check screen');
+  await sleep(700);
+  click('.guide .btn.primary', 'start');
+  bubble('nadi', 'ચાલો સુગર તપાસીએ.', "Let's check your sugar. Keep the meter, a new strip and the lancet close.");
+  await say('આગળ', 'Next');
+  bubble('nadi', '…and five more steps, each read aloud', 'Here we skip ahead');
+  for (let i = 0; i < 10 && !q('.guide .typer, .typer'); i++) {
+    const skip = byText('.guide .chip', /./);
+    if (q('.timer') && skip) skip.click(); else click('.guide .btn.primary', 'next step');
+    await sleep(800);
+  }
+  bubble('nadi', 'મીટર પર જે નંબર દેખાય તે બોલો.', 'Say the number on the meter.');
+  await until(() => aw().__ready === true, 15000, 'number step listening');
+  await narr('n5');
+  await say('બસો દસ', '210');
+  bubble('nadi', 'સુગર 210. વધારે છે.', "Sugar 210: high. Drink water, and don't forget your medicine. Then what to do next, from his own diary.");
+  await nadiTalks(7500);
+
+  // follow-up: food and medicine
+  if (await until(() => q('.follow'), 6000, 'follow-up')) {
+    await until(() => aw().__ready === true, 15000, 'food question listening');
+    await narr('n6');
+    bubble('nadi', 'આ તપાસ પહેલાં તમે શું ખાધું?', 'What did you eat before this check?');
+    await say('બે થેપલા અને ચા', 'Two theplas and tea');
+    await sleep(600);
+    await sleep(900);
+    click(byText('.follow button', /હમણાં નહીં|not now|skip/i), 'skip medicine');
+    await sleep(500);
+  }
+
+  // ---------- danger ----------
+  mark('danger');
+  click('.guide-top .iconbtn', 'close check');
+  await until(() => q('.dayhero'), 6000, 'back home');
+  const code = JSON.parse(aw().localStorage.getItem('nadi.v1')).home.code;
+  F.src = '/f/' + code;
+  document.body.classList.add('two');
+  scene('When it is dangerous', 'Papa, and his daughter<br><em>in another city.</em>');
+  await sleep(1500);
+  await narr('n7');
+  click('.fab', 'mic');
+  bubble('nadi', 'શું કરવું છે?', 'What would you like to do?');
+  await say('સુગર બાસઠ', 'Sugar 62');
+  await until(() => q('.alarm'), 8000, 'alarm');
+  bubble('nadi', 'Low sugar. Eat 3 teaspoons of sugar now. Sit down. Check again in 15 minutes.', 'Read aloud, with one tap to call 108');
+  await until(() => F.contentDocument?.querySelector('.alertcard'), 8000, 'family alert');
+  bubble('riya', 'Sugar 62 shows up within seconds, in red, with one tap to call Papa.');
+  await quiet(7000);
+  await sleep(600);
+
+  // ---------- close ----------
+  mark('end');
+  $('end').classList.remove('off'); $('end').classList.add('on');
+  await sleep(900);
+  await narr('n8');
+  await sleep(900);
+  mark('stop');
+  return { marks, notes };
+};
+
+// the whole soundtrack, rebuilt from the log at 48 kHz, as 16-bit PCM
+window.mix = (t0, t1) => {
+  const SR = 48000, n = Math.ceil(((t1 - t0) / 1000) * SR), out = new Float32Array(n);
+  for (const e of window.__alog || []) {
+    const start = (e.wall - t0) / 1000, from = Math.round(start * SR);
+    if (e.kind === 'buf') {
+      const b = e.buf;
+      if (!b || b.length < 100) continue;
+      const play = Math.min(b.duration - e.offset, e.stopWall !== undefined ? (e.stopWall - e.wall) / 1000 : Infinity);
+      if (play <= 0) continue;
+      const chs = [];
+      for (let c = 0; c < b.numberOfChannels; c++) chs.push(b.getChannelData(c));
+      const r = b.sampleRate / SR, cnt = Math.floor(play * SR), off = e.offset * b.sampleRate;
+      const g = e.where === 'stage' ? 1 : 0.9;
+      for (let i = 0; i < cnt; i++) {
+        const k = from + i;
+        if (k < 0 || k >= n) continue;
+        const x = off + i * r, j = x | 0, f = x - j;
+        let v = 0;
+        for (const d of chs) if (j + 1 < d.length) v += d[j] * (1 - f) + d[j + 1] * f;
+        out[k] += (g * v) / chs.length;
+      }
+    } else {
+      const cnt = Math.round(e.dur * SR);
+      for (let i = 0; i < cnt; i++) {
+        const k = from + i;
+        if (k < 0 || k >= n) continue;
+        const t = i / SR, env = Math.min(1, t / 0.012) * Math.exp((-3 * t) / e.dur);
+        out[k] += 0.16 * env * Math.sin(2 * Math.PI * e.freq * t);
+      }
+    }
+  }
+  let peak = 0;
+  for (let i = 0; i < n; i++) peak = Math.max(peak, Math.abs(out[i]));
+  const s = peak > 0.97 ? 0.97 / peak : 1;
+  const pcm = new Int16Array(n);
+  for (let i = 0; i < n; i++) pcm[i] = Math.max(-1, Math.min(1, out[i] * s)) * 32767;
+  window.__pcm = pcm;
+  return { bytes: pcm.byteLength, events: (window.__alog || []).length, peak };
+};
+window.pcmChunk = (i, size) => {
+  const a = new Uint8Array(window.__pcm.buffer, i, Math.min(size, window.__pcm.byteLength - i));
+  let s = '';
+  for (let k = 0; k < a.length; k += 0x8000) s += String.fromCharCode.apply(null, a.subarray(k, k + 0x8000));
+  return btoa(s);
+};
+</script>
+</body>
+</html>

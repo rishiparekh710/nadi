@@ -72,6 +72,10 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   const step = order[i];
   const gen = useRef(0);
   const rec = useRef<Listening | null>(null);
+  // the listening loop keeps the answer() of the render it started in, so it reads the name through a ref:
+  // otherwise "next" after saying a name sees the old, empty name and never moves on
+  const nameNow = useRef(name);
+  nameNow.current = name;
 
   const shortName = () => name.trim() || (lang === 'gu' ? 'બાપુજી' : lang === 'hi' ? 'पापा' : 'Papa');
   const digits = (s: string) => { const d = s.replace(/\D/g, ''); return d.length === 10 ? `91${d}` : d || undefined; };
@@ -114,12 +118,13 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
       return cmd === 'next';
     }
     if (step === 'name') {
-      if (cmd === 'next' && name.trim()) return true;
-      if (!cmd) setName(nameFrom(text));
+      if (cmd === 'next' && nameNow.current.trim()) return true;
+      if (!cmd) { nameNow.current = nameFrom(text); setName(nameNow.current); }
       return false;
     }
     if (step === 'track') {
-      const both = /\b(both|banne|bane|dono|donon|donu)\b/.test(latin);
+      // "બંને" comes out of toLatin as "bnne", "બેઉ" as "beu"
+      const both = /\b(both|banne|bnne|bane|beu|dono|donon|donu)\b/.test(latin);
       const sugar = /(sugar|shugar|suger|glucose|diabet|dayabit)/.test(latin);
       const bp = /\b(bp|bipi|bi pi)\b|pressure|presar|preshar/.test(latin);
       if (both || (sugar && bp)) { setTracks(['sugar', 'bp']); return true; }
@@ -135,7 +140,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
       return false;
     }
     if (step === 'ready') {
-      if (/(sample|namun|namoon|example|dekh)/.test(latin)) { finish('sample'); return false; }
+      if (/(sample|namun|namuun|namoon|example|dekh)/.test(latin)) { finish('sample'); return false; }  // "નમૂનો" is "namuuno"
       if (cmd === 'next' || /(start|shuru|check|tapas|janch|jaanch)/.test(latin)) { finish('check'); return false; }
     }
     return false;

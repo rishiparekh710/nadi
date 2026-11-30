@@ -13,3 +13,7 @@ eval/report.md
 .vercel-tabiyat
 .voices-build/
 .voice-samples/
+demo/take/
+demo/narr/
+demo/prof/
+*.mp4
