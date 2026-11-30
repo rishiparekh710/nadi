@@ -126,7 +126,7 @@ needs `https` or `localhost`. Every voice step also has buttons and a text box.
 
 Round 2 asks for our own code written during the hackathon. To be transparent about it:
 
-- **Written during the hackathon (27–29 Nov 2026), about 3,800 lines plus tests:**
+- **Written during the hackathon (27–30 Nov 2026), about 5,700 lines plus 650 lines of tests:**
   - everything in `src/`: parser, numbers, scripts, foods and carbs, judging, insight, recommendations, guided checks
     and every screen;
   - `server/` and `api/`;

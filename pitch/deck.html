@@ -6,10 +6,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter:wght@400;500;600;700;800&family=Anek+Gujarati:wght@400;600;700&family=Anek+Devanagari:wght@400;600&family=Noto+Serif+Gujarati&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
   @page { size: 13.333in 7.5in; margin: 0; }
-  :root { --brand: #1B2847; --gold: #E0843A; --ink: #15171D; --muted: #4B505C; --paper: #F3EFE9; --line: rgba(21,23,29,.1); --bad: #C0402E; --good: #3D8C68; }
+  :root { --brand: #12263F; --gold: #1B5560; --ink: #15171D; --muted: #4B505C; --paper: #F4F3F1; --line: rgba(21,23,29,.1); --bad: #C0402E; --good: #3D8C68; }
   * { box-sizing: border-box; }
   body { margin: 0; font: 19px/1.45 'Inter', 'Anek Gujarati', 'Anek Devanagari', sans-serif; color: var(--ink); background: #ddd; }
-  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: radial-gradient(60% 70% at 0% 0%, #F7D3B4 0%, transparent 60%), radial-gradient(55% 60% at 100% 10%, #CCD6F0 0%, transparent 60%), var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
+  .slide { width: 13.333in; height: 7.5in; padding: 0.55in 0.7in; background: radial-gradient(60% 70% at 0% 0%, #CFE0EA 0%, transparent 60%), radial-gradient(55% 60% at 100% 10%, #DCE7F1 0%, transparent 60%), var(--paper); page-break-after: always; position: relative; overflow: hidden; display: flex; flex-direction: column; }
   .slide:last-child { page-break-after: auto; }
   .tag { font: 500 13px/1 'JetBrains Mono', monospace; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
   h1 { font: 400 66px/1.04 'Instrument Serif', 'Noto Serif Gujarati', serif; color: var(--brand); margin: 0 0 18px; }
@@ -51,7 +51,7 @@
       in Gujarati, Hindi or English, tracks what they eat, learns which meals raise <i>their</i> sugar, ends every check
       with what to do next, and alerts the family the moment a reading is dangerous.</p>
     <p class="muted"><i>Nadi</i> (નાડી, नाड़ी) is the pulse: the first thing an Indian vaidya checks.</p>
-    <p class="muted" style="margin-top:18px">Works with no keys and no internet AI: speech recognition, understanding and speech all run in the phone's browser.</p>
+    <p class="muted" style="margin-top:18px">Starts with no keys. Listening is the browser's own speech recognition, understanding is our own code on the phone, and Nadi's voice is pre-recorded and shipped with the app.</p>
     <p class="small">Live: nadi-voice.vercel.app · Code: github.com/rishiparekh710/nadi · Solo entry</p>
   </div>
 </section>
@@ -124,6 +124,32 @@
   <div class="foot"><span>Nadi · Food and recommendations</span><span>4</span></div>
 </section>
 
+<!-- 3c -->
+<section class="slide">
+  <div class="tag">Beyond the number</div>
+  <h2>Built for someone who can't type and may not notice a tiny mic icon.</h2>
+  <div class="cols tight">
+    <div>
+      <h3>Voice that guides</h3>
+      <ul>
+        <li><b>Nadi introduces itself</b> and asks every setup question aloud; the answers are spoken.</li>
+        <li><b>"Speak now" is impossible to miss:</b> amber while Nadi talks or the mic starts, then a large green signal, a chime and a vibration once the mic is really recording.</li>
+        <li><b>"Listen to my day"</b> reads out the last readings, how soon to see a doctor and what to do next.</li>
+        <li><b>After a check</b> it asks "what did you eat?" and "did you take your medicine?"</li>
+      </ul>
+    </div>
+    <div>
+      <h3>The next step, not just a number</h3>
+      <ul>
+        <li><b>Care near you:</b> emergency now, see a doctor this week, within a month, or the routine 3–6 month check-up; one tap lists nearby hospitals or doctors with directions. It does not diagnose.</li>
+        <li><b>Daily reminders</b> for fasting sugar, BP, medicine and after-lunch sugar: spoken while the app is open, and added to the phone calendar for when it is closed.</li>
+        <li><b>Medicine list</b> ticked each day. Nadi records; it never suggests a medicine or dose.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="foot"><span>Nadi · Guidance</span><span>5</span></div>
+</section>
+
 <!-- 4 -->
 <section class="slide">
   <div class="tag">Who it's for</div>
@@ -152,7 +178,7 @@
       <p>Gujarati, Hindi and English today. A new language is new phrase lists and voice lines, not new engineering. Marathi, Tamil and Bengali are next.</p>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Users</span><span>5</span></div>
+  <div class="foot"><span>Nadi · Users</span><span>6</span></div>
 </section>
 
 <!-- 5 -->
@@ -161,14 +187,15 @@
   <h2>No paid AI in the core flow. Every outside service has a fallback.</h2>
   <table class="t2">
     <tr><th>Piece</th><th>Today</th><th>If it gets costly or stops working</th></tr>
-    <tr><td>Speech to text</td><td>The browser's own recogniser (Web Speech API: gu-IN, hi-IN, en-IN), free</td><td>Sarvam speech-to-text is already wired in as an optional server key; every voice step also has buttons and a text box</td></tr>
+    <tr><td>Speech to text</td><td>The browser's own recogniser (Web Speech API: gu-IN, hi-IN, en-IN), free; in Chrome the audio is processed by Google</td><td>Sarvam speech-to-text is already wired in as an optional server key; every voice step also has buttons and a text box</td></tr>
     <tr><td>Understanding what was said</td><td>Our own rule-based parser on the phone: three scripts, every number 1–100 in Gujarati and Hindi, ~90 dishes, symptoms, next/again/back. No AI model, no internet needed</td><td>Nothing to pay. An LLM could later answer free-form questions, but readings never depend on one</td></tr>
-    <tr><td>Speaking back</td><td>The phone's built-in voices</td><td>All text is also on screen; Sarvam or ElevenLabs voices could be added for warmth</td></tr>
+    <tr><td>Speaking back</td><td>ElevenLabs, recorded once (about 1,170 short clips in Gujarati, Hindi and English) and shipped with the app: no key or cost at run time</td><td>Already recorded, so price changes don't touch users. Recorded on the free plan (credited, non-commercial): a paid plan before commercial launch. Unrecorded lines use the phone's voice</td></tr>
+    <tr><td>Nearby doctors</td><td>Photon, a free OpenStreetMap search; sent only a rounded location, only on tap</td><td>A Google Maps link is always there; a paid places API or a verified doctor list later. Map coverage varies by town</td></tr>
     <tr><td>3D guide</td><td>three.js (open source, MIT) on the phone</td><td>Falls back to flat drawings on phones without 3D</td></tr>
     <tr><td>Server and storage</td><td>One small Node server with SQLite (docker compose), or Vercel + Neon free tier for the live link</td><td>Any ₹500/month VPS. The diary is saved on the phone first, so it works offline and survives a server outage</td></tr>
     <tr><td>Family alerts</td><td>A live family page plus a one-tap WhatsApp message</td><td>WhatsApp Business API or SMS for push alerts when a family plan pays for them</td></tr>
   </table>
-  <div class="foot"><span>Nadi · Dependencies</span><span>6</span></div>
+  <div class="foot"><span>Nadi · Dependencies</span><span>7</span></div>
 </section>
 
 <!-- 6 -->
@@ -186,14 +213,14 @@
     </div>
     <div>
       <ul>
-        <li><b>Private by design.</b> The diary lives on the phone first. The family link is read-only, and the phone's write key never leaves the phone.</li>
+        <li><b>Careful with data.</b> The diary lives on the phone first; the family link is read-only. Speech goes to the browser's recogniser; a rounded location goes to the map search only when the person asks for doctors.</li>
         <li><b>Undo everywhere.</b> "ખોટું" (wrong) or one tap removes a wrong entry.</li>
-        <li><b>Tested:</b> 95 parser, logic and recommendation tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
+        <li><b>Tested:</b> 146 parser, logic, voice, care and reminder tests and 6 server tests, plus a parser exam file for real spoken sentences. CI boots docker compose with no keys.</li>
         <li><b>Known gaps:</b> accuracy on real elderly speech isn't measured yet (that's our first pilot), and the Gujarati and Hindi lines need a review by a clinician who speaks them.</li>
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Safety</span><span>7</span></div>
+  <div class="foot"><span>Nadi · Safety</span><span>8</span></div>
 </section>
 
 <!-- 7 -->
@@ -228,7 +255,7 @@
       </ul>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Launch</span><span>8</span></div>
+  <div class="foot"><span>Nadi · Launch</span><span>9</span></div>
 </section>
 
 <!-- 8 -->
@@ -243,7 +270,8 @@
         <li>Say the number → judged, spoken back, saved, with the family alerted if dangerous.</li>
         <li>Say anything: meals, medicine, readings, "how was my week?", "what raises my sugar?"</li>
         <li>Emergency guides for low and high sugar, BP crisis, chest pain, stroke signs and dizziness.</li>
-        <li>Food tracking by voice with approximate carbs, meals ranked by the sugar that followed, and recommendations after every check.</li>
+        <li>Food and medicine by voice, meals ranked by the sugar that followed, and recommendations after every check.</li>
+        <li>Nearby doctors by urgency, daily reminders, and a recorded voice in all three languages.</li>
         <li>A live family page, a weekly doctor summary, offline saving, and starting with no keys.</li>
       </ul>
     </div>
@@ -251,14 +279,14 @@
       <h3>Next</h3>
       <ul>
         <li>A pilot with 20 families in Anand to measure accuracy on real elderly speech.</li>
-        <li>Medicine reminders by voice, and a one-page report for the doctor.</li>
+        <li>Push reminders that ring when the app is closed, and a one-page report for the doctor.</li>
         <li>Reading the meter's screen with the camera, as a second check on the spoken number.</li>
         <li>Marathi, Tamil and Bengali.</li>
       </ul>
-      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 3,800 lines of app code plus tests, was written during the hackathon. See the README and git history.</p>
+      <p class="small" style="margin-top:20px">Honest note: the 3D hand scenes were adapted from my own earlier prototype (8–10 Nov 2026). Everything else, about 5,700 lines of app code and 650 of tests, was written during the hackathon. See the README and git history. The welcome illustration is cropped from my design mock-up.</p>
     </div>
   </div>
-  <div class="foot"><span>Nadi · Status</span><span>9</span></div>
+  <div class="foot"><span>Nadi · Status</span><span>10</span></div>
 </section>
 
 </body>
