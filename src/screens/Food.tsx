@@ -10,6 +10,7 @@ import { SLOT } from '../lib/i18n';
 import { pairs } from '../lib/insight';
 import type { Entry, Home, MealSlot } from '../lib/types';
 import { W } from '../lib/words';
+import { Medicines } from '../components/Medicines';
 
 const SLOT_ICON = { breakfast: Sunrise, lunch: Sun, snack: Coffee, dinner: Moon };
 const ORDER: MealSlot[] = ['breakfast', 'lunch', 'snack', 'dinner'];
@@ -71,6 +72,8 @@ export function Food({ home, onSay, onAction }: { home: Home; onSay: () => void;
 
         {tips.length > 0 && <div className="section-h"><h3>{W.forYou[lang]}</h3></div>}
         <div className="stack">{tips.map((a, k) => <AdviceCard key={a.kind} a={a} lang={lang} i={k + 3} onAction={onAction} />)}</div>
+
+        <Medicines lang={lang} />
 
         <div className="section-h"><h3>{W.ranked[lang]}</h3></div>
         <section className="glass card"><Ranked entries={s.entries} lang={lang} /></section>

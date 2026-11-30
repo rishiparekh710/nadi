@@ -44,6 +44,10 @@ another city.
     notified and shown on Today while the app is open; one tap adds the same daily alarms to the phone's calendar, so
     they ring when it is closed (no push server or key needed).
 
+11. **Food and medicine after every check.** Nadi asks "what did you eat before this check?" and "did you take your
+    medicine?" and takes the answer by voice. A meal told this way is placed an hour or two before the reading (an
+    estimate). The Food tab keeps a list of the person's medicines to tick each day. It never suggests a medicine or dose.
+
 **When to speak** is never a guess: amber while Nadi is talking or the mic is starting, then a large green "Speak
 now" with a chime, shown only once the microphone is really recording.
 
@@ -138,7 +142,7 @@ Round 2 asks for our own code written during the hackathon. To be transparent ab
 ## Checks
 
 ```bash
-npm test            # 134 parser, logic, recommendation, voice, care and reminder tests (vitest) + 6 server tests (node:test)
+npm test            # 146 parser, logic, recommendation, voice, care, reminder and follow-up tests (vitest) + 6 server tests (node:test)
 npm run typecheck
 npm run eval        # the parser's exam on eval/sentences.tsv: add real spoken sentences there
 npm run voices -- --dry-run   # how many voice clips and ElevenLabs characters; without --dry-run it records them

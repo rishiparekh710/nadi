@@ -95,7 +95,7 @@ export function Gauge({ value, level, lang, big = false }: { value?: number; lev
         <defs>
           <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
             {warm ? <><stop offset="0" stopColor="#F2B24A" /><stop offset="1" stopColor={level === 'watch' ? '#D3962A' : '#E0485A'} /></>
-              : <><stop offset="0" stopColor="#5FD3C7" /><stop offset="1" stopColor="#0B6B66" /></>}
+              : <><stop offset="0" stopColor="#7CC8A0" /><stop offset="1" stopColor="#145C46" /></>}
           </linearGradient>
         </defs>
         <circle className="trk" cx="120" cy="120" r={R} strokeDasharray={`${ARC} ${C}`} />
@@ -120,9 +120,9 @@ export function Sparkline({ values }: { values: number[] }) {
   const d = values.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join(' ');
   return (
     <svg className="spark" viewBox={`0 0 ${W_} ${H}`} aria-hidden>
-      <defs><linearGradient id="spk" x1="0" x2="1"><stop offset="0" stopColor="#9BE3D9" /><stop offset="1" stopColor="#0B6B66" /></linearGradient></defs>
+      <defs><linearGradient id="spk" x1="0" x2="1"><stop offset="0" stopColor="#B5DDC3" /><stop offset="1" stopColor="#145C46" /></linearGradient></defs>
       <path d={d} fill="none" stroke="url(#spk)" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-      <circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="3.6" fill="#0B6B66" />
+      <circle cx={x(values.length - 1)} cy={y(values[values.length - 1])} r="3.6" fill="#145C46" />
     </svg>
   );
 }

@@ -3,7 +3,7 @@
 // "start" begins the first check. The same screens, without the welcome, are the settings.
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, Check, Droplet, HeartPulse, Mic, Square, Users, Utensils, Volume2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Check, ChevronRight, Droplet, HeartPulse, Mic, Square, Users, Utensils, Volume2 } from 'lucide-react';
 import { Aura } from '../components/ui';
 import { diary, familyCode, randomId } from '../app/store';
 import { canListen, listen, speak, stopSpeaking, type Listening } from '../app/speech';
@@ -18,6 +18,11 @@ import { GREET_SAY, W } from '../lib/words';
 import { MicStatus, type MicState } from '../components/MicStatus';
 
 type Step = 'welcome' | 'lang' | 'name' | 'track' | 'family' | 'ready';
+const FEATURES = [
+  { Icon: Droplet, tone: 'sugar', title: W.featCheck, sub: W.featCheckSub },
+  { Icon: Utensils, tone: 'meal', title: W.featFood, sub: W.featFoodSub },
+  { Icon: Users, tone: 'bp', title: W.featFamily, sub: W.featFamilySub },
+];
 const LANGS: { l: Lang; sub: string; mono: string }[] = [
   { l: 'gu', sub: 'Gujarati', mono: 'ગુ' }, { l: 'hi', sub: 'Hindi', mono: 'हि' }, { l: 'en', sub: 'English', mono: 'En' },
 ];
@@ -168,7 +173,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   return (
     <>
       <Aura />
-      <main className="ob">
+      <main className={`ob ${step === 'welcome' ? 'ob-welcome' : ''}`}>
         {step !== 'welcome' && (
           <div className="row">
             <button className="iconbtn" onClick={back} aria-label={W.back[lang]}><ArrowLeft size={20} /></button>
@@ -178,30 +183,33 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
 
         <div className="body" key={step}>
           {step === 'welcome' && (
-            <div className="enter">
-              <div className="hero-stage">
-                <span className="ring" /><span className="ring r2" />
-                <div className="hero-mark"><HeartPulse size={44} strokeWidth={1.6} /></div>
-                <svg className="ecg" viewBox="0 0 400 80" preserveAspectRatio="none" aria-hidden>
-                  <path d="M0 44h96l10-18 14 38 16-52 14 44 10-12h90l10-18 14 38 16-52 14 44 10-12h86" />
+            <div className="welcome enter">
+              <div className="crest">
+                <svg className="waves" viewBox="0 0 420 90" preserveAspectRatio="none" aria-hidden>
+                  <path d="M0 52C30 20 70 20 105 48S170 74 205 45" /><path className="soft" d="M0 40C34 70 76 68 108 46S168 20 205 45" />
+                  <path d="M215 45C250 16 285 20 315 48S385 74 420 38" /><path className="soft" d="M215 45C252 72 288 70 318 46S384 22 420 52" />
                 </svg>
+                <div className="hero-mark"><HeartPulse size={42} strokeWidth={1.7} /></div>
               </div>
-              <div className="eyebrow">Nadi · નાડી · नाड़ी</div>
-              <h1 className="grad">{W.obWelcome.en}</h1>
+              <div className="eyebrow brandline">Nadi • <span lang="hi">नाड़ी</span> • <span lang="gu">નાડી</span></div>
+              <h1>Your sugar and BP,<br /><em>in your own voice.</em></h1>
               <p className="lede">{W.obWelcomeBody.en}</p>
               <div className="hearrow" role="group" aria-label="Listen">
-                {([['en', 'Listen'], ['gu', 'સાંભળો'], ['hi', 'सुनिए']] as const).map(([l, label]) => (
-                  <button key={l} className={`hear ${telling === l ? 'on' : ''}`} lang={l} onClick={() => tell(l)} aria-pressed={telling === l}>
+                {([['en', 'Listen'], ['gu', 'સાંભળો'], ['hi', 'सुनिए']] as const).map(([l, label], k) => (
+                  <button key={l} className={`hear ${telling === l || (!telling && k === 0) ? 'on' : ''}`} lang={l} onClick={() => tell(l)} aria-pressed={telling === l}>
                     {telling === l ? <Square size={15} /> : <Volume2 size={17} />} {label}
                   </button>
                 ))}
               </div>
               <div className="features">
-                <div className="glass feature"><span className="ic"><Droplet size={19} /></span><span><b>{W.featCheck.en}</b><small>{W.featCheckSub.en}</small></span></div>
-                <div className="glass feature"><span className="ic" style={{ background: '#FFF2E2', color: '#C27A1E' }}><Utensils size={19} /></span><span><b>{W.featFood.en}</b><small>{W.featFoodSub.en}</small></span></div>
-                <div className="glass feature"><span className="ic bp"><Users size={19} /></span><span><b>{W.featFamily.en}</b><small>{W.featFamilySub.en}</small></span></div>
+                {FEATURES.map(({ Icon, tone, title, sub }) => (
+                  <button key={tone} className="glass feature" onClick={() => speak([...fixed(title.en), ...fixed(sub.en)], 'en')}>
+                    <span className={`ic ${tone}`}><Icon size={24} strokeWidth={1.8} /></span>
+                    <span className="grow"><b>{title.en}</b><small>{sub.en}</small></span>
+                    <ChevronRight size={19} className="chevy" />
+                  </button>
+                ))}
               </div>
-              <p className="fine" lang="gu">{W.obWelcome.gu}<br /><span lang="hi">{W.obWelcome.hi}</span></p>
             </div>
           )}
 
@@ -283,6 +291,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
               {step === 'family' && !existing && <button className="btn quiet" onClick={next}>{W.skip[lang]}</button>}
             </>
           )}
+          {step === 'welcome' && <div className="rule" aria-hidden><HeartPulse size={22} strokeWidth={1.8} /></div>}
           <p className="foot-note">{UI.disclaimer[lang]} · {W.voiceCredit[lang]}</p>
         </div>
       </main>

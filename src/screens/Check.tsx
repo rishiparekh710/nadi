@@ -17,6 +17,7 @@ import { SAY } from '../lib/i18n';
 import type { Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { FollowUp } from '../components/FollowUp';
 import { MicStatus } from '../components/MicStatus';
 import { CareCard } from '../components/Care';
 import { careFor } from '../lib/care';
@@ -35,6 +36,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
   const [heard, setHeard] = useState('');
   const [again, setAgain] = useState(0);
   const [turn, setTurn] = useState<Turn | null>(null);
+  const [spoken, setSpoken] = useState(false);
   const [left, setLeft] = useState<number | null>(null);
   const [typed, setTyped] = useState('');
   const gen = useRef(0);
@@ -52,6 +54,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
       const first = advise(diary.get().entries, lang).find((a) => a.kind !== 'check_fasting' && a.kind !== 'check_after');
       if (first) await speak([...fixed(SAY.next_is[lang]), ...first.speech], lang);
     }
+    setSpoken(true);
     return true;
   }
 
@@ -141,9 +144,10 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
             <p className={`verdict ${result.level}`} style={{ textAlign: 'left' }}>{turn.reply.text}</p>
             <div className="row" style={{ marginTop: 12 }}>
               <button className="iconbtn" onClick={() => speak(turn.reply.speech, lang)} aria-label="Speak"><Volume2 size={19} /></button>
-              <button className="btn ghost grow" style={{ minHeight: 48 }} onClick={() => { setTurn(null); setSi(0); setStarted(false); }}><RotateCcw size={17} /> {GUIDE_UI.again[lang]}</button>
+              <button className="btn ghost grow" style={{ minHeight: 48 }} onClick={() => { setTurn(null); setSpoken(false); setSi(0); setStarted(false); }}><RotateCcw size={17} /> {GUIDE_UI.again[lang]}</button>
             </div>
           </section>
+          {!bad && <FollowUp reading={result} lang={lang} auto={spoken} />}
           <CareCard level={careFor(diary.get().entries)} lang={lang} />
           {next.length > 0 && <div className="section-h enter enter-3"><h3>{W.next[lang]}</h3></div>}
           <div className="stack">{next.map((a, k) => <AdviceCard key={a.kind} a={a} lang={lang} i={k + 3} onAction={onAction} />)}</div>
