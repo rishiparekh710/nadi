@@ -156,7 +156,8 @@ CI runs all of these and boots `docker compose up` with no keys ([.github/workfl
 - **Gujarati and Hindi wording:** we wrote it; a native speaker (ideally a clinician) should check it before launch.
 - **Accuracy on real elderly speech** isn't measured yet. The exam is ready ([eval/sentences.tsv](eval/sentences.tsv)).
 - **Carb values are approximate** per usual helping: shown for awareness, not as a prescription.
-- **Next:** medicine reminders, reading the meter's screen with the camera, more languages.
+- **Next:** Nadi on WhatsApp (send a voice note, get one back; alerts and reminders as messages; a photo of the meter
+  read automatically), a 20-family pilot in Anand, and Marathi, Tamil and Bengali. See the last slide of the deck.
 
 Nadi is a diary, not a doctor. In an emergency, call 108.
 

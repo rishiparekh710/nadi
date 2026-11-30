@@ -15,7 +15,7 @@
   .slide { width: 1280px; height: 720px; padding: 60px 72px 0; position: relative; overflow: hidden; page-break-after: always; display: flex; flex-direction: column;
     background: radial-gradient(520px 420px at 100% 0%, rgba(220, 231, 241, .9), transparent 70%), radial-gradient(600px 500px at 0% 100%, rgba(221, 239, 226, .55), transparent 70%), var(--paper); }
   .slide:last-child { page-break-after: auto; }
-  .tag { font: 700 12.5px/1 'Figtree', sans-serif; letter-spacing: .2em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 16px; }
+  .tag { font: 700 12.5px/1 'Figtree', sans-serif; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 16px; }
   h1, h2 { font-family: 'Source Serif 4', Georgia, serif; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
   h1 em, h2 em { font-style: italic; font-weight: 500; color: var(--serif-em); }
   h1 { font-size: 64px; line-height: 1.04; }
@@ -76,9 +76,15 @@
 
   /* 4 users */
   .people { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
-  .person { padding: 28px; }
-  .person .dot { margin-bottom: 18px; }
+  .person { padding: 22px 26px; }
+  .person .dot { margin-bottom: 12px; }
   .person p { font-size: 16.5px; }
+  .market { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 22px; }
+  .mk { padding: 18px 22px; border-radius: 20px; background: var(--teal); }
+  .mk b { display: block; font: 600 34px/1.05 'Source Serif 4', serif; color: #fff; }
+  .mk p { margin-top: 8px; font-size: 14.5px; line-height: 1.42; color: rgba(255, 255, 255, .88); }
+  .beach { margin-top: 16px; font-size: 15.5px; }
+  .beach b { color: var(--ink); }
   .band { margin-top: 26px; padding: 22px 28px; border-radius: 22px; background: var(--teal); color: #fff; display: flex; gap: 40px; align-items: center; }
   .band p { color: rgba(255, 255, 255, .88); font-size: 16.5px; }
   .band b { color: #fff; }
@@ -86,7 +92,7 @@
 
   /* 5 dependencies */
   table { width: 100%; border-collapse: collapse; margin-top: 26px; font-size: 14.5px; line-height: 1.4; }
-  th { text-align: left; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); padding: 0 14px 10px; }
+  th { text-align: left; font-size: 12px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-2); padding: 0 14px 10px; }
   td { padding: 11px 14px; vertical-align: top; color: var(--ink-2); border-top: 1px solid var(--line); }
   td:first-child { font-weight: 700; color: var(--ink); width: 150px; }
   tr.next td { background: rgba(220, 231, 241, .55); }
@@ -95,10 +101,10 @@
   /* 6 launch */
   .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 36px; }
   .road .card { padding: 26px 26px 22px; }
-  .road .when { font-size: 12.5px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 10px; }
-  .road ul { list-style: none; margin-top: 10px; }
-  .road li { position: relative; padding-left: 18px; margin-bottom: 9px; font-size: 15.5px; line-height: 1.45; }
-  .road li::before { content: ''; position: absolute; left: 0; top: 9px; width: 7px; height: 7px; border-radius: 50%; background: var(--teal-2); }
+  .road .when { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 10px; }
+  .road ul { margin: 10px 0 0 18px; }
+  .road li { margin-bottom: 9px; font-size: 15.5px; line-height: 1.45; padding-left: 2px; }
+  .road li::marker { color: var(--teal-2); }
   .measure { margin-top: 22px; font-size: 15.5px; color: var(--ink-2); }
   .measure b { color: var(--ink); }
 
@@ -124,7 +130,7 @@
   .wa-points .pt { display: flex; gap: 16px; margin-bottom: 18px; }
   .wa-points .pt p { font-size: 16px; line-height: 1.45; }
   .also { margin-top: 6px; padding-top: 16px; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 6px 28px; }
-  .also h3 { grid-column: 1 / -1; font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 4px; }
+  .also h3 { grid-column: 1 / -1; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: var(--teal-2); margin-bottom: 4px; }
   .also p { font-size: 14.5px; line-height: 1.45; }
   .also p b { color: var(--ink); }
 </style>
@@ -202,17 +208,19 @@
 
 <!-- 4 · users -->
 <section class="slide">
-  <div class="tag">Who it's for</div>
+  <div class="tag">Who it's for, and how many</div>
   <h2>People over 50 with sugar or BP, <em>and the children who worry.</em></h2>
-  <div class="people">
+  <div class="people" style="margin-top:26px">
     <div class="card person"><span class="dot blue"><svg><use href="#i-user"/></svg></span><h3>The patient</h3><p>50+, thinks in Gujarati or Hindi, has a glucometer or BP machine at home, and doesn't like typing.</p></div>
     <div class="card person"><span class="dot mint"><svg><use href="#i-users"/></svg></span><h3>The family</h3><p>A son or daughter in another city. Opens one link on WhatsApp and sees every reading and alert. No app, no login.</p></div>
     <div class="card person"><span class="dot lav"><svg><use href="#i-steth"/></svg></span><h3>The doctor, later</h3><p>A week of readings and meals, instead of "sugar was fine, I think".</p></div>
   </div>
-  <div class="band">
-    <span class="big">Anand → Ahmedabad</span>
-    <p><b>We start with Gujarati and Hindi speakers who already own a meter.</b> Nobody has a reliable count of home meters in India, so our first pilots will measure it instead of guessing.</p>
+  <div class="market">
+    <div class="mk"><b>10.1 cr · 31.5 cr</b><p>Indian adults with diabetes · with high BP (ICMR-INDIAB, 2023). Many have both.</p></div>
+    <div class="mk"><b>About 48%</b><p>of Indians have Hindi or Gujarati as their mother tongue, the languages Nadi speaks today (Census 2011: 52.8 cr and 5.5 cr).</p></div>
+    <div class="mk"><b>~5 cr · ~15 cr</b><p>with diabetes · with high BP could use Nadi in their own language today. A rough estimate: the two shares multiplied.</p></div>
   </div>
+  <p class="beach"><b>Where we start:</b> Gujarati and Hindi speakers over 50 who already own a glucometer or BP machine, in Anand and Ahmedabad. Nobody counts home meters reliably, so our first pilots will measure that share instead of guessing. Each new language adds its speakers to the market.</p>
   <div class="foot"><span class="mark"><svg><use href="#nadi"/></svg> Nadi</span><span>4</span></div>
 </section>
 
