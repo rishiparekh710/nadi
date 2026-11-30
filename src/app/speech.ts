@@ -15,6 +15,8 @@ interface Recognition {
   onresult: ((e: RecognitionEvent) => void) | null;
   onerror: ((e: { error: string }) => void) | null;
   onend: (() => void) | null;
+  onaudiostart: (() => void) | null;
+  onstart: (() => void) | null;
   start(): void; stop(): void; abort(): void;
 }
 type RecognitionCtor = new () => Recognition;
@@ -33,7 +35,8 @@ export interface Listening {
   stop(): void;
 }
 
-export function listen(lang: Lang, onPartial: (text: string) => void): Listening {
+/** @param onReady the microphone is really recording now: a chime sounds, and the screen can say "Speak now" */
+export function listen(lang: Lang, onPartial: (text: string) => void, onReady?: () => void): Listening {
   if (!Ctor) return { done: Promise.reject<string[]>('failed' as ListenError), stop() {} };
   const r = new Ctor();
   r.lang = SPEECH_LANG[lang];
@@ -42,6 +45,10 @@ export function listen(lang: Lang, onPartial: (text: string) => void): Listening
   r.maxAlternatives = 4;
   let finals: string[] = [];
   let latest = '';
+  let ready = false;
+  const nowReady = () => { if (ready) return; ready = true; chime(); navigator.vibrate?.(60); onReady?.(); };
+  r.onaudiostart = nowReady;
+  r.onstart = () => setTimeout(nowReady, 600);  // some browsers never report the audio starting
   const done = new Promise<string[]>((ok, bad) => {
     r.onresult = (e) => {
       let text = '';
@@ -58,7 +65,7 @@ export function listen(lang: Lang, onPartial: (text: string) => void): Listening
       else if (e.error === 'no-speech' || e.error === 'aborted') ok([]);
       else bad('failed' as ListenError);
     };
-    r.onend = () => ok(finals.length ? finals : latest ? [latest] : []);
+    r.onend = () => { ready = true; ok(finals.length ? finals : latest ? [latest] : []); };
   });
   try { r.start(); } catch { /* already started */ }
   return { done, stop: () => { try { r.stop(); } catch { /* ended */ } } };
@@ -82,6 +89,25 @@ export async function recordForServer(lang: Lang, seconds = 6, onLevel?: (on: bo
   if (!r.ok) throw new Error('stt');
   const { text } = await r.json();
   return text ? [text] : [];
+}
+
+let tones: AudioContext | null = null;
+/** Two short rising notes: "your turn". */
+export function chime() {
+  try {
+    const AC = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const c = (tones ??= new AC());
+    c.resume();
+    [880, 1320].forEach((f, i) => {
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime + i * 0.09;
+      o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.11);
+      o.connect(g).connect(c.destination);
+      o.start(t); o.stop(t + 0.12);
+    });
+  } catch { /* no sound on this phone */ }
 }
 
 // ---------- speaking ----------
@@ -178,7 +204,7 @@ async function playClips(clips: Clip[]): Promise<boolean> {
       src.buffer = b;
       src.connect(ctx!.destination);
       src.start(t);
-      t += b.duration + clips[i].gap;
+      t += b.duration + (i < bufs.length - 1 ? clips[i].gap : 0);
       return src;
     });
     await new Promise((ok) => setTimeout(ok, (t - ctx!.currentTime) * 1000));

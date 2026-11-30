@@ -3,7 +3,7 @@
 // meter; then the result, what it means, and what to do next.
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUp, Armchair, BicepsFlexed, CirclePlay, HeartPulse, Mic, RotateCcw, Volume2, X } from 'lucide-react';
+import { ArrowLeft, ArrowRight, ArrowUp, Armchair, BicepsFlexed, CirclePlay, HeartPulse, RotateCcw, Volume2, X } from 'lucide-react';
 import { AdviceCard, Aura, Gauge, LevelPill, Scene } from '../components/ui';
 import { diary } from '../app/store';
 import { canListen, listen, speak, stopSpeaking, type Listening } from '../app/speech';
@@ -17,6 +17,7 @@ import { SAY } from '../lib/i18n';
 import type { Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { MicStatus } from '../components/MicStatus';
 import { CareCard } from '../components/Care';
 import { careFor } from '../lib/care';
 
@@ -30,6 +31,7 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
   const [voice, setVoice] = useState(canListen());
   const [talking, setTalking] = useState(false);
   const [hearing, setHearing] = useState(false);
+  const [ready, setReady] = useState(false);
   const [heard, setHeard] = useState('');
   const [again, setAgain] = useState(0);
   const [turn, setTurn] = useState<Turn | null>(null);
@@ -56,7 +58,8 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
   async function hearNumber(alive: () => boolean) {
     for (let tries = 0; tries < 3 && alive(); tries++) {
       setHearing(true);
-      const l = listen(lang, setHeard);
+      setReady(false);
+      const l = listen(lang, setHeard, () => alive() && setReady(true));
       rec.current = l;
       let said: string[] = [];
       try { said = await l.done; } catch { setHearing(false); setVoice(false); return; }
@@ -79,7 +82,8 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
       if (step.listen) { await hearNumber(alive); return; }
       for (let quiet = 0; quiet < 8 && alive(); quiet++) {
         setHearing(true);
-        const l = listen(lang, setHeard);
+        setReady(false);
+        const l = listen(lang, setHeard, () => alive() && setReady(true));
         rec.current = l;
         let said: string[] = [];
         try { said = await l.done; } catch { setHearing(false); setVoice(false); return; }
@@ -175,12 +179,14 @@ export function Check({ kind, home, onDone, onAction }: { kind: CheckKind; home:
             </div>
           )}
 
-          {started && (heard || hearing) && <div className="heardnow" aria-live="polite">{heard || (last ? GUIDE_UI.speakNow[lang] : '…')}</div>}
-          {started && !last && voice && <p className="voicehint"><Mic size={14} /> {GUIDE_UI.sayNext[lang]}</p>}
+          {started && (voice || last) && canListen() && (
+            <MicStatus lang={lang} heard={heard} hint={last ? undefined : GUIDE_UI.sayNext[lang]}
+              state={talking ? 'speaking' : hearing ? (ready ? 'listening' : 'starting') : 'idle'}
+              onTap={last ? tapToSpeak : () => setAgain((x) => x + 1)} />
+          )}
 
           {last && started ? (
             <>
-              <button className="btn accent" style={{ marginTop: 12 }} onClick={tapToSpeak}><Mic size={19} /> {hearing ? GUIDE_UI.speakNow[lang] : GUIDE_UI.tapToSpeak[lang]}</button>
               <form className="typer" style={{ marginTop: 10 }} onSubmit={async (e) => { e.preventDefault(); if (typed.trim()) { const ok = await reading([typed.trim()]); if (ok) setTyped(''); } }}>
                 <input value={typed} onChange={(e) => setTyped(e.target.value)} inputMode="numeric" placeholder={kind === 'sugar' ? '140' : '130 / 80'} aria-label={GUIDE_UI.orType[lang]} />
                 <button aria-label={UI.send[lang]}><ArrowUp size={20} /></button>

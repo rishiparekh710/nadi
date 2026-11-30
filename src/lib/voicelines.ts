@@ -4,6 +4,7 @@
 
 import { T as ADVICE } from './advice';
 import { CARE } from './care';
+import { REMINDERS } from './reminders';
 import { GUIDE_UI, STEPS } from './checks';
 import { FOODS } from './foods';
 import { GUIDES, SAY, SLOT, UI } from './i18n';
@@ -24,6 +25,7 @@ export function voiceLines(lang: Lang): string[] {
   for (const steps of Object.values(STEPS)) for (const s of steps) { add(fixed(s.title[lang])); add(fixed(s.body[lang])); }
   for (const [title, body] of Object.values(ADVICE)) { tpl(title[lang]); tpl(body[lang]); }
   for (const s of Object.values(SLOT)) add(fixed(s[lang]));
+  for (const r of Object.values(REMINDERS)) add(fixed(r.say[lang]));
   for (const c of Object.values(CARE)) { add(fixed(c.title[lang])); add(fixed(c.body[lang])); }
   for (const w of [W.obLang, W.obTrack, W.obFamily, W.obReadyBody, W.sayMeal, W.morning, W.afternoon, W.evening]) add(fixed(w[lang]));
   tpl(W.obReady[lang]);

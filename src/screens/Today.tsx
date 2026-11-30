@@ -11,6 +11,7 @@ import { UI, WHEN } from '../lib/i18n';
 import { readingLine } from '../lib/reply';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { DueReminders, ReminderCard } from '../components/Reminders';
 import { CareCard } from '../components/Care';
 import { careFor } from '../lib/care';
 
@@ -52,6 +53,8 @@ export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
 
         {s.sample && <div className="notice enter"><span>{UI.sampleOn[lang]}</span><button onClick={() => diary.clearSample()}>{UI.clearSample[lang]}</button></div>}
 
+        <DueReminders lang={lang} onCheck={onCheck} onSpeak={onSpeak} />
+
         <section className="glass vitals enter enter-2" aria-label={W.lastReading[lang]}>
           <Gauge lang={lang} value={sugar?.data.kind === 'sugar' ? sugar.data.value : undefined} level={sugar?.level} />
           <div className="side">
@@ -85,6 +88,8 @@ export function Today({ home, onCheck, onSettings, onAction, onSpeak }: {
         </section>
 
         {(sugar || bp) && <CareCard level={careFor(s.entries)} lang={lang} />}
+
+        <ReminderCard lang={lang} />
 
         <button className="glass ask enter enter-4" onClick={onSpeak}>
           <span className="mic"><Mic size={20} strokeWidth={1.8} /></span>

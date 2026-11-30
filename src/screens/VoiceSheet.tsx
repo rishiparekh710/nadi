@@ -12,6 +12,7 @@ import { UI } from '../lib/i18n';
 import type { Pending, Turn } from '../lib/understand';
 import type { Home } from '../lib/types';
 import { W } from '../lib/words';
+import { MicStatus, type MicState } from '../components/MicStatus';
 import { SAY } from '../lib/i18n';
 import { fixed } from '../lib/speech';
 
@@ -21,7 +22,7 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
   home: Home; sarvam: boolean; hint?: string; onClose: () => void; onAction: (a: AdviceAction) => void;
 }) {
   const lang = home.lang;
-  const [phase, setPhase] = useState<'idle' | 'listening' | 'speaking'>('idle');
+  const [phase, setPhase] = useState<MicState>('idle');
   const [partial, setPartial] = useState('');
   const [turn, setTurn] = useState<Turn | null>(null);
   const [problem, setProblem] = useState('');
@@ -62,15 +63,15 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
   async function start() {
     stopSpeaking();
     setProblem('');
-    if (rec.current && phase === 'listening') { rec.current.stop(); return; }
+    if (rec.current && (phase === 'listening' || phase === 'starting')) { rec.current.stop(); return; }
     if (!canListen()) {
       if (!sarvam) { setProblem(UI.noMic[lang]); return; }
       try { setPhase('listening'); const g = await recordForServer(lang); if (g.length) await handle(g); else setPhase('idle'); }
       catch { setPhase('idle'); setProblem(UI.noMic[lang]); }
       return;
     }
-    setPhase('listening');
-    const l = listen(lang, setPartial);
+    setPhase('starting');
+    const l = listen(lang, setPartial, () => alive.current && setPhase('listening'));
     rec.current = l;
     try {
       const g = await l.done;
@@ -94,8 +95,8 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
 
         {!turn && (
           <>
-            <button className={`orb ${phase}`} onClick={start} aria-label={W.tapToTalk[lang]}><Mic size={40} strokeWidth={1.5} /></button>
-            <div className="said" aria-live="polite">{phase === 'listening' ? (partial || W.listening[lang]) : W.tapToTalk[lang]}</div>
+            <button className={`orb ${phase === 'starting' ? '' : phase}`} onClick={start} aria-label={W.tapToTalk[lang]}><Mic size={40} strokeWidth={1.5} /></button>
+            <MicStatus state={phase} heard={partial} lang={lang} onTap={start} />
             {problem && <p className="hint">{problem}</p>}
             <div className="hint">{hint ?? W.trySaying[lang]}</div>
             <div className="tries">{UI.examples[lang].map((ex) => <button key={ex} className="chip" onClick={() => handle([ex])}>{ex}</button>)}</div>
@@ -115,6 +116,8 @@ export function VoiceSheet({ home, sarvam, hint, onClose, onAction }: {
             </div>
           </div>
         )}
+
+        {turn && phase !== 'idle' && <MicStatus state={phase} heard={partial} lang={lang} onTap={start} />}
 
         {next.length > 0 && (
           <>

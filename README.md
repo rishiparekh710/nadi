@@ -40,6 +40,13 @@ another city.
    108, nearest hospitals), this week, within a month, or the routine check-up every 3 to 6 months. One tap lists nearby
    hospitals or clinics with directions (OpenStreetMap, no key); "find a doctor" works by voice. It does not diagnose.
 
+10. **Daily reminders.** Fasting sugar, BP, medicine and after-lunch sugar, at your own times. A due check is spoken,
+    notified and shown on Today while the app is open; one tap adds the same daily alarms to the phone's calendar, so
+    they ring when it is closed (no push server or key needed).
+
+**When to speak** is never a guess: amber while Nadi is talking or the mic is starting, then a large green "Speak
+now" with a chime, shown only once the microphone is really recording.
+
 The centre mic takes anything: a reading, a meal, "took my medicine", "how was my week?", "what raises my sugar?"
 
 ## Run it
@@ -131,7 +138,7 @@ Round 2 asks for our own code written during the hackathon. To be transparent ab
 ## Checks
 
 ```bash
-npm test            # 130 parser, logic, recommendation, voice and care tests (vitest) + 6 server tests (node:test)
+npm test            # 134 parser, logic, recommendation, voice, care and reminder tests (vitest) + 6 server tests (node:test)
 npm run typecheck
 npm run eval        # the parser's exam on eval/sentences.tsv: add real spoken sentences there
 npm run voices -- --dry-run   # how many voice clips and ElevenLabs characters; without --dry-run it records them

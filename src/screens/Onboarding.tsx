@@ -15,6 +15,7 @@ import { fixed, template } from '../lib/speech';
 import { toLatin } from '../lib/translit';
 import type { Home, Lang } from '../lib/types';
 import { GREET_SAY, W } from '../lib/words';
+import { MicStatus, type MicState } from '../components/MicStatus';
 
 type Step = 'welcome' | 'lang' | 'name' | 'track' | 'family' | 'ready';
 const LANGS: { l: Lang; sub: string; mono: string }[] = [
@@ -60,7 +61,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
   const [familyName, setFamilyName] = useState(existing?.familyName ?? '');
   const [familyPhone, setFamilyPhone] = useState(existing?.familyPhone ?? '');
   const [touched, setTouched] = useState(!!existing);
-  const [phase, setPhase] = useState<'idle' | 'speaking' | 'listening'>('idle');
+  const [phase, setPhase] = useState<MicState>('idle');
   const [heard, setHeard] = useState('');
   const [loop, setLoop] = useState(0);
   const step = order[i];
@@ -137,8 +138,9 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
       await speak(q, lang);
       if (!alive() || !canListen()) { setPhase('idle'); return; }
       for (let quiet = 0; quiet < 3 && alive();) {
-        setPhase('listening');
-        const l = listen(step === 'lang' ? 'en' : lang, setHeard);
+        setPhase('starting');
+        setHeard('');
+        const l = listen(step === 'lang' ? 'en' : lang, setHeard, () => alive() && setPhase('listening'));
         rec.current = l;
         let said: string[] = [];
         try { said = await l.done; } catch { break; }
@@ -243,13 +245,7 @@ export function Onboarding({ existing, onDone }: { existing?: Home; onDone: (fir
 
         <div className="foot">
           {step !== 'welcome' && canListen() && (
-            <button className="glass voicebar" onClick={() => { setTouched(true); setLoop((x) => x + 1); }} aria-live="polite">
-              <span className={`orb sm ${phase === 'listening' ? 'listening' : phase === 'speaking' ? 'speaking' : ''}`} style={{ width: 46, height: 46 }}><Mic size={20} /></span>
-              <span className="grow" style={{ textAlign: 'left' }}>
-                <b>{phase === 'listening' ? (heard || W.listening[lang]) : phase === 'speaking' ? '…' : W.tapToAnswer[lang]}</b>
-                <small>{hint[lang]}</small>
-              </span>
-            </button>
+            <MicStatus state={phase} heard={heard} hint={hint[lang]} lang={lang} onTap={() => { setTouched(true); setLoop((x) => x + 1); }} />
           )}
           {step === 'ready' ? (
             <>
